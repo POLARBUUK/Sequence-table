@@ -1869,7 +1869,7 @@ html body :is(main,dialog,#extra,.page) :is(input:not([type=checkbox]):not([type
 }
 
 html body .app-select-trigger {
-  font-size:var(--fs-body);
+  font-size:var(--fs-body)!important;
 }
 
 /* 표 제목 줄: 12px·굵게·본문 글자색(연한 회색 글씨·13px·아주 굵은 글씨 변형을 없앰) */
@@ -1925,6 +1925,47 @@ html body #addOutbound {
   min-height:var(--h-control);
   padding-top:0;
   padding-bottom:0;
+}
+
+/* ===== 디자인 전수점검(2026-11-28, tools/role_style_audit.js): 같은 역할인데 모양이 달랐던 곳을 역할 모양으로 ===== */
+
+/* 일반 버튼: 회색 바탕·14px·보통 굵기·좌우 12px(목록 선택 버튼, 사용 통계 이전/다음·미분류 내역·엑셀 내보내기, 노트 페이지 번호·성분명 키 버튼) */
+html body .bulk-actions>button,
+html body :is(#usagePrev,#usageNext,#usageReviewButton,#usageExport),
+html body .all-notes-pagination>button:not([aria-current=page]),
+html body :is(#ingredientDisconnect,#ingredientKeyReveal) {
+  font-size:var(--fs-body)!important;
+  font-weight:var(--fw-medium)!important;
+  padding-left:var(--sp-12)!important;
+  padding-right:var(--sp-12)!important;
+}
+
+html body .bulk-actions>button:not(.list-delete):not(.list-restore),
+html body :is(#usagePrev,#usageNext,#usageReviewButton,#usageExport),
+html body .all-notes-pagination>button:not([aria-current=page]),
+html body :is(#ingredientDisconnect,#ingredientKeyReveal) {
+  background:var(--c-block)!important;
+  border:1px solid var(--c-line)!important;
+  color:var(--c-text)!important;
+}
+
+/* 2단 이상 선택 버튼(세그먼트): 높이 36px·13px 한 가지 */
+html body .ailab-seg>button,
+html body .ailab-list-kinds>button {
+  height:var(--h-control)!important;
+  min-height:var(--h-control)!important;
+  font-size:var(--fs-small)!important;
+}
+
+/* 입력칸·선택칸 글자는 보통 굵기·14px(굵게 보이던 요청 현황·사용 통계·노트 관리자 칸) */
+html body :is(main,dialog,#extra,.page) :is(input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),textarea,select),
+html body .app-select-trigger {
+  font-weight:var(--fw-regular)!important;
+}
+
+/* 여러 줄 입력칸 안쪽 여백 12px 한 가지 */
+html body :is(main,dialog,#extra,.page) textarea {
+  padding:var(--sp-12)!important;
 }
 
 /* ===== shared/design/scrollbar.css ===== */
