@@ -1968,6 +1968,13 @@ html body :is(main,dialog,#extra,.page) textarea {
   padding:var(--sp-12)!important;
 }
 
+/* 노트 관리자 연결 설정(성분명·로고 키) 보조 버튼도 일반 버튼 모양(흰 바탕·연한 글씨 변형 없앰) */
+html body .connection-settings button:not(.primary):not(.btn-primary):not(.danger):not(.danger-outline) {
+  background:var(--c-block)!important;
+  border-color:var(--c-line)!important;
+  color:var(--c-text)!important;
+}
+
 /* ===== shared/design/scrollbar.css ===== */
 /* 공통 스크롤바 (노트·컬럼 동일, 2026-11-12): 화살표 없는 둥근 얇은 막대, 평소 옅게·마우스 올리면 진하게. 숨겨 둔 상단 메뉴·도구 줄은 그대로 숨김. */
 
@@ -3160,9 +3167,6 @@ body dialog :is(#loginForm,#signupForm,#registerForm,#serverLoginForm,#serverReg
   font-weight:var(--fw-regular);
 }
 
-body :is(#page-admin,#adminBody) .account-department-filter>.app-select>button.app-select-trigger {
-  font-size:var(--fs-small)!important;
-}
 
 :root {
   --mint:var(--c-success);
