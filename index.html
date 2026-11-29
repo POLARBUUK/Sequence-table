@@ -16686,6 +16686,14 @@ body{margin:0;background:var(--c-page);color:var(--c-text)}
 /* 도구 줄이 여러 줄이 될 때 '시작'도 왼쪽부터 */
 .solo-main .run-toolbar{justify-content:flex-start}
 .solo-main .run-toolbar>.run-start{margin-left:0!important}
+/* 시작 날짜·시간 칸: 글자 너비만큼 줄이고 가운데 정렬(오른쪽 빈칸 없앰) → 넓은 화면에서는 도구 버튼 줄과 한 줄 */
+.solo-main .run-start input{text-align:center;font-size:var(--fs-body)!important}
+.solo-main .run-start input[data-plan-field=date]{width:9.2em}
+.solo-main .run-start input[data-plan-field=time]{width:4.4em}
+.solo-main .run-toolbar>.run-spacer{display:none}
+/* 날짜·시간·현재 시각을 행 추가·되돌리기 다음에, 전체 비우기는 맨 뒤(넓은 화면에서 도구 줄과 한 줄) */
+.solo-main .run-toolbar>.run-start{order:1}
+.solo-main .run-toolbar>.run-tool-group:has([data-row-clear]){order:2}
 /* 표 제목(비고 1·2·3 등)이 잘리지 않게: 제목은 한 줄, 표가 넓으면 표만 옆으로 밀어 보기 */
 .solo-main .run-table th{white-space:nowrap}
 .solo-main .run-table{table-layout:fixed;width:max-content;min-width:100%}
@@ -16725,16 +16733,11 @@ input,textarea,[contenteditable=true]{-webkit-user-select:text;user-select:text;
 #seqDialog{width:min(480px,calc(100vw - var(--sp-32)))}
 #seqDialog .actions:not(.ailab-actions-empty){display:flex;flex-wrap:wrap;gap:var(--gap-control)}
 #seqDialog .seq-feedback{margin:var(--sp-8) 0 0}
-/* 휴대폰(터치): 글자·버튼·줄 높이를 한 단계씩 작게(입력할 때 확대는 화면 설정 maximum-scale=1로 막음) */
+/* 휴대폰(터치): 글자·버튼 크기는 컬럼·노트와 같은 공통 기준(입력할 때 확대는 화면 설정 maximum-scale=1로 막음) */
 @media (pointer:coarse){
  html{overflow-anchor:none}
- :root{--fs-body:13px;--fs-small:12px;--fs-caption:11px;--fs-tiny:10px;--fs-reading:14px;--fs-card-title:14px;--fs-panel-title:15px;--fs-section-title:17px;--fs-page-title:18px;--h-control:32px;--h-control-sm:28px;--h-control-xs:24px}
- .solo-main .run-plan{--run-row:30px}
- .solo-main .run-start input,.solo-main .run-method-fields input{height:var(--h-control)!important}
- /* 날짜·시간·Method 칸 높이 = 옆 버튼 높이(공통 입력칸 높이 --h-input을 이 칸에서만 버튼 높이로) */
+ /* 날짜·시간·Method 칸 높이 = 옆 버튼 높이 */
  .solo-main :is(.run-start,.run-method-fields){--h-input:var(--h-control)}
- .solo-main .btn,.solo-main button.btn{min-height:var(--h-control)!important;height:var(--h-control);padding:0 var(--sp-10)!important;font-size:var(--fs-small)!important}
- .solo-main .run-summary-bar{font-size:var(--fs-small)}
  .solo-main .run-kv{row-gap:var(--sp-4)}
  .solo-main .run-card{padding:var(--sp-12)}
 }
