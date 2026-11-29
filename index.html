@@ -2151,7 +2151,7 @@ html body:not(#ailab-a):not(#ailab-b) .usage-review-dialog :is(button.primary,.u
 }
 
 /* 작은 버튼(칩): 높이 28·12px·500·좌우 8·모서리 6, 기본은 흰 바탕+선 */
-html body:not(#ailab-a):not(#ailab-b) :is(.journal-heading-actions>button,.journal-version-scroll>button,.note-editor-heading>button,.pdf-zoom-toolbar button,.all-note-controls .btn,.note-manage-actions>.btn,.note-category-title>.product-method-open) {
+html body:not(#ailab-a):not(#ailab-b) :is(.journal-heading-actions>button,.journal-version-scroll>button,.note-editor-heading>button,.pdf-zoom-toolbar button,.all-note-controls .btn,.note-manage-actions>.btn) {
   height:var(--h-control-xs)!important;
   min-height:var(--h-control-xs)!important;
   padding:0 var(--sp-8)!important;
@@ -2160,7 +2160,7 @@ html body:not(#ailab-a):not(#ailab-b) :is(.journal-heading-actions>button,.journ
   font-weight:var(--fw-medium)!important;
 }
 
-html body:not(#ailab-a):not(#ailab-b) :is(.journal-heading-actions>button,.journal-version-scroll>button,.note-editor-heading>button,.pdf-zoom-toolbar button,.all-note-controls .btn,.note-manage-actions>.btn,.note-category-title>.product-method-open):not(.active):not(.is-active):not([aria-pressed=true]):not([aria-current]):not(.favorite-active):not(.journal-mark-add) {
+html body:not(#ailab-a):not(#ailab-b) :is(.journal-heading-actions>button,.journal-version-scroll>button,.note-editor-heading>button,.pdf-zoom-toolbar button,.all-note-controls .btn,.note-manage-actions>.btn):not(.active):not(.is-active):not([aria-pressed=true]):not([aria-current]):not(.favorite-active):not(.journal-mark-add) {
   border:1px solid var(--c-line)!important;
   background:var(--c-card)!important;
   color:var(--c-text)!important;
@@ -2252,6 +2252,37 @@ html body:not(#ailab-a):not(#ailab-b) .journal-heading-actions>button.journal-ma
   html body:not(#ailab-a):not(#ailab-b) .journal-heading-actions>button.journal-mark-add {
     transition:none!important;
   }
+}
+
+/* 제목 자체가 버튼(제품별 노트 조회의 시험법 이름 → 시험법 화면): 제목 모양 그대로, 마우스를 올리면 파란 글자·밑줄, 뒤에 작은 › */
+html body:not(#ailab-a):not(#ailab-b) .note-category-title>.product-method-link {
+  display:inline-flex;
+  align-items:center;
+  gap:var(--sp-4);
+  height:auto;
+  min-height:0;
+  padding:0;
+  border:0;
+  background:none;
+  color:inherit;
+  font:inherit;
+  cursor:pointer;
+}
+
+html body:not(#ailab-a):not(#ailab-b) .note-category-title>.product-method-link>i {
+  color:var(--c-text-sub);
+  font-style:normal;
+  font-weight:var(--fw-regular);
+}
+
+html body:not(#ailab-a):not(#ailab-b) .note-category-title>.product-method-link:hover {
+  color:var(--c-primary);
+  text-decoration:underline;
+  text-underline-offset:var(--sp-4);
+}
+
+html body:not(#ailab-a):not(#ailab-b) .note-category-title>.product-method-link:hover>i {
+  color:var(--c-primary);
 }
 
 /* ===== shared/design/scrollbar.css ===== */
@@ -4687,10 +4718,6 @@ body.dark {
   font-size:var(--fs-tiny);
   font-weight:var(--fw-medium);
   color:var(--c-text-sub);
-}
-
-.note-category-title>.product-method-open {
-  margin-left:auto;
 }
 
 .category-empty {
