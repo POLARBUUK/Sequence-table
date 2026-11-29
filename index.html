@@ -9325,6 +9325,55 @@ body .app>.left #tree .tree-row.child {
   padding-left:6px!important;
 }
 
+/* 제품 줄: 이름(누르면 제품별 전체 노트 조회) + 오른쪽 화살표(시험법 펼치기·접기) */
+body .app>.left #tree .tree-product-line {
+  display:flex;
+  align-items:center;
+  gap:var(--sp-2);
+}
+
+body .app>.left #tree .tree-product-line:has(>.tree-row[hidden]) {
+  display:none;
+}
+
+body .app>.left #tree .tree-product-line>.tree-row.child {
+  flex:1 1 auto;
+  width:auto;
+  min-width:0;
+}
+
+body .app>.left #tree .tree-product-toggle {
+  display:grid;
+  place-items:center;
+  flex:0 0 var(--h-control-xs);
+  width:var(--h-control-xs);
+  height:var(--h-control-xs);
+  padding:0;
+  border:0;
+  border-radius:var(--r-sm);
+  background:none;
+  color:var(--c-text-sub);
+  cursor:pointer;
+}
+
+body .app>.left #tree .tree-product-toggle:hover {
+  background:var(--c-hover);
+}
+
+body .app>.left #tree .tree-product-toggle::before {
+  content:'';
+  width:var(--sp-6);
+  height:var(--sp-6);
+  border-right:1.5px solid currentColor;
+  border-bottom:1.5px solid currentColor;
+  transform:rotate(-45deg);
+  transition:transform var(--t-base) var(--ease);
+}
+
+body .app>.left #tree .tree-product-toggle[aria-expanded=true]::before {
+  transform:rotate(45deg);
+}
+
 body .app>.left #tree .tree-row.grandchild {
   margin-left:34px;
   width:calc(100% - 34px);
