@@ -2160,7 +2160,7 @@ html body:not(#ailab-a):not(#ailab-b) :is(.journal-heading-actions>button,.journ
   font-weight:var(--fw-medium)!important;
 }
 
-html body:not(#ailab-a):not(#ailab-b) :is(.journal-heading-actions>button,.journal-version-scroll>button,.note-editor-heading>button,.pdf-zoom-toolbar button,.all-note-controls .btn,.note-manage-actions>.btn):not(.active):not(.is-active):not([aria-pressed=true]):not([aria-current]):not(.favorite-active) {
+html body:not(#ailab-a):not(#ailab-b) :is(.journal-heading-actions>button,.journal-version-scroll>button,.note-editor-heading>button,.pdf-zoom-toolbar button,.all-note-controls .btn,.note-manage-actions>.btn):not(.active):not(.is-active):not([aria-pressed=true]):not([aria-current]):not(.favorite-active):not(.journal-mark-add) {
   border:1px solid var(--c-line)!important;
   background:var(--c-card)!important;
   color:var(--c-text)!important;
@@ -2213,6 +2213,45 @@ html body:not(#ailab-a):not(#ailab-b) input:is([data-plan-field=date],[data-plan
 html body:not(#ailab-a):not(#ailab-b) :is(#usageFxSource,#usageSource,#usageCollectionStart) {
   color:var(--c-text-sub)!important;
   font-size:var(--fs-small)!important;
+}
+
+/* 시험일지 개정 요청: 개정 요청 색(초록, --c-mark)으로 켜짐 표시. 켜면 왼쪽에 초록 바탕 [+]가 공통 움직임으로 스르르 나온다 */
+html body:not(#ailab-a):not(#ailab-b) .journal-heading-actions>button.journal-mark-toggle[aria-pressed=true] {
+  border:1px solid var(--c-mark)!important;
+  background:var(--c-mark-soft)!important;
+  color:var(--c-mark)!important;
+}
+
+html body:not(#ailab-a):not(#ailab-b) .journal-heading-actions>button.journal-mark-add {
+  width:var(--h-control-xs);
+  max-width:var(--h-control-xs);
+  padding:0!important;
+  overflow:hidden;
+  border:1px solid var(--c-mark)!important;
+  background:var(--c-mark)!important;
+  color:var(--c-on-primary)!important;
+  opacity:1;
+  transform:none;
+  transition:max-width var(--t-slow) var(--ease),margin var(--t-slow) var(--ease),opacity var(--t-slow) var(--ease),transform var(--t-slow) var(--ease),border-width var(--t-slow) var(--ease)!important;
+}
+
+html body:not(#ailab-a):not(#ailab-b) .journal-heading-actions>button.journal-mark-add:not(.is-shown) {
+  max-width:0;
+  margin-right:calc(var(--sp-6) * -1);
+  border-width:0!important;
+  opacity:0;
+  transform:translateX(var(--sp-12));
+  pointer-events:none;
+}
+
+html body:not(#ailab-a):not(#ailab-b) .journal-heading-actions>button.journal-mark-add[aria-pressed=true] {
+  box-shadow:0 0 0 2px var(--c-mark-soft);
+}
+
+@media (prefers-reduced-motion:reduce) {
+  html body:not(#ailab-a):not(#ailab-b) .journal-heading-actions>button.journal-mark-add {
+    transition:none!important;
+  }
 }
 
 /* ===== shared/design/scrollbar.css ===== */
@@ -3013,7 +3052,6 @@ body .main-notice :is(#noticeText,.note-notice-content) {
 body #landing .choice.chosen,
 body .choice-types>label:has(input:checked),
 body .catalog-show-all[aria-pressed=true],
-body .journal-heading-actions>button.journal-mark-toggle[aria-pressed=true],
 body .product-departments-bar>button.btn[aria-pressed=true]:not(:disabled) {
   background:var(--c-selected);
   border:1px solid var(--c-line-strong);
@@ -11664,9 +11702,8 @@ body #landing .catalog-list:has(>.catalog-document-list) {
   cursor:pointer;
 }
 
-/* 켜짐일 때 옆의 [+]: 초록 더하기 */
+/* 켜짐일 때 왼쪽의 [+]: 초록 바탕 버튼(공통 규칙 components.css '개정 요청') 안의 더하기 */
 .journal-mark-plus {
-  color:var(--c-mark);
   font-size:var(--fs-body);
   font-weight:var(--fw-strong);
 }
