@@ -1997,6 +1997,138 @@ html body .audit-view .audit-table :is(th,td) {
   padding-right:var(--sp-14)!important;
 }
 
+/* 날짜·시간 칸(세 앱 공통, 2026-11-29): 내용 너비만큼, 가운데 정렬 */
+html body :is(.date-field>input:not([type=date]),input[data-ailab-date],input[data-ailab-time],input[data-ailab-datetime],input[data-plan-field=date],input[data-plan-field=time]) {
+  flex:0 0 auto;
+  text-align:center;
+  font-size:var(--fs-body)!important;
+}
+
+html body :is(.date-field>input:not([type=date]),input[data-ailab-date],input[data-plan-field=date]) {
+  width:9.2em!important;
+}
+
+html body :is(input[data-ailab-time],input[data-plan-field=time]) {
+  width:4.4em!important;
+}
+
+html body input[data-ailab-datetime] {
+  width:12.5em!important;
+}
+
+/* ===== 세 앱 전체 규격(2026-11-29, tools/role_audit_all.js 실측 → 역할마다 가장 많이 쓰는 모양 하나) ===== */
+
+/* 일반 버튼: 회색 바탕·14px·500·36px·좌우 12px·모서리 8 */
+html body :is(#categoryNavigation .btn,.right-head .icon-button,#runPlanBtn:not([aria-pressed=true]),.note-compact-content,.usage-review-pagination>button,.comment-form button:not(.btn-primary):not(.primary)),
+html body :is(.dialog-actions,.actions)>:is(button,.btn):not(.btn-primary):not(.primary):not(.danger):not(.danger-outline):not(.dialog-extra) {
+  height:var(--h-control)!important;
+  min-height:var(--h-control)!important;
+  padding:0 var(--sp-12)!important;
+  border:1px solid var(--c-line)!important;
+  border-radius:var(--r-md)!important;
+  background:var(--c-block)!important;
+  color:var(--c-text)!important;
+  font-size:var(--fs-body)!important;
+  font-weight:var(--fw-medium)!important;
+}
+
+/* 주 버튼: 파랑 바탕·14px·500·36px·좌우 12px·모서리 8 */
+html body :is(button.primary,.btn-primary):not(.run-vendor *) {
+  height:var(--h-control)!important;
+  min-height:var(--h-control)!important;
+  padding:0 var(--sp-12)!important;
+  border-radius:var(--r-md)!important;
+  font-size:var(--fs-body)!important;
+  font-weight:var(--fw-medium)!important;
+}
+
+/* 입력칸: 14px·400·36px·좌우 12px·모서리 8(표 칸 안 입력칸 제외) */
+html body :is(.usage-review-fields input,.run-method-fields input,.comment-form input:not([type=checkbox]):not([type=radio]),.usage-review-dialog input) {
+  height:var(--h-control)!important;
+  min-height:var(--h-control)!important;
+  padding:0 var(--sp-12)!important;
+  border-radius:var(--r-md)!important;
+  font-size:var(--fs-body)!important;
+  font-weight:var(--fw-regular)!important;
+}
+
+html body :is(#treeSearch,#globalSearch) {
+  font-size:15px!important;
+}
+
+/* 칸 이름(라벨): 13px·500·설명 글자색 */
+html body :is(main,dialog,#extra,.page,.run-plan) label:not(.check):not(.profile-check):not(.choice-types>label):not(#requestTypes>label):not(.global-search):not(.tree-search):not(:has(>input[type=checkbox])):not(:has(>input[type=radio])):not(.editor-toolbar *):not(.pdf-zoom-toolbar *):not(.upload-label):not(.logo-reset):not(.note-meta-row>label) {
+  color:var(--c-text-sub)!important;
+  font-size:var(--fs-small)!important;
+  font-weight:var(--fw-medium)!important;
+}
+
+/* 체크 칸 이름: 13px·400·설명 글자색, 체크 칸 16px */
+html body :is(label.check,label.keep-login,label.logo-reset,label:has(>input[type=checkbox]),label:has(>input[type=radio])):not(.choice-types>label):not(#requestTypes>label):not(.editor-toolbar *) {
+  color:var(--c-text-sub)!important;
+  font-size:var(--fs-small)!important;
+  font-weight:var(--fw-regular)!important;
+}
+
+html body input:is([type=checkbox],[type=radio]):not(.round-check) {
+  width:16px!important;
+  height:16px!important;
+}
+
+/* 설명 글: 13px·400·설명 글자색 */
+html body :is(#usageSource,.usage-source-info>p,p.muted,.muted:not(button):not(span)) {
+  font-size:var(--fs-small)!important;
+  font-weight:var(--fw-regular)!important;
+}
+
+/* 블록 제목(카드·설정 블록·구역 안 h2·h3): 15px·600. 페이지 제목(h1 24px)·팝업 제목(18px)은 따로 */
+html body :is(main,#extra,.page,.app) :is(h2,h3):not(dialog *):not(.page-title):not(.ailab-digest *) {
+  font-size:var(--fs-card-title)!important;
+  font-weight:var(--fw-strong)!important;
+}
+
+/* 카드·블록 안쪽 여백 24px */
+html body :is(.usage-overview,details.notice.card) {
+  padding:var(--sp-24)!important;
+}
+
+/* 팝업 안쪽 여백 24px */
+html body dialog[open].attachment-dialog {
+  padding:var(--sp-24)!important;
+}
+
+/* 표 제목 좌우 14px(사용자 관리 표 포함) */
+html body table.ailab-account-table :is(th,td) {
+  padding-left:var(--sp-14)!important;
+  padding-right:var(--sp-14)!important;
+}
+
+/* 2단 이상 선택 버튼: 13px·36px(시퀀스 앱 알림 내역 탭 포함) */
+html body .run-vendor>button {
+  height:var(--h-control)!important;
+  min-height:var(--h-control)!important;
+  font-size:var(--fs-small)!important;
+}
+
+/* 머리 도구 버튼: 13px·36px(시퀀스 앱 위 막대 포함) */
+html body :is(.solo-tools .btn,header .tools button,.top-actions button) {
+  height:var(--h-control)!important;
+  min-height:var(--h-control)!important;
+  font-size:var(--fs-small)!important;
+}
+
+/* 머리 제목: 19px·600(시퀀스 앱 포함) */
+html body .solo-brand h1 {
+  font-size:19px!important;
+  font-weight:var(--fw-strong)!important;
+}
+
+/* 편집 도구막대 선택칸: 도구 버튼과 같은 높이 */
+html body .editor-toolbar select {
+  height:var(--h-control-sm)!important;
+  min-height:var(--h-control-sm)!important;
+}
+
 /* ===== shared/design/scrollbar.css ===== */
 /* 공통 스크롤바 (노트·컬럼 동일, 2026-11-12): 화살표 없는 둥근 얇은 막대, 평소 옅게·마우스 올리면 진하게. 숨겨 둔 상단 메뉴·도구 줄은 그대로 숨김. */
 
@@ -16686,10 +16818,7 @@ body{margin:0;background:var(--c-page);color:var(--c-text)}
 /* 도구 줄이 여러 줄이 될 때 '시작'도 왼쪽부터 */
 .solo-main .run-toolbar{justify-content:flex-start}
 .solo-main .run-toolbar>.run-start{margin-left:0!important}
-/* 시작 날짜·시간 칸: 글자 너비만큼 줄이고 가운데 정렬(오른쪽 빈칸 없앰) → 넓은 화면에서는 도구 버튼 줄과 한 줄 */
-.solo-main .run-start input{text-align:center;font-size:var(--fs-body)!important}
-.solo-main .run-start input[data-plan-field=date]{width:9.2em}
-.solo-main .run-start input[data-plan-field=time]{width:4.4em}
+/* 날짜·시간 칸 너비·정렬은 공통 규칙(shared/design/controls.css '날짜·시간 칸') */
 .solo-main .run-toolbar>.run-spacer{display:none}
 /* 날짜·시간·현재 시각을 행 추가·되돌리기 다음에, 전체 비우기는 맨 뒤(넓은 화면에서 도구 줄과 한 줄) */
 .solo-main .run-toolbar>.run-start{order:1}
