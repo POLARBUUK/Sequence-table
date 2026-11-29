@@ -182,6 +182,2135 @@ body.dark {
   --shadow-card:none;
 }
 
+/* ===== shared/design/app-roles.css ===== */
+/* 자동 생성 아님: tools/migrate_app_roles.py로 앱 CSS에서 옮겨 온 역할 부품 모양(버튼·입력칸·표 제목·팝업·제목).
+   앱별 범위는 <html data-app>로, :where()라서 우선순위는 옮기기 전과 같다. 앞으로 이 파일에서 두 앱 모양을 하나로 맞춰 나간다. */
+
+/* ===== COLUMN ===== */
+:where([data-app=column]) button,
+:where([data-app=column]) input,
+:where([data-app=column]) select,
+:where([data-app=column]) textarea {
+  font:inherit;
+}
+
+/* 앱에서 위 규칙 뒤에 오던 줄 높이(순서 유지) */
+:where([data-app=column]) textarea {
+  line-height:1.7;
+}
+
+:where([data-app=column]) button {
+  line-height:1.5;
+}
+
+:where([data-app=column]) button {
+  border:1px solid var(--context-line,var(--c-line));
+  background:var(--context-fill,var(--c-block));
+  color:var(--context-text,var(--c-text));
+}
+
+:where([data-app=column]) input,
+:where([data-app=column]) select,
+:where([data-app=column]) textarea {
+  background:var(--context-fill,var(--c-block));
+  color:var(--context-text,var(--c-text));
+  border:1px solid var(--context-line,var(--c-line));
+}
+
+:where([data-app=column]) input[type=checkbox],
+:where([data-app=column]) input[type=radio] {
+  height:16px;
+}
+
+:where([data-app=column]) nav button {
+  border:1px solid transparent;
+  background:transparent;
+}
+
+:where([data-app=column]) th,
+:where([data-app=column]) td {
+  border-bottom:1px solid var(--context-line,var(--c-line));
+}
+
+:where([data-app=column]) th {
+  background:var(--context-fill,var(--c-block));
+}
+
+:where([data-app=column]) #inventoryTable th:first-child,
+:where([data-app=column]) #inventoryTable td:first-child {
+  box-shadow:2px 0 0 var(--context-line,var(--c-line));
+}
+
+:where([data-app=column]) #requestFields textarea[name="reason"] {
+  min-height:110px;
+}
+
+:where([data-app=column]) .other-notes textarea {
+  min-height:90px;
+}
+
+:where([data-app=column]) .storage-box button {
+  font-weight:var(--fw-regular);
+}
+
+:where([data-app=column]) #page-issue textarea[name="reason"] {
+  min-height:110px;
+}
+
+:where([data-app=column]) #admin-approvals input,
+:where([data-app=column]) #admin-approvals select {
+  min-height:42px;
+}
+
+:where([data-app=column]) .date-field>button {
+  padding:var(--sp-10);
+}
+
+:where([data-app=column]) nav button.active {
+  background:var(--accent);
+  border-color:var(--accent-border);
+  color:var(--accent-text);
+}
+
+:where([data-app=column]) input.round-check[type=checkbox] {
+  height:17px;
+  padding:0;
+  border:2px solid var(--context-sub,var(--c-text-sub));
+  background:var(--context-fill,var(--c-block));
+}
+
+:where([data-app=column]) input.round-check[type=checkbox]:checked {
+  background:var(--context-text,var(--c-text));
+  box-shadow:inset 0 0 0 3px var(--context-fill,var(--c-block));
+}
+
+:where([data-app=column]) #requestTypes input[type=radio] {
+  height:17px;
+  padding:0;
+  border:2px solid var(--accent-border);
+  background:var(--context-fill,var(--c-block));
+}
+
+:where([data-app=column]) header button,
+:where([data-app=column]) nav button,
+:where([data-app=column]) .subnav button,
+:where([data-app=column]) button.danger-outline,
+:where([data-app=column]) .storage-box button {
+  border-width:2px;
+}
+
+:where([data-app=column]) button,
+:where([data-app=column]) header button,
+:where([data-app=column]) nav button,
+:where([data-app=column]) .subnav button,
+:where([data-app=column]) button.danger-outline,
+:where([data-app=column]) .storage-box button {
+  border-style:solid;
+}
+
+:where([data-app=column]) h2 {
+  font-size:var(--fs-section-title-compact);
+}
+
+:where([data-app=column]) nav button {
+  font-size:var(--fs-body);
+  padding:var(--sp-10) var(--sp-16);
+}
+
+:where([data-app=column]) input,
+:where([data-app=column]) select,
+:where([data-app=column]) textarea {
+  padding:var(--sp-10) var(--sp-12);
+}
+
+:where([data-app=column]) input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=date]),
+:where([data-app=column]) select {
+  min-height:44px;
+}
+
+:where([data-app=column]) th,
+:where([data-app=column]) td {
+  padding:var(--sp-12) var(--sp-14);
+}
+
+@media(max-width:520px) {
+  :where([data-app=column]) dialog {
+    padding:var(--sp-24);
+  }
+  }
+
+:where([data-app=column]) header button {
+  background:var(--context-card,var(--c-card));
+  border-color:var(--context-line,var(--c-line));
+  color:var(--context-text,var(--c-text));
+}
+
+:where([data-app=column]) .notice h2 {
+  font-size:var(--fs-body);
+}
+
+:where([data-app=column]) button {
+  border-color:var(--context-line,var(--c-line));
+}
+
+@media(max-width:680px) {
+  :where([data-app=column]) #mainNav button {
+    min-height:var(--h-control);
+    padding:var(--sp-8) var(--sp-10);
+    font-size:var(--fs-caption);
+  }
+  }
+
+:where([data-app=column]) #mainNav button.active {
+  background:var(--c-text-sub);
+  border-color:var(--c-text-sub);
+  color:var(--c-on-primary);
+}
+
+:where([data-app=column]) body.dark #requestTypes input[type=radio]:checked {
+  background-color:var(--c-band);
+}
+
+:where([data-app=column]) .header-heading .brand::selection,
+:where([data-app=column]) .header-heading h1::selection {
+  background:transparent;
+  color:inherit;
+}
+
+:where([data-app=column]) button {
+  font-size:var(--fs-caption);
+  font-weight:var(--fw-strong);
+  padding:var(--sp-8) var(--sp-12);
+  border-width:1px;
+}
+
+:where([data-app=column]) input,
+:where([data-app=column]) select,
+:where([data-app=column]) textarea {
+  font-size:var(--fs-body);
+}
+
+:where([data-app=column]) header .tools button,
+:where([data-app=column]) header #themeBtn.theme-toggle,
+:where([data-app=column]) header #logoutBtn {
+  border:1px solid var(--context-line,var(--c-line));
+}
+
+:where([data-app=column]) header .tools button:hover {
+  background:var(--context-fill,var(--c-block));
+}
+
+:where([data-app=column]) #mainNav button {
+  min-height:var(--h-control);
+}
+
+:where([data-app=column]) .subnav button.active,
+:where([data-app=column]) body.dark .subnav button.active,
+:where([data-app=column]) .request-filters button.active,
+:where([data-app=column]) body.dark .request-filters button.active {
+  background:var(--c-seg-active);
+  border-color:var(--c-text-sub);
+  color:var(--context-text,var(--c-text));
+  font-weight:var(--fw-strong);
+}
+
+:where([data-app=column]) dialog {
+  padding:var(--sp-24);
+  border:1px solid var(--context-line,var(--c-line));
+  background:var(--context-card,var(--c-card));
+  color:var(--context-text,var(--c-text));
+}
+
+:where([data-app=column]) dialog::backdrop {
+  background:var(--c-backdrop);
+}
+
+:where([data-app=column]) dialog h2 {
+  font-size:var(--fs-panel-title);
+}
+
+:where([data-app=column]) dialog input:not([type=checkbox]):not([type=radio]),
+:where([data-app=column]) dialog select {
+  padding:var(--sp-10);
+  background:var(--c-page);
+  font:inherit;
+}
+
+:where([data-app=column]) button.primary,
+:where([data-app=column]) body.dark button.primary,
+:where([data-app=column]) #storageCloseBtn,
+:where([data-app=column]) body.dark #storageCloseBtn {
+  background:var(--c-primary-soft);
+  border-color:var(--c-line-strong);
+  color:var(--c-primary-text);
+}
+
+:where([data-app=column]) button.primary:hover,
+:where([data-app=column]) body.dark button.primary:hover,
+:where([data-app=column]) #storageCloseBtn:hover,
+:where([data-app=column]) body.dark #storageCloseBtn:hover {
+  background:var(--action-hover);
+  border-color:var(--c-line-strong);
+}
+
+:where([data-app=column]) .list-controls .date-field>input[type=text],
+:where([data-app=column]) .list-controls .date-field>button,
+:where([data-app=column]) .list-controls>button,
+:where([data-app=column]) .list-controls .bulk-actions>button {
+  height:var(--h-control);
+  min-height:var(--h-control);
+}
+
+:where([data-app=column]) .list-controls .date-field>button,
+:where([data-app=column]) .list-controls>button,
+:where([data-app=column]) .list-controls .bulk-actions>button {
+  padding:var(--sp-8) var(--sp-12);
+}
+
+:where([data-app=column]) :is(.header-heading .brand,.header-heading h1) {
+  font:inherit;
+}
+
+:where([data-app=column]) :is(header .tools button,header #themeBtn.theme-toggle,header #logoutBtn) {
+  font:var(--fw-medium) 12px/18px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;
+}
+
+:where([data-app=column]) #mainNav>button {
+  height:var(--h-menu);
+  padding:var(--sp-8) var(--sp-10);
+}
+
+@media(max-width:700px) {
+  :where([data-app=column]) #mainNav>button {
+    height:var(--h-control);
+    min-height:var(--h-control);
+    font-size:var(--fs-caption);
+  }
+  }
+
+:where([data-app=column]) :is(#page-profile,#profileBody) .profile-form input {
+  background:transparent;
+  font:400 14px/20px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;
+}
+
+:where([data-app=column]) #page-admin>.subnav>button {
+  font:600 12px/18px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;
+}
+
+:where([data-app=column]) #adminList button {
+  font:600 12px/18px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;
+}
+
+:where([data-app=column]) :is(#loginForm,#signupForm,#registerForm) button {
+  font:600 12px/18px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;
+}
+
+:where([data-app=column]) :is(#loginForm,#signupForm,#registerForm) button:not(.primary):not(.btn-primary) {
+  background:var(--c-block);
+  color:var(--c-text);
+}
+
+:where([data-app=column]) #mainNav>button,
+:where([data-app=column]) #mainNav>button.active {
+  font-size:var(--fs-card-title);
+  min-height:var(--h-menu);
+}
+
+:where([data-app=column]) nav button,
+:where([data-app=column]) nav button.active {
+  font-weight:var(--fw-strong);
+}
+
+:where([data-app=column]) #mainNav>button,
+:where([data-app=column]) #mainNav>button.active {
+  font-weight:var(--fw-strong);
+}
+
+:where([data-app=column]) body #mainNav>button.active {
+  height:var(--h-control);
+  min-height:var(--h-control);
+  padding:var(--sp-8) var(--sp-10);
+}
+
+:where([data-app=column]) body #mainNav>button,
+:where([data-app=column]) body #mainNav>button.active {
+  border:1px solid var(--context-line,var(--c-line));
+}
+
+:where([data-app=column]) body #mainNav>button {
+  background:var(--context-card,var(--c-card));
+}
+
+:where([data-app=column]) body #mainNav>button,
+:where([data-app=column]) body #mainNav>button.active {
+  font:600 14px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;
+}
+
+:where([data-app=column]) body #mainNav>button.active {
+  background:var(--tab-bg);
+  border-color:var(--tab-border);
+}
+
+:where([data-app=column]) .column-command-row .tools>button {
+  font:var(--fw-medium) 12px/18px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;
+}
+
+@media(max-width:700px) {
+  :where([data-app=column]) body #mainNav>button,
+  :where([data-app=column]) body #mainNav>button.active {
+    height:var(--h-control);
+  }
+  }
+
+@media(max-width:700px) {
+  :where([data-app=column]) body #mainNav>button.active {
+    min-height:var(--h-control);
+    font-size:var(--fs-caption);
+  }
+  }
+
+@media(max-width:700px) {
+  :where([data-app=column]) body #mainNav>button,
+  :where([data-app=column]) body #mainNav>button.active {
+    padding:var(--sp-8) var(--sp-8);
+  }
+  }
+
+:where([data-app=column]) body .request-card-actions>button:hover {
+  background:var(--c-hover);
+}
+
+:where([data-app=column]) button.stock-approval-flag {
+  min-height:0;
+  height:auto;
+  padding:0;
+  border:0;
+  background:none;
+  font:inherit;
+  font-weight:var(--fw-strong);
+}
+
+:where([data-app=column]) #mainNav button,
+:where([data-app=column]) .top-navigation .nav-item {
+  font-weight:var(--fw-medium)!important;
+}
+
+:where([data-app=column]) #mainNav button {
+  background:transparent!important;
+  border:0!important;
+  padding:var(--sp-12) 0!important;
+  box-shadow:none!important;
+  color:var(--context-text,var(--c-text))!important;
+  font-size:var(--fs-body)!important;
+}
+
+:where([data-app=column]) #mainNav button.active {
+  font-weight:var(--fw-strong)!important;
+}
+
+@media(max-width:600px) {
+  :where([data-app=column]) input,
+  :where([data-app=column]) select,
+  :where([data-app=column]) textarea {
+    font-size:var(--fs-reading)!important;
+  }
+  }
+
+:where([data-app=column]) input:focus,
+:where([data-app=column]) textarea:focus,
+:where([data-app=column]) select:focus {
+  box-shadow:0 0 0 2px #7c8fa526!important;
+}
+
+:where([data-app=column]) dialog[open] {
+  box-shadow:0 16px 56px rgba(15,23,36,.20);
+}
+
+:where([data-app=column]) button.primary,
+:where([data-app=column]) .btn-primary {
+  box-shadow:var(--preview-action-shadow);
+}
+
+:where([data-app=column]) button.primary:active,
+:where([data-app=column]) .btn-primary:active {
+  box-shadow:0 1px 2px rgba(23,35,51,.08);
+}
+
+:where([data-app=column]) body .profile-form .actions>button,
+:where([data-app=column]) body #page-admin>.subnav>button,
+:where([data-app=column]) body .admin-tabs>button,
+:where([data-app=column]) body :is(#loginForm,#signupForm,#registerForm) button {
+  font-size:var(--fs-body)!important;
+}
+
+:where([data-app=column]) body dialog h2 {
+  font-size:var(--fs-section-title-compact);
+  font-weight:var(--fw-strong);
+}
+
+:where([data-app=column]) body #mainNav>button,
+:where([data-app=column]) body .note-top-nav>.nav-item {
+  height:var(--h-menu)!important;
+  min-height:var(--h-menu)!important;
+  padding:var(--sp-10) 0!important;
+}
+
+:where([data-app=column]) body .header-heading>h1 {
+  font:inherit!important;
+}
+
+@media(max-width:700px) {
+  :where([data-app=column]) body .header-heading>h1 {
+    font:600 16px/22px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif!important;
+  }
+  }
+
+:where([data-app=column]) body .btn,
+:where([data-app=column]) body button.primary,
+:where([data-app=column]) body .actions>button,
+:where([data-app=column]) body .subnav>button,
+:where([data-app=column]) body .request-filters>button {
+  font-size:var(--fs-body)!important;
+}
+
+:where([data-app=column]) body .btn,
+:where([data-app=column]) body .subnav>button,
+:where([data-app=column]) body .request-filters>button {
+  font-weight:var(--fw-medium)!important;
+}
+
+:where([data-app=column]) body .tools>button:hover {
+  background:var(--context-fill,var(--c-block))!important;
+}
+
+:where([data-app=column]) body input:focus,
+:where([data-app=column]) body select:focus,
+:where([data-app=column]) body textarea:focus {
+  box-shadow:0 0 0 3px #7299bf28!important;
+  border-color:var(--c-focus)!important;
+}
+
+:where([data-app=column]) body #inventoryTable thead th {
+  border-top:1px solid var(--c-line);
+}
+
+:where([data-app=column]) body #searchForm input,
+:where([data-app=column]) body #searchForm select {
+  background:var(--c-card)!important;
+}
+
+:where([data-app=column]) body .column-command-row>.tools>button {
+  font:var(--fw-medium) 13px/20px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif!important;
+  padding:var(--sp-8) var(--sp-12)!important;
+}
+
+:where([data-app=column]) body .column-command-row>.tools>button:hover {
+  background:var(--context-fill,var(--c-block))!important;
+}
+
+:where([data-app=column]) body .card:not(.approval-compose)>h2,
+:where([data-app=column]) body .card>h3 {
+  font-size:var(--fs-card-title)!important;
+  font-weight:var(--fw-strong)!important;
+  color:var(--c-text);
+}
+
+:where([data-app=column]) body .btn,
+:where([data-app=column]) body button.primary,
+:where([data-app=column]) body .actions>button,
+:where([data-app=column]) body .profile-form .actions>button {
+  font:var(--fw-medium) 14px/21px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif!important;
+}
+
+:where([data-app=column]) body .btn,
+:where([data-app=column]) body .subnav>button,
+:where([data-app=column]) body .request-filters>button {
+  height:auto;
+}
+
+:where([data-app=column]) body .btn,
+:where([data-app=column]) body button.primary,
+:where([data-app=column]) body .actions>button,
+:where([data-app=column]) body .profile-form .actions>button {
+  padding:var(--sp-8) var(--sp-12);
+  box-shadow:none;
+}
+
+:where([data-app=column]) body .btn-primary,
+:where([data-app=column]) body button.primary {
+  color:var(--c-on-primary)!important;
+  background:var(--c-primary)!important;
+  border-color:var(--c-primary)!important;
+}
+
+:where([data-app=column]) body .request-filters>button,
+:where([data-app=column]) body .subnav>button,
+:where([data-app=column]) body .admin-tabs>button {
+  border:1px solid transparent!important;
+  background:transparent!important;
+  box-shadow:none;
+}
+
+:where([data-app=column]) body .request-filters>button,
+:where([data-app=column]) body .subnav>button {
+  min-height:var(--h-control)!important;
+}
+
+:where([data-app=column]) body .request-filters>button,
+:where([data-app=column]) body .subnav>button,
+:where([data-app=column]) body .admin-tabs>button {
+  padding:var(--sp-8) var(--sp-12)!important;
+}
+
+:where([data-app=column]) body .request-filters>button,
+:where([data-app=column]) body .subnav>button {
+  font:500 13px/20px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif!important;
+}
+
+:where([data-app=column]) body .request-filters>button,
+:where([data-app=column]) body .subnav>button,
+:where([data-app=column]) body .admin-tabs>button {
+  color:var(--c-text-sub)!important;
+}
+
+:where([data-app=column]) body .request-filters>button.active,
+:where([data-app=column]) body .subnav>button.active,
+:where([data-app=column]) body .admin-tabs>button.active {
+  background:var(--c-card)!important;
+  border-color:var(--c-line)!important;
+  color:var(--c-text)!important;
+  box-shadow:0 1px 2px #00000005;
+}
+
+:where([data-app=column]) body .request-filters>button.active,
+:where([data-app=column]) body .subnav>button.active {
+  font-weight:var(--fw-strong)!important;
+}
+
+:where([data-app=column]) body .choice-types>label>input[type=radio] {
+  height:1px;
+}
+
+:where([data-app=column]) body form :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {
+  font-weight:var(--fw-regular)!important;
+  color:var(--c-text);
+  font-size:var(--fs-body);
+}
+
+:where([data-app=column]) body form input::placeholder,
+:where([data-app=column]) body form textarea::placeholder {
+  font-weight:var(--fw-regular)!important;
+  color:var(--c-text-sub);
+}
+
+@media(max-width:700px) {
+  :where([data-app=column]) body form :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {
+    font-size:var(--fs-reading);
+  }
+  }
+
+:where([data-app=column]) body #page-admin>.subnav>button.active,
+:where([data-app=column]) body.dark #page-admin>.subnav>button.active {
+  background:transparent!important;
+  border-color:transparent!important;
+}
+
+:where([data-app=column]) body .audit-filter-form input,
+:where([data-app=column]) body .audit-filter-form select {
+  font:400 14px/22px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif;
+}
+
+:where([data-app=column]) body #page-admin .subnav>button,
+:where([data-app=column]) body .admin-tabs>button {
+  font:500 13px/20px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif!important;
+}
+
+:where([data-app=column]) body #page-admin .subnav>button.active,
+:where([data-app=column]) body .admin-tabs>button.active {
+  font-weight:var(--fw-strong)!important;
+}
+
+:where([data-app=column]) body #page-admin .admin-panel button:not(.storage-remove),
+:where([data-app=column]) body .settings-block button {
+  font:500 14px/20px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif!important;
+  min-height:var(--h-control);
+  height:var(--h-control);
+  padding:var(--sp-8) var(--sp-12);
+}
+
+:where([data-app=column]) body #page-admin .admin-panel input[type=file] {
+  padding:var(--sp-8) var(--sp-10);
+  border:1px solid var(--c-line);
+  background:var(--c-block,var(--context-fill,var(--c-block)));
+  color:var(--c-text);
+  font:400 14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif;
+}
+
+:where([data-app=column]) body #page-admin input[type=file]::file-selector-button {
+  font:inherit;
+  border:1px solid var(--c-line);
+  padding:var(--sp-4) var(--sp-8);
+  background:var(--c-card);
+  color:var(--c-text);
+}
+
+@media(max-width:700px) {
+  :where([data-app=column]) body #page-admin .admin-panel input[type=file] {
+    font-size:var(--fs-body);
+  }
+  }
+
+:where([data-app=column]) body #mainNav>button,
+:where([data-app=column]) body .note-top-nav>.nav-item {
+  font-size:var(--fs-body)!important;
+  font-weight:var(--fw-medium)!important;
+  color:var(--c-text-sub)!important;
+}
+
+:where([data-app=column]) body #mainNav>button.active,
+:where([data-app=column]) body .note-top-nav>.nav-item.active {
+  font-weight:var(--fw-strong)!important;
+  color:var(--c-text)!important;
+}
+
+:where([data-app=column]) body.dark #mainNav>button,
+:where([data-app=column]) body.dark .note-top-nav>.nav-item {
+  color:var(--c-text)!important;
+}
+
+:where([data-app=column]) body.dark #mainNav>button.active,
+:where([data-app=column]) body.dark .note-top-nav>.nav-item.active {
+  color:var(--c-on-primary)!important;
+}
+
+@media(max-width:700px) {
+  :where([data-app=column]) body #mainNav>button,
+  :where([data-app=column]) body .note-top-nav>.nav-item {
+    font-size:var(--fs-small)!important;
+    min-height:var(--h-control);
+  }
+  }
+
+:where([data-app=column]) .approval-other-inner textarea {
+  min-height:110px;
+}
+
+:where([data-app=column]) body.dark .api-connection button:is(.primary,.btn-primary) {
+  background:var(--c-primary-hover)!important;
+}
+
+:where([data-app=column]) #page-usage .usage-trial-heading h3 {
+  font-size:var(--fs-card-title);
+  font-weight:var(--fw-strong);
+}
+
+:where([data-app=column]) #page-usage .usage-combo>input {
+  padding-right:36px;
+}
+
+:where([data-app=column]) #page-usage .usage-combo-options>button {
+  min-height:var(--h-control);
+  height:auto;
+  border:0;
+  background:transparent;
+  box-shadow:none;
+  color:var(--context-text,var(--c-text));
+  font-size:var(--fs-body);
+  font-weight:var(--fw-regular);
+  padding:var(--sp-8) var(--sp-10);
+}
+
+:where([data-app=column]) #page-usage .usage-combo-options>button:hover,
+:where([data-app=column]) #page-usage .usage-combo-options>button[aria-selected=true] {
+  background:var(--c-selected);
+}
+
+:where([data-app=column]) #page-usage .usage-overview-heading h2 {
+  font-weight:var(--fw-strong);
+}
+
+:where([data-app=column]) .usage-review-dialog input,
+:where([data-app=column]) .usage-review-dialog select {
+  background:var(--context-fill,var(--c-block));
+  font:inherit;
+}
+
+:where([data-app=column]) .usage-review-fields>button,
+:where([data-app=column]) .usage-review-dialog>.actions>button {
+  padding:var(--sp-10) var(--sp-16);
+}
+
+:where([data-app=column]) .column-journal-heading h2.is-disposed {
+  color:var(--c-danger);
+}
+
+:where([data-app=column]) body.dark .column-journal-heading h2.is-disposed {
+  color:var(--c-now);
+}
+
+:where([data-app=column]) .usage-cost-dialog h2 {
+  font-size:var(--fs-section-title-compact);
+}
+
+:where([data-app=column]) .usage-cost-card h3 {
+  font-size:var(--fs-body);
+  font-weight:var(--fw-strong);
+}
+
+:where([data-app=column]) .usage-cost-dialog .actions button {
+  font-size:var(--fs-body);
+  padding:var(--sp-8) var(--sp-16);
+}
+
+:where([data-app=column]) .usage-cost-price-info input {
+  min-height:var(--h-control);
+  height:var(--h-control);
+  font-size:var(--fs-reading);
+  font-weight:var(--fw-strong);
+  color:var(--context-text,var(--c-text));
+}
+
+:where([data-app=column]) .column-journal-heading h2 {
+  font-size:var(--fs-section-title);
+  font-weight:var(--fw-strong);
+}
+
+:where([data-app=column]) .column-journal-tabs button {
+  height:var(--h-control);
+  min-height:var(--h-control);
+  padding:var(--sp-8) var(--sp-14);
+  font-size:var(--fs-small);
+  font-weight:var(--fw-medium);
+  border:1px solid transparent;
+  background:transparent;
+  color:var(--context-sub,var(--c-text-sub));
+  box-shadow:none;
+}
+
+:where([data-app=column]) .column-journal-tabs button[aria-pressed=true] {
+  color:var(--context-text,var(--c-text));
+}
+
+:where([data-app=column]) .column-journal-event-heading h3 {
+  font-size:var(--fs-body);
+  font-weight:var(--fw-strong);
+}
+
+:where([data-app=column]) .column-journal-pagination button {
+  height:var(--h-control);
+  min-height:var(--h-control);
+}
+
+:where([data-app=column]) .column-journal-dialog>.actions button,
+:where([data-app=column]) .column-journal-pagination button {
+  padding:var(--sp-8) var(--sp-16);
+  font-size:var(--fs-body);
+}
+
+:where([data-app=column]) .column-journal-pagination button {
+  font-weight:var(--fw-medium);
+}
+
+@media(max-width:600px) {
+  :where([data-app=column]) .column-journal-heading h2 {
+    font-size:var(--fs-panel-title);
+  }
+  }
+
+@media(max-width:600px) {
+  :where([data-app=column]) .column-journal-tabs button {
+    padding:var(--sp-8) var(--sp-10);
+  }
+  }
+
+@media(max-width:600px) {
+  :where([data-app=column]) .column-journal-pagination button {
+    padding:var(--sp-8) var(--sp-10);
+  }
+  }
+
+:where([data-app=column]) button.usage-review-clamp {
+  font-size:var(--fs-small);
+}
+
+:where([data-app=column]) button.usage-review-clamp.is-clipped:hover {
+  color:var(--c-primary);
+}
+
+:where([data-app=column]) body .usage-review-dialog .usage-review-fields input {
+  padding:var(--sp-4) var(--sp-10)!important;
+}
+
+:where([data-app=column]) body .usage-review-dialog .usage-review-fields>button.primary {
+  padding:var(--sp-6) var(--sp-16)!important;
+  font:var(--fw-medium) 13px/20px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif!important;
+}
+
+:where([data-app=column]) body .list-controls .date-field>input[type=text] {
+  padding-top:var(--sp-8);
+  padding-bottom:var(--sp-8);
+}
+
+:where([data-app=column]) body .request-filters.has-selection-surface>button.active,
+:where([data-app=column]) body.dark .request-filters.has-selection-surface>button.active {
+  background:transparent!important;
+  border-color:transparent!important;
+}
+
+:where([data-app=column]) #requestTypes input[type=radio]:checked {
+  background:var(--c-primary);
+  border-color:var(--c-primary);
+  box-shadow:inset 0 0 0 3px var(--context-fill,var(--c-block));
+}
+
+:where([data-app=column]) body.dark #requestTypes input[type=radio]:checked {
+  background:var(--c-text-sub);
+  border-color:var(--c-focus);
+}
+
+:where([data-app=column]) body input[type=file] {
+  font:inherit;
+  font-size:var(--fs-body);
+  color:var(--context-text,var(--c-text));
+}
+
+:where([data-app=column]) body input[type=file]::file-selector-button {
+  font:inherit;
+  font-size:var(--fs-small);
+  font-weight:var(--fw-medium);
+  border:1px solid var(--c-line,var(--context-line,var(--c-line)));
+  padding:var(--sp-4) var(--sp-12);
+  background:var(--c-card,var(--context-card,var(--c-card)));
+  color:var(--c-text,var(--context-text,var(--c-text)));
+}
+
+:where([data-app=column]) body input[type=file]::file-selector-button:hover {
+  border-color:var(--c-focus);
+  background:var(--context-fill,var(--c-block));
+}
+
+:where([data-app=column]) body #page-admin .admin-panel input[type=file] {
+  min-height:48px;
+  height:48px;
+}
+
+:where([data-app=column]) body #disposeReasonDialog textarea {
+  font:inherit;
+  padding:var(--sp-10) var(--sp-12);
+}
+
+:where([data-app=column]) .column-journal-tabs button[aria-pressed=true] {
+  background:transparent;
+  border-color:transparent;
+}
+
+:where([data-app=column]) .table-scroll thead th:first-child {
+  border-top-left-radius:var(--r-sm);
+}
+
+
+/* ===== NOTE ===== */
+:where([data-app=note]) button,
+:where([data-app=note]) input,
+:where([data-app=note]) textarea {
+  font:inherit;
+}
+
+:where([data-app=note]) .global-search input {
+  border:0;
+  background:transparent;
+  color:var(--c-text);
+}
+
+:where([data-app=note]) .tree-head button {
+  background:transparent;
+  color:var(--c-text);
+  border:0;
+  font-size:var(--fs-panel-title);
+}
+
+:where([data-app=note]) .tree-search input {
+  background:transparent;
+  border:0;
+  font-size:var(--fs-tiny);
+}
+
+:where([data-app=note]) .title-line h1 {
+  font-weight:var(--fw-strong);
+}
+
+:where([data-app=note]) .btn {
+  border:1px solid var(--c-line);
+  background:var(--c-card);
+  color:var(--c-text);
+  padding:var(--sp-8) var(--sp-12);
+  font-size:var(--fs-caption);
+  font-weight:var(--fw-strong);
+}
+
+:where([data-app=note]) .section-head h2 {
+  font-size:var(--fs-body);
+  font-weight:var(--fw-strong);
+}
+
+:where([data-app=note]) .compose textarea {
+  min-height:50px;
+  border:0;
+  background:transparent;
+  color:var(--c-text);
+  font-size:var(--fs-caption);
+  padding:var(--sp-4);
+}
+
+:where([data-app=note]) .comment-form input {
+  border:1px solid var(--c-line);
+  padding:var(--sp-8) var(--sp-8);
+  font-size:var(--fs-tiny);
+}
+
+:where([data-app=note]) .activity h3 {
+  font-size:var(--fs-tiny);
+}
+
+@media(max-width:700px) {
+  :where([data-app=note]) .title-line h1 {
+    font-size:var(--fs-section-title-compact);
+  }
+  }
+
+:where([data-app=note]) body.dark .topbar,
+:where([data-app=note]) body.dark .right,
+:where([data-app=note]) body.dark .note-card,
+:where([data-app=note]) body.dark .btn,
+:where([data-app=note]) body.dark .icon-button,
+:where([data-app=note]) body.dark .vote {
+  background:var(--c-card);
+  color:var(--c-text);
+}
+
+:where([data-app=note]) body.dark .compose textarea {
+  color:var(--c-text);
+}
+
+:where([data-app=note]) dialog {
+  background:var(--c-card);
+  color:var(--c-text);
+  border:1px solid var(--c-line);
+  padding:var(--sp-24);
+}
+
+:where([data-app=note]) dialog::backdrop {
+  background:var(--c-backdrop);
+}
+
+:where([data-app=note]) dialog h2 {
+  font-size:var(--fs-panel-title);
+}
+
+:where([data-app=note]) dialog input,
+:where([data-app=note]) dialog select {
+  padding:var(--sp-10);
+  border:1px solid var(--c-line);
+  background:var(--c-page);
+  color:var(--c-text);
+  font:inherit;
+}
+
+:where([data-app=note]) .catalog-actions button {
+  background:transparent;
+  border:0;
+  color:var(--c-text-sub);
+  font-size:var(--fs-tiny);
+  padding:var(--sp-2);
+}
+
+:where([data-app=note]) .catalog-actions button:hover {
+  color:var(--c-text);
+}
+
+:where([data-app=note]) .title-actions .btn.favorite-active {
+  border-color:var(--c-favorite);
+  box-shadow:inset 0 0 0 1px var(--c-favorite);
+}
+
+:where([data-app=note]) body.dark .title-actions .btn.favorite-active {
+  border-color:var(--c-favorite);
+  box-shadow:inset 0 0 0 1px var(--c-favorite);
+}
+
+:where([data-app=note]) button.upload {
+  font:inherit;
+}
+
+:where([data-app=note]) .reference-section>h3 {
+  padding-bottom:var(--sp-8);
+  border-bottom:1px solid var(--c-line);
+  font-size:var(--fs-small);
+  color:var(--c-text);
+}
+
+:where([data-app=note]) .rich-note-body td,
+:where([data-app=note]) .rich-note-body th,
+:where([data-app=note]) .rich-note-editor td,
+:where([data-app=note]) .rich-note-editor th {
+  border:1px solid var(--c-line);
+  padding:var(--sp-8);
+  font-size:var(--fs-small);
+}
+
+:where([data-app=note]) .editor-toolbar button {
+  font-size:var(--fs-caption);
+  padding:var(--sp-4) var(--sp-8);
+  background:var(--c-card);
+  color:var(--c-text);
+  border:1px solid var(--c-line);
+}
+
+:where([data-app=note]) .admin-content input:not([type=file]):not([type=checkbox]):not([type=radio]),
+:where([data-app=note]) .admin-content textarea,
+:where([data-app=note]) .admin-content select {
+  padding:var(--sp-12) var(--sp-12);
+  border:1px solid var(--c-line,var(--c-line));
+  background:transparent;
+  color:inherit;
+  font:inherit;
+}
+
+:where([data-app=note]) .comment-form select {
+  border:1px solid var(--c-line);
+  padding:var(--sp-8);
+  background:var(--c-card);
+  color:var(--c-text);
+  font-size:var(--fs-caption);
+}
+
+:where([data-app=note]) .anonymous-toggle input[type=checkbox] {
+  height:16px;
+}
+
+:where([data-app=note]) .btn.danger-outline {
+  border-color:var(--c-danger-border);
+  color:var(--c-danger);
+}
+
+:where([data-app=note]) .comment-form .anonymous-toggle input[type=checkbox] {
+  height:16px!important;
+  padding:0!important;
+}
+
+:where([data-app=note]) :is(.top-actions>button) {
+  font:var(--fw-medium) 12px/18px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;
+}
+
+:where([data-app=note]) :is(#page-profile,#profileBody) .profile-form input {
+  font:400 14px/20px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;
+}
+
+:where([data-app=note]) .admin-tabs>button {
+  font:600 12px/18px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;
+}
+
+:where([data-app=note]) #adminBody>h3:first-child {
+  font-size:var(--fs-reading);
+  font-weight:var(--fw-strong);
+}
+
+:where([data-app=note]) #adminBody .note-admin-table:not(.audit-table) :is(th,td) {
+  padding:var(--sp-12);
+  border-bottom:1px solid var(--c-line);
+}
+
+:where([data-app=note]) #adminBody .note-admin-table:not(.audit-table) th {
+  background:var(--c-block);
+  font-size:var(--fs-caption);
+  font-weight:var(--fw-strong);
+}
+
+:where([data-app=note]) #adminBody .note-admin-table button:not([role=option]) {
+  height:var(--h-control);
+  min-height:var(--h-control);
+  padding:var(--sp-8) var(--sp-12);
+  border:1px solid var(--c-line);
+  background:var(--c-block);
+  color:var(--c-text);
+  font:600 12px/18px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;
+}
+
+:where([data-app=note]) body.dark .top-actions>button,
+:where([data-app=note]) body.dark #adminBody .note-admin-table button:not([role=option]) {
+  background:var(--c-block);
+  color:var(--c-text);
+  border-color:var(--c-line);
+}
+
+:where([data-app=note]) :is(#loginForm,#signupForm,#registerForm) button {
+  height:var(--h-control);
+  min-height:var(--h-control);
+  padding:var(--sp-8) var(--sp-12);
+  border:1px solid var(--c-line);
+  font:600 12px/18px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;
+}
+
+:where([data-app=note]) :is(#loginForm,#signupForm,#registerForm) button:not(.primary):not(.btn-primary) {
+  background:var(--c-block);
+  color:var(--c-text);
+}
+
+:where([data-app=note]) .attachment-dialog textarea {
+  background:var(--c-card);
+  color:var(--c-text);
+  border:1px solid var(--c-line);
+  padding:var(--sp-10);
+}
+
+:where([data-app=note]) .note-admin-table th,
+:where([data-app=note]) .note-admin-table td {
+  padding:var(--sp-12);
+  border-bottom:1px solid var(--c-line);
+}
+
+:where([data-app=note]) #clientLogoForm input[type=color] {
+  height:42px;
+  padding:var(--sp-4);
+}
+
+:where([data-app=note]) .admin-tabs .btn,
+:where([data-app=note]) .admin-content .btn {
+  min-height:var(--h-control);
+  padding:var(--sp-8) var(--sp-12);
+  font-size:var(--fs-small);
+}
+
+:where([data-app=note]) .admin-content h3 {
+  font-size:var(--fs-card-title);
+}
+
+:where([data-app=note]) .brandfetch-candidate .btn {
+  font-size:var(--fs-caption);
+}
+
+:where([data-app=note]) .title-line h1 {
+  font-size:var(--fs-page-title);
+}
+
+:where([data-app=note]) .note-search-picker>input[type=search] {
+  height:42px;
+  padding:var(--sp-8) var(--sp-12);
+  border:1px solid var(--c-line);
+  background:var(--c-card);
+  color:var(--c-text);
+}
+
+:where([data-app=note]) .note-picker-options>button {
+  border:0;
+  background:transparent;
+  color:var(--c-text);
+  padding:var(--sp-8) var(--sp-10);
+  font-size:var(--fs-small);
+}
+
+:where([data-app=note]) .note-picker-options>button:hover,
+:where([data-app=note]) .note-picker-options>button.picker-active {
+  background:var(--c-page);
+}
+
+:where([data-app=note]) body .app>.left .tree-search input {
+  color:var(--c-text);
+}
+
+:where([data-app=note]) #mainNav button {
+  font-weight:var(--fw-medium)!important;
+}
+
+:where([data-app=note]) #mainNav button {
+  background:transparent!important;
+  border:0!important;
+  padding:var(--sp-12) 0!important;
+  box-shadow:none!important;
+  color:var(--c-text)!important;
+  font-size:var(--fs-body)!important;
+}
+
+:where([data-app=note]) #mainNav button.active {
+  font-weight:var(--fw-strong)!important;
+}
+
+@media(max-width:600px) {
+  :where([data-app=note]) input,
+  :where([data-app=note]) select,
+  :where([data-app=note]) textarea {
+    font-size:var(--fs-reading)!important;
+  }
+  }
+
+:where([data-app=note]) input:focus,
+:where([data-app=note]) textarea:focus,
+:where([data-app=note]) select:focus {
+  box-shadow:0 0 0 2px #7c8fa526!important;
+}
+
+:where([data-app=note]) dialog[open] {
+  box-shadow:0 16px 56px rgba(15,23,36,.20);
+}
+
+:where([data-app=note]) body #page-admin>.subnav>button,
+:where([data-app=note]) body :is(#loginForm,#signupForm,#registerForm) button {
+  min-height:var(--h-control);
+  height:auto;
+  padding:var(--sp-8) var(--sp-12);
+}
+
+:where([data-app=note]) body dialog h2 {
+  font-size:var(--fs-section-title-compact);
+  font-weight:var(--fw-strong);
+}
+
+:where([data-app=note]) body .editor-toolbar .btn,
+:where([data-app=note]) body .editor-toolbar button,
+:where([data-app=note]) body .category-navigation .btn {
+  font-size:var(--fs-small)!important;
+}
+
+:where([data-app=note]) body .editor-toolbar .btn,
+:where([data-app=note]) body .category-navigation .btn {
+  padding:var(--sp-6) var(--sp-10);
+}
+
+:where([data-app=note]) body #mainNav>button,
+:where([data-app=note]) body .note-top-nav>.nav-item {
+  padding:var(--sp-10) 0!important;
+}
+
+:where([data-app=note]) body .btn,
+:where([data-app=note]) body .actions>button,
+:where([data-app=note]) body .subnav>button {
+  font-size:var(--fs-body)!important;
+}
+
+:where([data-app=note]) body .btn,
+:where([data-app=note]) body .subnav>button {
+  font-weight:var(--fw-medium)!important;
+}
+
+:where([data-app=note]) body input:focus,
+:where([data-app=note]) body select:focus,
+:where([data-app=note]) body textarea:focus {
+  box-shadow:0 0 0 3px #7299bf28!important;
+  border-color:var(--c-focus)!important;
+}
+
+:where([data-app=note]) body .header-command-row>.top-actions>button {
+  font:var(--fw-medium) 13px/20px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif!important;
+  padding:var(--sp-8) var(--sp-12)!important;
+}
+
+:where([data-app=note]) body .card>h2,
+:where([data-app=note]) body .card>h3,
+:where([data-app=note]) body .right-head h2,
+:where([data-app=note]) body .right .reference-section>h3 {
+  font-size:var(--fs-card-title)!important;
+  font-weight:var(--fw-strong)!important;
+  color:var(--c-text);
+}
+
+:where([data-app=note]) body .btn,
+:where([data-app=note]) body .actions>button,
+:where([data-app=note]) body .profile-form .actions>button {
+  font:var(--fw-medium) 14px/21px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif!important;
+}
+
+:where([data-app=note]) body .btn {
+  min-height:var(--h-control)!important;
+}
+
+:where([data-app=note]) body .btn,
+:where([data-app=note]) body .subnav>button {
+  height:auto;
+}
+
+:where([data-app=note]) body .btn,
+:where([data-app=note]) body .actions>button,
+:where([data-app=note]) body .profile-form .actions>button {
+  padding:var(--sp-8) var(--sp-12);
+  box-shadow:none;
+}
+
+:where([data-app=note]) body .reading-context>.tabs>.tab,
+:where([data-app=note]) body .subnav>button,
+:where([data-app=note]) body .admin-tabs>button {
+  border:1px solid transparent!important;
+  background:transparent!important;
+  box-shadow:none;
+}
+
+:where([data-app=note]) body .reading-context>.tabs>.tab,
+:where([data-app=note]) body .subnav>button,
+:where([data-app=note]) body .admin-tabs>button {
+  padding:var(--sp-8) var(--sp-12)!important;
+}
+
+:where([data-app=note]) body .reading-context>.tabs>.tab,
+:where([data-app=note]) body .subnav>button {
+  font:500 13px/20px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif!important;
+}
+
+:where([data-app=note]) body .reading-context>.tabs>.tab,
+:where([data-app=note]) body .subnav>button,
+:where([data-app=note]) body .admin-tabs>button {
+  color:var(--c-text-sub)!important;
+}
+
+:where([data-app=note]) body .reading-context>.tabs>.tab.active,
+:where([data-app=note]) body .subnav>button.active,
+:where([data-app=note]) body .admin-tabs>button.active {
+  color:var(--c-text)!important;
+}
+
+:where([data-app=note]) body .reading-context>.tabs>.tab.active,
+:where([data-app=note]) body .subnav>button.active {
+  font-weight:var(--fw-strong)!important;
+}
+
+:where([data-app=note]) body form :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {
+  font-weight:var(--fw-regular)!important;
+  color:var(--c-text);
+  font-size:var(--fs-body);
+}
+
+:where([data-app=note]) body form input::placeholder,
+:where([data-app=note]) body form textarea::placeholder {
+  font-weight:var(--fw-regular)!important;
+  color:var(--c-text-sub);
+}
+
+@media(max-width:700px) {
+  :where([data-app=note]) body form :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {
+    font-size:var(--fs-reading);
+  }
+  }
+
+@media(max-width:700px) {
+  :where([data-app=note]) body #noticeForm textarea[name=notice] {
+    min-height:260px;
+  }
+  }
+
+:where([data-app=note]) body .settings-block>h3,
+:where([data-app=note]) body .settings-block>h2 {
+  font-size:var(--fs-panel-title);
+  font-weight:var(--fw-strong);
+}
+
+:where([data-app=note]) body .audit-filter-form input,
+:where([data-app=note]) body .audit-filter-form select {
+  font:400 14px/22px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif;
+}
+
+:where([data-app=note]) body .admin-tabs.has-moving-selection>button {
+  height:var(--h-control);
+}
+
+:where([data-app=note]) body #adminBody>h3 {
+  font-size:var(--fs-panel-title);
+  font-weight:var(--fw-strong);
+}
+
+:where([data-app=note]) body #page-admin .subnav>button,
+:where([data-app=note]) body .admin-tabs>button {
+  font:500 13px/20px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif!important;
+}
+
+:where([data-app=note]) body #page-admin .subnav>button.active,
+:where([data-app=note]) body .admin-tabs>button.active {
+  font-weight:var(--fw-strong)!important;
+}
+
+:where([data-app=note]) body #page-admin .admin-panel button:not(.storage-remove),
+:where([data-app=note]) body #adminBody button.btn,
+:where([data-app=note]) body .settings-block button {
+  font:var(--fw-medium) 14px/20px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif!important;
+  min-height:var(--h-control);
+  height:var(--h-control);
+  padding:var(--sp-8) var(--sp-12);
+}
+
+:where([data-app=note]) body #page-admin .admin-panel input[type=file],
+:where([data-app=note]) body #adminBody input[type=file] {
+  min-height:46px;
+  padding:var(--sp-8) var(--sp-10);
+  border:1px solid var(--c-line);
+  background:var(--c-block);
+  color:var(--c-text);
+  font:400 14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif;
+}
+
+:where([data-app=note]) body #page-admin input[type=file]::file-selector-button,
+:where([data-app=note]) body #adminBody input[type=file]::file-selector-button {
+  font:inherit;
+  border:1px solid var(--c-line);
+  padding:var(--sp-4) var(--sp-8);
+  background:var(--c-card);
+  color:var(--c-text);
+}
+
+@media(max-width:700px) {
+  :where([data-app=note]) body #page-admin .admin-panel input[type=file],
+  :where([data-app=note]) body #adminBody input[type=file] {
+    font-size:var(--fs-body);
+  }
+  }
+
+:where([data-app=note]) .comment-manage-actions .btn {
+  font-size:var(--fs-caption);
+  font-weight:var(--fw-medium);
+  padding:var(--sp-6) var(--sp-10);
+}
+
+:where([data-app=note]) .summary-placeholder h2,
+:where([data-app=note]) .attachment-history-block h2 {
+  font-size:var(--fs-panel-title);
+  font-weight:var(--fw-strong);
+}
+
+:where([data-app=note]) body .note-card .note-review-actions>.vote,
+:where([data-app=note]) body .note-card .note-manage-actions>.btn,
+:where([data-app=note]) body .note-card .note-manage-actions>.comments-link,
+:where([data-app=note]) body .note-card .comment-bottom .vote,
+:where([data-app=note]) body .note-card .comment-manage-actions>.btn,
+:where([data-app=note]) body .note-card .all-note-controls>.all-note-more,
+:where([data-app=note]) body .note-card .all-note-controls .all-note-more {
+  min-height:var(--h-control-xs)!important;
+  padding:var(--sp-4) var(--sp-8)!important;
+  font:var(--fw-medium) 12px/18px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif!important;
+}
+
+:where([data-app=note]) body #mainNav>button,
+:where([data-app=note]) body .note-top-nav>.nav-item {
+  font-size:var(--fs-body)!important;
+  color:var(--c-text-sub)!important;
+}
+
+:where([data-app=note]) body #mainNav>button.active,
+:where([data-app=note]) body .note-top-nav>.nav-item.active {
+  color:var(--c-text)!important;
+}
+
+:where([data-app=note]) body.dark #mainNav>button,
+:where([data-app=note]) body.dark .note-top-nav>.nav-item {
+  color:var(--c-text)!important;
+}
+
+:where([data-app=note]) body.dark #mainNav>button.active,
+:where([data-app=note]) body.dark .note-top-nav>.nav-item.active {
+  color:var(--c-on-primary)!important;
+}
+
+@media(max-width:700px) {
+  :where([data-app=note]) body #mainNav>button,
+  :where([data-app=note]) body .note-top-nav>.nav-item {
+    font-size:var(--fs-small)!important;
+  }
+  }
+
+:where([data-app=note]) body .editor-toolbar button {
+  min-height:var(--h-control-sm);
+  height:var(--h-control-sm);
+  padding:var(--sp-4) var(--sp-8);
+  font-weight:var(--fw-medium);
+  background:var(--c-card);
+  color:var(--c-text);
+  border:1px solid var(--c-line);
+}
+
+:where([data-app=note]) body .editor-toolbar button[aria-pressed=true],
+:where([data-app=note]) body .sketch-tools button[aria-pressed=true] {
+  background:var(--c-selected,var(--c-hierarchy-head));
+  border-color:var(--blue,var(--c-primary));
+}
+
+:where([data-app=note]) body .editor-toolbar select {
+  font:400 12px/20px system-ui;
+}
+
+:where([data-app=note]) body .editor-toolbar input[type=color] {
+  padding:var(--sp-2);
+  border:1px solid var(--c-line);
+}
+
+:where([data-app=note]) body .rich-note-editor th,
+:where([data-app=note]) body .rich-note-body th {
+  background:var(--c-block,var(--c-page));
+  font-weight:var(--fw-strong);
+}
+
+:where([data-app=note]) .editor-image-tools input[type=range] {
+  padding:0;
+}
+
+:where([data-app=note]) .sketch-tools input[type=color] {
+  height:32px;
+  padding:var(--sp-2);
+}
+
+:where([data-app=note]) .sketch-tools input[type=range] {
+  padding:0;
+}
+
+:where([data-app=note]) .editor-image-tools>button {
+  padding:var(--sp-4) var(--sp-8)!important;
+  min-height:var(--h-control-sm)!important;
+  height:var(--h-control-sm)!important;
+}
+
+:where([data-app=note]) body .attachment-dialog label.check>input[type=checkbox] {
+  height:16px!important;
+  padding:0;
+}
+
+:where([data-app=note]) body #noticeForm textarea[name=notice] {
+  height:clamp(360px,55vh,680px);
+  min-height:360px;
+}
+
+:where([data-app=note]) textarea) {
+  padding:var(--sp-10) var(--sp-12);
+  border:1px solid var(--c-line);
+  background:var(--c-page);
+  color:var(--c-text);
+}
+
+:where([data-app=note]) body :is(#appDialog,#loginDialog,#signupDialog,#actionDialog,#storageDialog,#researchDialog,#calendarDialog) :is(.dialog-actions,.actions)>:is(button,.btn) {
+  padding:var(--sp-8) var(--sp-14);
+  font:var(--fw-medium) 14px/20px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif!important;
+}
+
+:where([data-app=note]) body #appDialog .editor-toolbar button {
+  height:var(--h-control-sm);
+  min-height:var(--h-control-sm);
+  padding:var(--sp-6) var(--sp-8);
+  font:500 14px/20px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif!important;
+  border:1px solid transparent;
+  background:transparent;
+  color:var(--c-text);
+  box-shadow:none;
+}
+
+:where([data-app=note]) body #appDialog .editor-toolbar button.editor-icon-button {
+  padding:var(--sp-6);
+}
+
+:where([data-app=note]) body #appDialog .editor-toolbar button:hover {
+  background:var(--c-block,var(--c-page));
+  border-color:var(--c-line);
+}
+
+:where([data-app=note]) body #appDialog .editor-toolbar button[aria-pressed=true] {
+  background:var(--c-selected);
+  border-color:var(--blue,var(--c-primary));
+}
+
+:where([data-app=note]) body .editor-toolbar select {
+  padding:var(--sp-4) var(--sp-8);
+}
+
+:where([data-app=note]) body .editor-toolbar input[type=color] {
+  height:34px;
+  min-height:34px;
+}
+
+:where([data-app=note]) .note-save-warning button {
+  height:var(--h-control);
+  padding:var(--sp-8) var(--sp-14);
+  font:500 14px/20px system-ui;
+}
+
+:where([data-app=note]) body #appDialog .note-draft-status .actions>button {
+  font:var(--fw-medium) 14px/20px system-ui!important;
+}
+
+:where([data-app=note]) body .attachment-dialog .actions>button {
+  padding:var(--sp-8) var(--sp-14);
+  font:var(--fw-medium) 14px/20px system-ui!important;
+}
+
+:where([data-app=note]) .note-save-warning .actions>button {
+  font:var(--fw-medium) 14px/20px system-ui!important;
+  padding:var(--sp-8) var(--sp-14);
+}
+
+:where([data-app=note]) .note-draft-entry h3 {
+  font-size:var(--fs-reading);
+  font-weight:var(--fw-strong);
+}
+
+:where([data-app=note]) body.dark .api-connection button:is(.primary,.btn-primary) {
+  background:var(--c-primary-hover)!important;
+}
+
+:where([data-app=note]) body dialog.attachment-reader-dialog[open] {
+  height:calc(100dvh - 24px);
+  padding:var(--sp-20)!important;
+}
+
+:where([data-app=note]) body dialog.attachment-reader-dialog>h2 {
+  font-size:var(--fs-section-title);
+}
+
+:where([data-app=note]) .attachment-reader-header>h3 {
+  font-size:var(--fs-reading);
+}
+
+@media(max-width:600px) {
+  :where([data-app=note]) body dialog.attachment-reader-dialog[open] {
+    height:calc(100dvh - 16px);
+    padding:var(--sp-14)!important;
+  }
+  }
+
+:where([data-app=note]) .all-notes-heading>h1 {
+  font-weight:var(--fw-strong);
+}
+
+:where([data-app=note]) .all-notes-pagination>button {
+  height:var(--h-control);
+  padding:var(--sp-8) var(--sp-10);
+  font-weight:var(--fw-medium);
+  border:1px solid var(--c-line);
+}
+
+:where([data-app=note]) .all-notes-pagination>button[aria-current=page] {
+  background:var(--c-primary);
+  border-color:var(--c-primary);
+  color:var(--c-on-primary);
+}
+
+:where([data-app=note]) body dialog textarea {
+  min-height:128px;
+  padding:var(--sp-12);
+  border:1px solid var(--c-line);
+  background:var(--c-page);
+  color:var(--c-text);
+  font:400 14px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;
+}
+
+:where([data-app=note]) body #editCommentForm textarea {
+  height:clamp(180px,30vh,320px);
+  min-height:180px;
+}
+
+:where([data-app=note]) body #editCommentForm .dialog-actions>.btn {
+  padding:var(--sp-8) var(--sp-16);
+  font-size:var(--fs-body);
+}
+
+@media(max-width:700px) {
+  :where([data-app=note]) body dialog textarea {
+    font-size:var(--fs-reading);
+  }
+  }
+
+@media(max-width:700px) {
+  :where([data-app=note]) body #editCommentForm textarea {
+    height:220px;
+  }
+  }
+
+:where([data-app=note]) .journal-import-dialog h2 {
+  font-size:var(--fs-section-title-compact);
+}
+
+:where([data-app=note]) .journal-import-dialog input:not([type=checkbox]) {
+  height:42px;
+  border:1px solid var(--c-line);
+  background:var(--c-block,var(--c-card));
+  color:var(--c-text);
+  padding:var(--sp-8) var(--sp-12);
+  font:inherit;
+}
+
+:where([data-app=note]) .journal-import-dialog input[type=file] {
+  height:auto;
+  min-height:42px;
+}
+
+:where([data-app=note]) .journal-import-check input {
+  height:18px;
+}
+
+:where([data-app=note]) .journal-import-dialog .actions button {
+  font-size:var(--fs-body);
+}
+
+:where([data-app=note]) .journal-pane-heading h2 {
+  font-size:var(--fs-panel-title);
+  font-weight:var(--fw-strong);
+}
+
+:where([data-app=note]) .journal-pane button {
+  font-size:var(--fs-body);
+  font-weight:var(--fw-medium);
+}
+
+:where([data-app=note]) .journal-pane button {
+  height:var(--h-control);
+  min-height:var(--h-control);
+}
+
+:where([data-app=note]) .journal-import-row input[aria-invalid=true] {
+  border-color:var(--c-danger-border)!important;
+  box-shadow:0 0 0 2px #bf4b4b20;
+}
+
+:where([data-app=note]) .journal-common-document h2 {
+  font-size:var(--fs-section-title-compact);
+}
+
+:where([data-app=note]) .journal-mark-form textarea {
+  min-height:60px;
+  font:inherit;
+  font-size:var(--fs-body);
+}
+
+:where([data-app=note]) .journal-import-row input[readonly] {
+  background:var(--c-block,var(--c-page));
+  color:var(--c-text-sub);
+}
+
+:where([data-app=note]) .pdf-zoom-toolbar input[type=range] {
+  height:18px;
+  min-height:0;
+  padding:0;
+  border:0;
+  background:transparent;
+  box-shadow:none;
+}
+
+:where([data-app=note]) .pdf-zoom-toolbar>.btn {
+  height:var(--h-control-sm);
+  min-height:var(--h-control-sm);
+  padding:var(--sp-4) var(--sp-8);
+  font-size:var(--fs-caption);
+  font-weight:var(--fw-regular);
+}
+
+:where([data-app=note]) .journal-import-selection .btn {
+  height:var(--h-control-sm);
+  min-height:var(--h-control-sm);
+  padding:var(--sp-4) var(--sp-12);
+  font-size:var(--fs-small);
+  font-weight:var(--fw-regular);
+}
+
+:where([data-app=note]) .journal-pending-row .btn {
+  height:var(--h-control);
+  min-height:var(--h-control);
+  font-size:var(--fs-body);
+  font-weight:var(--fw-regular);
+}
+
+:where([data-app=note]) #confirmJournalPlacement .actions .btn {
+  font-size:var(--fs-body);
+}
+
+:where([data-app=note]) .journal-placement-target select {
+  height:var(--h-control);
+  min-height:var(--h-control);
+  font-size:var(--fs-body);
+  font-weight:var(--fw-regular);
+  border:1px solid var(--c-line);
+  background:var(--c-card);
+  color:var(--c-text);
+  padding:var(--sp-6) var(--sp-10);
+}
+
+:where([data-app=note]) #appDialog.note-editor-compact .note-meta-row input[name=title],
+:where([data-app=note]) #appDialog.note-editor-compact .note-meta-row select {
+  height:44px!important;
+  min-height:44px!important;
+  font-size:var(--fs-body)!important;
+  background:var(--c-card);
+}
+
+:where([data-app=note]) #appDialog.note-editor-compact .editor-tool-select select {
+  font-size:var(--fs-small)!important;
+  min-height:30px!important;
+  height:30px!important;
+  background:var(--c-card)!important;
+}
+
+:where([data-app=note]) #appDialog.note-editor-compact .editor-color-tool input {
+  height:27px!important;
+  min-height:27px!important;
+  padding:var(--sp-4)!important;
+}
+
+:where([data-app=note]) #appDialog.note-editor-compact .editor-toolbar button {
+  font-size:var(--fs-small)!important;
+  border:0!important;
+  padding:var(--sp-4) var(--sp-8)!important;
+}
+
+:where([data-app=note]) #appDialog.note-editor-compact .editor-toolbar button:hover {
+  background:var(--c-block)!important;
+}
+
+:where([data-app=note]) #appDialog.note-editor-compact .dialog-actions .btn {
+  padding:var(--sp-8) var(--sp-16)!important;
+}
+
+:where([data-app=note]) .journal-heading-actions .btn {
+  height:var(--h-control-xs);
+  min-height:var(--h-control-xs);
+  padding:var(--sp-2) var(--sp-10);
+  font-size:var(--fs-small);
+  font-weight:var(--fw-medium);
+}
+
+:where([data-app=note]) .pdf-zoom-floating input[type=range] {
+  height:96px;
+}
+
+:where([data-app=note]) body .journal-heading-actions>.btn {
+  height:var(--h-control-xs)!important;
+  min-height:var(--h-control-xs)!important;
+  padding:var(--sp-2) var(--sp-10)!important;
+  font-size:var(--fs-small)!important;
+}
+
+:where([data-app=note]) body #profileBody .profile-form label.profile-check input[type=checkbox] {
+  height:18px!important;
+  min-height:18px!important;
+  padding:0!important;
+}
+
+:where([data-app=note]) .run-table th {
+  padding:0 var(--sp-10);
+}
+
+:where([data-app=note]) .run-table th,
+:where([data-app=note]) .run-grad th {
+  font-weight:var(--fw-medium);
+  color:var(--c-text-sub);
+  background:var(--c-block);
+  border-bottom:1px solid var(--c-line);
+}
+
+:where([data-app=note]) .run-table th+th,
+:where([data-app=note]) .run-grad th+th,
+:where([data-app=note]) .run-table td+td,
+:where([data-app=note]) .run-grad td+td {
+  border-left:1px solid var(--c-line);
+}
+
+:where([data-app=note]) .run-grad th:first-child,
+:where([data-app=note]) .run-table th:first-child {
+  border-left-color:transparent;
+}
+
+:where([data-app=note]) .run-cell input {
+  height:var(--run-row);
+  min-height:0;
+  padding:0 var(--sp-10);
+  border:0;
+  background:transparent;
+  box-shadow:none;
+  color:var(--c-text);
+  font:inherit;
+}
+
+@media(pointer:coarse) {
+  :where([data-app=note]) .run-cell input.is-fill-source {
+    background:var(--c-card);
+    box-shadow:inset 0 0 0 2px var(--c-primary);
+  }
+  }
+
+:where([data-app=note]) .run-cell input:focus {
+  background:var(--c-card);
+  box-shadow:inset 0 0 0 2px var(--c-primary);
+}
+
+:where([data-app=note]) .run-cell.is-unknown input {
+  color:var(--c-danger);
+}
+
+:where([data-app=note]) .run-check input {
+  height:16px;
+}
+
+:where([data-app=note]) .run-card h3 {
+  font-size:var(--fs-card-title);
+  font-weight:var(--fw-strong);
+}
+
+:where([data-app=note]) .run-method-tabs button {
+  min-height:0;
+  padding:0 var(--sp-12);
+  border:1px solid transparent;
+  background:transparent;
+  box-shadow:none;
+  color:var(--c-text-sub);
+  font-weight:var(--fw-medium);
+}
+
+:where([data-app=note]) .run-method-tabs button.is-active {
+  background:var(--c-card);
+  border-color:var(--c-line);
+  color:var(--c-text);
+}
+
+:where([data-app=note]) .run-start input,
+:where([data-app=note]) .run-method-fields input {
+  height:36px;
+  min-height:0;
+  padding:0 var(--sp-10);
+  border:1px solid var(--c-line);
+  background:var(--c-card);
+  box-shadow:none;
+  color:var(--c-text);
+  font:inherit;
+}
+
+:where([data-app=note]) .run-start input:focus,
+:where([data-app=note]) .run-method-fields input:focus {
+  border-color:var(--c-primary);
+  box-shadow:0 0 0 3px var(--c-primary-soft);
+}
+
+:where([data-app=note]) .run-grad tr.is-invalid input {
+  color:var(--c-danger);
+}
+
+:where([data-app=note]) .run-table tbody tr.is-checked td,
+:where([data-app=note]) .run-table tbody tr.is-checked td input {
+  font-weight:var(--fw-strong);
+}
+
+:where([data-app=note]) .run-table,
+:where([data-app=note]) .run-grad,
+:where([data-app=note]) .run-kv,
+:where([data-app=note]) .run-sst,
+:where([data-app=note]) .run-cell input,
+:where([data-app=note]) .run-start input,
+:where([data-app=note]) .run-method-fields input,
+:where([data-app=note]) .run-pop {
+  font-size:var(--fs-body);
+}
+
+:where([data-app=note]) .run-table th,
+:where([data-app=note]) .run-grad th,
+:where([data-app=note]) .run-start label,
+:where([data-app=note]) .run-method-fields label,
+:where([data-app=note]) .run-note,
+:where([data-app=note]) .run-channels-title,
+:where([data-app=note]) .run-channels span {
+  font-size:var(--fs-caption);
+}
+
+:where([data-app=note]) .run-table th,
+:where([data-app=note]) .run-grad th,
+:where([data-app=note]) .run-table td,
+:where([data-app=note]) .run-grad td {
+  height:var(--h-input);
+}
+
+:where([data-app=note]) .run-method-tabs button {
+  height:var(--h-control-sm);
+  font-size:var(--fs-body);
+}
+
+:where([data-app=note]) .run-memo-head input {
+  height:var(--h-input);
+  min-height:0;
+  padding:0 var(--sp-10);
+  border:0;
+  background:transparent;
+  box-shadow:none;
+  color:var(--c-text-sub);
+  font:inherit;
+  font-size:var(--fs-caption);
+  font-weight:var(--fw-medium);
+}
+
+:where([data-app=note]) .run-memo-head input:focus {
+  background:var(--c-card);
+  box-shadow:inset 0 0 0 2px var(--c-primary);
+}
+
+:where([data-app=note]) .run-grad .run-cell input {
+  padding:0 var(--sp-8);
+}
+
+:where([data-app=note]) .run-grad th {
+  padding:var(--sp-4) var(--sp-8);
+}
+
+:where([data-app=note]) .run-vendor button {
+  height:var(--h-control-sm);
+  min-height:0;
+  padding:0 var(--sp-12);
+  border:1px solid transparent;
+  background:transparent;
+  box-shadow:none;
+  color:var(--c-text-sub);
+  font-size:var(--fs-body);
+  font-weight:var(--fw-medium);
+}
+
+:where([data-app=note]) .run-vendor button.is-active {
+  color:var(--c-text);
+}
+
+:where([data-app=note]) .run-grad th,
+:where([data-app=note]) .run-grad .run-cell input {
+  padding-left:var(--sp-6);
+  padding-right:var(--sp-4);
+}
+
+:where([data-app=note]) .run-vendor button.is-active {
+  background:transparent;
+  border-color:transparent;
+}
+
+:where([data-app=note]) .run-grad td.is-bad input {
+  color:var(--c-danger);
+  background:var(--c-danger-soft);
+}
+
+:where([data-app=note]) .run-toolbar .btn {
+  height:var(--h-control);
+  min-height:0;
+  padding-top:0;
+  padding-bottom:0;
+}
+
+:where([data-app=note]) .run-plan .run-toolbar .run-start input {
+  height:36px;
+}
+
+:where([data-app=note]) #adminBody .product-departments-table:not(.audit-table) :is(th,td) {
+  padding:var(--sp-14) var(--sp-20);
+}
+
+:where([data-app=note]) #adminBody .product-departments-table:not(.audit-table) th:nth-child(3) {
+  padding-left:calc(var(--sp-20) + var(--sp-18));
+}
+
+:where([data-app=note]) .product-journal-version-head>h3 {
+  font-size:var(--fs-panel-title);
+  font-weight:var(--fw-strong);
+}
+
+:where([data-app=note]) #adminBody .note-admin-table thead th:first-child {
+  border-top-left-radius:var(--r-sm);
+}
+
+:where([data-app=note]) #adminBody .note-admin-table thead th:last-child {
+  border-top-right-radius:var(--r-sm);
+  border-bottom-right-radius:var(--r-sm);
+}
+
+
 /* ===== shared/design/base.css ===== */
 /* AiLAB 새 업무 페이지의 기본 모양. <body class="ailab-page">에만 적용되어 기존 컬럼·노트 화면에는 영향이 없다.
    값은 컬럼·노트 실제 화면(2026-11-12 측정)과 같게 맞췄다. 색·크기는 tokens.css 변수만 쓴다. */
@@ -3187,12 +5316,6 @@ body {
   font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;
 }
 
-button,
-input,
-textarea {
-  font:inherit;
-}
-
 button {
   cursor:pointer;
 }
@@ -3244,11 +5367,8 @@ button {
 }
 
 .global-search input {
-  border:0;
   outline:0;
-  background:transparent;
   width:100%;
-  color:var(--c-text);
 }
 
 .icon-button {
@@ -3309,13 +5429,6 @@ button {
   padding:0 var(--sp-10) var(--sp-8);
 }
 
-.tree-head button {
-  background:transparent;
-  color:var(--c-text);
-  border:0;
-  font-size:var(--fs-panel-title);
-}
-
 .tree-search {
   margin:0 var(--sp-4) var(--sp-10);
   height:32px;
@@ -3329,10 +5442,7 @@ button {
 
 .tree-search input {
   width:100%;
-  background:transparent;
-  border:0;
   outline:0;
-  font-size:var(--fs-tiny);
 }
 
 .tree {
@@ -3398,7 +5508,6 @@ button {
 .title-line h1 {
   letter-spacing:-.8px;
   margin:0;
-  font-weight:var(--fw-strong);
 }
 
 .badge {
@@ -3416,13 +5525,7 @@ button {
 }
 
 .btn {
-  border:1px solid var(--c-line);
-  background:var(--c-card);
-  color:var(--c-text);
   border-radius:var(--r-md);
-  padding:var(--sp-8) var(--sp-12);
-  font-size:var(--fs-caption);
-  font-weight:var(--fw-strong);
 }
 
 .btn:hover {
@@ -3464,9 +5567,7 @@ button {
 }
 
 .section-head h2 {
-  font-size:var(--fs-body);
   margin:0;
-  font-weight:var(--fw-strong);
 }
 
 .section-head span {
@@ -3556,14 +5657,8 @@ button {
 
 .compose textarea {
   resize:vertical;
-  min-height:50px;
   flex:1;
-  border:0;
   outline:0;
-  background:transparent;
-  color:var(--c-text);
-  font-size:var(--fs-caption);
-  padding:var(--sp-4);
 }
 
 .compose-footer {
@@ -3604,10 +5699,7 @@ button {
 
 .comment-form input {
   flex:1;
-  border:1px solid var(--c-line);
   border-radius:var(--r-sm);
-  padding:var(--sp-8) var(--sp-8);
-  font-size:var(--fs-tiny);
   outline-color:var(--c-line-strong);
 }
 
@@ -3716,7 +5808,6 @@ button {
 }
 
 .activity h3 {
-  font-size:var(--fs-tiny);
   margin:0 0 var(--sp-12);
 }
 
@@ -3750,9 +5841,7 @@ button {
 @media(max-width:700px) {
   
 
-  .title-line h1 {
-    font-size:var(--fs-section-title-compact);
-  }
+  
 
   .page-title {
     display:block;
@@ -3920,16 +6009,6 @@ body.dark {
   --amber-soft:var(--c-warning-soft);
 }
 
-body.dark .topbar,
-body.dark .right,
-body.dark .note-card,
-body.dark .btn,
-body.dark .icon-button,
-body.dark .vote {
-  background:var(--c-card);
-  color:var(--c-text);
-}
-
 body.dark .left {
   background:var(--c-block);
 }
@@ -3959,40 +6038,22 @@ body.dark .note-bottom {
   border-color:var(--c-line);
 }
 
-body.dark .compose textarea {
-  color:var(--c-text);
-}
-
 dialog {
   width:640px;
   max-width:calc(100vw - 28px);
   max-height:85vh;
   overflow:auto;
-  background:var(--c-card);
-  color:var(--c-text);
-  border:1px solid var(--c-line);
   border-radius:var(--r-lg);
-  padding:var(--sp-24);
-}
-
-dialog::backdrop {
-  background:var(--c-backdrop);
 }
 
 dialog h2 {
-  font-size:var(--fs-panel-title);
   margin:0 0 var(--sp-18);
 }
 
 dialog input,
 dialog select {
   width:100%;
-  padding:var(--sp-10);
-  border:1px solid var(--c-line);
   border-radius:var(--r-md);
-  background:var(--c-page);
-  color:var(--c-text);
-  font:inherit;
 }
 
 dialog label {
@@ -4408,18 +6469,6 @@ body.dark {
   padding:var(--sp-4) var(--sp-2) 0;
 }
 
-.catalog-actions button {
-  background:transparent;
-  border:0;
-  color:var(--c-text-sub);
-  font-size:var(--fs-tiny);
-  padding:var(--sp-2);
-}
-
-.catalog-actions button:hover {
-  color:var(--c-text);
-}
-
 .dialog-actions {
   align-items:center;
 }
@@ -4457,16 +6506,6 @@ body.dark {
   align-items:baseline;
   gap:var(--sp-8);
   margin:var(--sp-4) 0;
-}
-
-.title-actions .btn.favorite-active {
-  border-color:var(--c-favorite);
-  box-shadow:inset 0 0 0 1px var(--c-favorite);
-}
-
-body.dark .title-actions .btn.favorite-active {
-  border-color:var(--c-favorite);
-  box-shadow:inset 0 0 0 1px var(--c-favorite);
 }
 
 .staff-directory>.staff-entry {
@@ -4539,7 +6578,6 @@ body.dark .title-actions .btn.favorite-active {
 button.upload {
   width:100%;
   text-align:left;
-  font:inherit;
   cursor:pointer;
 }
 
@@ -4620,10 +6658,6 @@ body.dark .client-logo-frame {
   align-items:center;
   gap:var(--sp-8);
   margin:0 0 var(--sp-12);
-  padding-bottom:var(--sp-8);
-  border-bottom:1px solid var(--c-line);
-  font-size:var(--fs-small);
-  color:var(--c-text);
 }
 
 .reference-section>h3 span {
@@ -4748,15 +6782,6 @@ body.dark .note-card .vote.review-rejected {
   overflow-wrap:anywhere;
 }
 
-.rich-note-body td,
-.rich-note-body th,
-.rich-note-editor td,
-.rich-note-editor th {
-  border:1px solid var(--c-line);
-  padding:var(--sp-8);
-  font-size:var(--fs-small);
-}
-
 .rich-note-body blockquote,
 .rich-note-editor blockquote {
   border-left:3px solid var(--c-line);
@@ -4800,11 +6825,6 @@ body.dark .note-card .vote.review-rejected {
 }
 
 .editor-toolbar button {
-  font-size:var(--fs-caption);
-  padding:var(--sp-4) var(--sp-8);
-  background:var(--c-card);
-  color:var(--c-text);
-  border:1px solid var(--c-line);
   border-radius:var(--r-sm);
 }
 
@@ -4988,12 +7008,7 @@ body.dark .logo-plate .client-logo {
   box-sizing:border-box;
   width:100%;
   margin-top:var(--sp-8);
-  padding:var(--sp-12) var(--sp-12);
-  border:1px solid var(--c-line,var(--c-line));
   border-radius:var(--r-md);
-  background:transparent;
-  color:inherit;
-  font:inherit;
 }
 
 .admin-content input[type=file] {
@@ -5060,12 +7075,7 @@ body.dark .admin-content {
 }
 
 .comment-form select {
-  border:1px solid var(--c-line);
   border-radius:var(--r-sm);
-  padding:var(--sp-8);
-  background:var(--c-card);
-  color:var(--c-text);
-  font-size:var(--fs-caption);
 }
 
 .comment-form input {
@@ -5132,7 +7142,6 @@ body.dark .admin-content {
 
 .anonymous-toggle input[type=checkbox] {
   width:16px!important;
-  height:16px;
   display:inline-block!important;
   margin:0!important;
   accent-color:var(--c-text-sub);
@@ -5148,11 +7157,6 @@ body.dark .admin-content {
 
 .comment-form .btn {
   flex:0 0 auto;
-}
-
-.btn.danger-outline {
-  border-color:var(--c-danger-border);
-  color:var(--c-danger);
 }
 
 .comment-delete {
@@ -5259,8 +7263,6 @@ body.dark .search-match {
   width:16px!important;
   min-width:16px!important;
   max-width:16px!important;
-  height:16px!important;
-  padding:0!important;
   appearance:auto;
   border-radius:var(--r-xs);
 }
@@ -5502,7 +7504,6 @@ body.dark .left {
   justify-content:center;
   box-sizing:border-box;
   flex:0 0 auto;
-  font:var(--fw-medium) 12px/18px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;
 }
 
 .left {
@@ -5672,7 +7673,6 @@ body.dark .left {
   box-sizing:border-box;
   max-height:42px;
   margin-top:var(--sp-8);
-  font:400 14px/20px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;
 }
 
 .profile-form .actions {
@@ -5696,7 +7696,6 @@ body.dark .left {
 
 .admin-tabs>button {
   box-sizing:border-box;
-  font:600 12px/18px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;
 }
 
 .admin-content {
@@ -5709,8 +7708,6 @@ body.dark .left {
 }
 
 #adminBody>h3:first-child {
-  font-size:var(--fs-reading);
-  font-weight:var(--fw-strong);
   line-height:1.5;
   margin:0 0 var(--sp-16);
 }
@@ -5730,8 +7727,6 @@ body.dark .left {
 }
 
 #adminBody .note-admin-table:not(.audit-table) :is(th,td) {
-  padding:var(--sp-12);
-  border-bottom:1px solid var(--c-line);
   text-align:left;
   vertical-align:top;
 }
@@ -5740,23 +7735,13 @@ body.dark .left {
   position:sticky;
   top:0;
   z-index:3;
-  background:var(--c-block);
-  font-size:var(--fs-caption);
-  font-weight:var(--fw-strong);
   white-space:nowrap;
 }
 
 #adminBody .note-admin-table button:not([role=option]) {
   box-sizing:border-box;
-  height:var(--h-control);
-  min-height:var(--h-control);
-  padding:var(--sp-8) var(--sp-12);
   margin:var(--sp-4);
-  border:1px solid var(--c-line);
   border-radius:var(--r-md);
-  background:var(--c-block);
-  color:var(--c-text);
-  font:600 12px/18px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;
 }
 
 .admin-content :is(button,input,textarea,select):focus-visible {
@@ -5768,13 +7753,6 @@ body.dark .left {
   .admin-tabs {
     gap:var(--sp-6);
   }
-}
-
-body.dark .top-actions>button,
-body.dark #adminBody .note-admin-table button:not([role=option]) {
-  background:var(--c-block);
-  color:var(--c-text);
-  border-color:var(--c-line);
 }
 
 /* Shared sign-in and registration form metrics. */
@@ -5790,12 +7768,7 @@ body.dark #adminBody .note-admin-table button:not([role=option]) {
 
 :is(#loginForm,#signupForm,#registerForm) button {
   box-sizing:border-box;
-  height:var(--h-control);
-  min-height:var(--h-control);
-  padding:var(--sp-8) var(--sp-12);
-  border:1px solid var(--c-line);
   border-radius:var(--r-md);
-  font:600 12px/18px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;
 }
 
 :is(#loginForm,#signupForm,#registerForm) :is(.error,#loginMessage,#signupMessage) {
@@ -5803,11 +7776,6 @@ body.dark #adminBody .note-admin-table button:not([role=option]) {
   line-height:1.5;
   margin:var(--sp-12) 0;
   color:var(--c-danger);
-}
-
-:is(#loginForm,#signupForm,#registerForm) button:not(.primary):not(.btn-primary) {
-  background:var(--c-block);
-  color:var(--c-text);
 }
 
 #profileBody .error[data-outcome=success] {
@@ -5892,11 +7860,7 @@ body.dark .profile-review-badge.review-rejected {
 .attachment-dialog textarea {
   width:100%;
   box-sizing:border-box;
-  background:var(--c-card);
-  color:var(--c-text);
-  border:1px solid var(--c-line);
   border-radius:var(--r-sm);
-  padding:var(--sp-10);
 }
 
 .attachment-dialog label {
@@ -6000,9 +7964,7 @@ body.dark .topbar .tool-btn {
 
 .note-admin-table th,
 .note-admin-table td {
-  padding:var(--sp-12);
   text-align:left;
-  border-bottom:1px solid var(--c-line);
   vertical-align:top;
 }
 
@@ -6097,8 +8059,6 @@ body.dark .topbar .tool-btn {
 
 #clientLogoForm input[type=color] {
   width:80px;
-  height:42px;
-  padding:var(--sp-4);
 }
 
 #clientLogoForm .logo-reset input {
@@ -6126,9 +8086,6 @@ body.dark .topbar .tool-btn {
 
 .admin-tabs .btn,
 .admin-content .btn {
-  min-height:var(--h-control);
-  padding:var(--sp-8) var(--sp-12);
-  font-size:var(--fs-small);
   border-radius:var(--r-sm);
   line-height:18px;
 }
@@ -6140,7 +8097,6 @@ body.dark .topbar .tool-btn {
 }
 
 .admin-content h3 {
-  font-size:var(--fs-card-title);
   margin:var(--sp-20) 0 var(--sp-12);
 }
 
@@ -6245,10 +8201,6 @@ body.dark .connection-settings {
 
 .brandfetch-candidate .actions {
   flex-wrap:wrap;
-}
-
-.brandfetch-candidate .btn {
-  font-size:var(--fs-caption);
 }
 
 @media(max-width:700px) {
@@ -6486,10 +8438,6 @@ body.dark .note-attachment:focus-visible {
 
 .crumb b {
   font-weight:var(--fw-strong);
-}
-
-.title-line h1 {
-  font-size:var(--fs-page-title);
 }
 
 .app.choosing .tree-head,
@@ -6878,12 +8826,7 @@ body.dark .note-top-nav>#profileBtn.active {
 .note-search-picker>input[type=search] {
   width:100%;
   min-width:0;
-  height:42px;
-  padding:var(--sp-8) var(--sp-12);
-  border:1px solid var(--c-line);
   border-radius:var(--r-md);
-  background:var(--c-card);
-  color:var(--c-text);
 }
 
 .note-picker-options {
@@ -6907,17 +8850,7 @@ body.dark .note-top-nav>#profileBtn.active {
   text-align:left;
   white-space:normal;
   overflow-wrap:anywhere;
-  border:0;
   border-radius:var(--r-sm);
-  background:transparent;
-  color:var(--c-text);
-  padding:var(--sp-8) var(--sp-10);
-  font-size:var(--fs-small);
-}
-
-.note-picker-options>button:hover,
-.note-picker-options>button.picker-active {
-  background:var(--c-page);
 }
 
 .picker-empty {
@@ -6988,10 +8921,6 @@ body .app>.left .tree-search {
   background:var(--c-card);
   border-color:var(--c-line);
   color:var(--c-text-sub);
-}
-
-body .app>.left .tree-search input {
-  color:var(--c-text);
 }
 
 .left::-webkit-scrollbar-track {
@@ -7267,10 +9196,6 @@ body.attachments-denied .note-attachments {
   display:none!important;
 }
 
-#mainNav button {
-  font-weight:var(--fw-medium)!important;
-}
-
 #mainNav {
   gap:var(--sp-20)!important;
   overflow-x:auto;
@@ -7282,17 +9207,7 @@ body.attachments-denied .note-attachments {
 #mainNav button {
   position:relative;
   flex-shrink:0;
-  background:transparent!important;
-  border:0!important;
   border-radius:0!important;
-  padding:var(--sp-12) 0!important;
-  box-shadow:none!important;
-  color:var(--c-text)!important;
-  font-size:var(--fs-body)!important;
-}
-
-#mainNav button.active {
-  font-weight:var(--fw-strong)!important;
 }
 
 #preview-line {
@@ -7309,11 +9224,7 @@ body.attachments-denied .note-attachments {
 }
 
 @media(max-width:600px) {
-  input,
-  select,
-  textarea {
-    font-size:var(--fs-reading)!important;
-  }
+  
 
   body>header,
   .topbar {
@@ -7428,7 +9339,6 @@ input:focus,
 textarea:focus,
 select:focus {
   outline:0;
-  box-shadow:0 0 0 2px #7c8fa526!important;
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -7502,10 +9412,6 @@ body.dark .selection-grid>section {
   border-color:var(--c-line);
 }
 
-dialog[open] {
-  box-shadow:0 16px 56px rgba(15,23,36,.20);
-}
-
 .btn-primary {
   box-shadow:var(--preview-action-shadow);
 }
@@ -7552,17 +9458,8 @@ body :is(#loginForm,#signupForm,#registerForm) button {
   letter-spacing:0;
 }
 
-body #page-admin>.subnav>button,
-body :is(#loginForm,#signupForm,#registerForm) button {
-  min-height:var(--h-control);
-  height:auto;
-  padding:var(--sp-8) var(--sp-12);
-}
-
 body dialog h2 {
-  font-size:var(--fs-section-title-compact);
   line-height:1.5;
-  font-weight:var(--fw-strong);
 }
 
 body .card>h2,
@@ -7577,17 +9474,6 @@ body header h1 {
 
 body .brand-title .app-version {
   font-weight:var(--fw-medium)!important;
-}
-
-body .editor-toolbar .btn,
-body .editor-toolbar button,
-body .category-navigation .btn {
-  font-size:var(--fs-small)!important;
-}
-
-body .editor-toolbar .btn,
-body .category-navigation .btn {
-  padding:var(--sp-6) var(--sp-10);
 }
 
 @media(max-width:600px) {
@@ -7764,7 +9650,6 @@ body .header-command-row>.top-actions {
 body #mainNav>button,
 body .note-top-nav>.nav-item {
   margin:0!important;
-  padding:var(--sp-10) 0!important;
   box-sizing:border-box;
 }
 
@@ -7932,17 +9817,6 @@ body .page>.card {
   padding:var(--sp-24);
 }
 
-body .btn,
-body .actions>button,
-body .subnav>button {
-  font-size:var(--fs-body)!important;
-}
-
-body .btn,
-body .subnav>button {
-  font-weight:var(--fw-medium)!important;
-}
-
 body .btn-primary {
   box-shadow:0 1px 2px #0000000a;
 }
@@ -7963,8 +9837,6 @@ body input:focus,
 body select:focus,
 body textarea:focus {
   outline:0;
-  box-shadow:0 0 0 3px #7299bf28!important;
-  border-color:var(--c-focus)!important;
 }
 
 body .bar.filter {
@@ -8275,11 +10147,6 @@ body>header,
   border-color:var(--c-line);
 }
 
-body .header-command-row>.top-actions>button {
-  font:var(--fw-medium) 13px/20px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif!important;
-  padding:var(--sp-8) var(--sp-12)!important;
-}
-
 body #sessionLabel {
   font-size:var(--fs-caption)!important;
   line-height:18px;
@@ -8310,33 +10177,13 @@ body .card>h2,
 body .card>h3,
 body .right-head h2,
 body .right .reference-section>h3 {
-  font-size:var(--fs-card-title)!important;
-  font-weight:var(--fw-strong)!important;
   line-height:1.5!important;
-  color:var(--c-text);
 }
 
 body .btn,
 body .actions>button,
 body .profile-form .actions>button {
-  font:var(--fw-medium) 14px/21px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif!important;
-}
-
-body .btn {
-  min-height:var(--h-control)!important;
-}
-
-body .btn,
-body .subnav>button {
-  height:auto;
-}
-
-body .btn,
-body .actions>button,
-body .profile-form .actions>button {
-  padding:var(--sp-8) var(--sp-12);
   border-radius:var(--r-md)!important;
-  box-shadow:none;
 }
 
 body .btn-primary {
@@ -8470,40 +10317,19 @@ body .reading-context>.tabs>.tab,
 body .subnav>button,
 body .admin-tabs>button {
   flex:0 0 auto;
-  border:1px solid transparent!important;
   border-radius:var(--r-sm)!important;
-  background:transparent!important;
-  box-shadow:none;
 }
 
 body .reading-context>.tabs>.tab,
 body .subnav>button,
 body .admin-tabs>button {
   margin:0;
-  padding:var(--sp-8) var(--sp-12)!important;
-}
-
-body .reading-context>.tabs>.tab,
-body .subnav>button {
-  font:500 13px/20px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif!important;
 }
 
 body .reading-context>.tabs>.tab,
 body .subnav>button,
 body .admin-tabs>button {
-  color:var(--c-text-sub)!important;
   white-space:nowrap;
-}
-
-body .reading-context>.tabs>.tab.active,
-body .subnav>button.active,
-body .admin-tabs>button.active {
-  color:var(--c-text)!important;
-}
-
-body .reading-context>.tabs>.tab.active,
-body .subnav>button.active {
-  font-weight:var(--fw-strong)!important;
 }
 
 body .reading-context>.tabs {
@@ -8584,23 +10410,16 @@ body form label {
 }
 
 body form :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {
-  font-weight:var(--fw-regular)!important;
-  color:var(--c-text);
-  font-size:var(--fs-body);
   line-height:1.5;
 }
 
 body form input::placeholder,
 body form textarea::placeholder {
-  font-weight:var(--fw-regular)!important;
-  color:var(--c-text-sub);
   opacity:1;
 }
 
 @media(max-width:700px) {
-  body form :is(input:not([type=checkbox]):not([type=radio]),select,textarea) {
-    font-size:var(--fs-reading);
-  }
+  
 }
 
 /* Use the shared restrained opacity motion; disable legacy slide/scale animations. */
@@ -8814,9 +10633,7 @@ body #profileBody.profile-settings-view {
 }
 
 @media(max-width:700px) {
-  body #noticeForm textarea[name=notice] {
-    min-height:260px;
-  }
+  
 }
 
 body #adminBody.backup-settings-view {
@@ -8849,8 +10666,6 @@ body .settings-block {
 
 body .settings-block>h3,
 body .settings-block>h2 {
-  font-size:var(--fs-panel-title);
-  font-weight:var(--fw-strong);
   margin:0 0 var(--sp-18);
 }
 
@@ -8941,11 +10756,6 @@ body .audit-filter-form select {
   margin:var(--sp-8) 0 0;
 }
 
-body .audit-filter-form input,
-body .audit-filter-form select {
-  font:400 14px/22px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif;
-}
-
 body .audit-filter-actions {
   grid-column:1/-1;
   display:flex;
@@ -8979,7 +10789,6 @@ body .admin-tabs.has-moving-selection>button {
   display:inline-flex;
   align-items:center;
   justify-content:center;
-  height:var(--h-control);
 }
 
 .admin-moving-surface {
@@ -9015,24 +10824,12 @@ body .admin-tabs.has-moving-selection>button {
 /* Section hierarchy, controls and file fields share exact metrics. */
 
 body #adminBody>h3 {
-  font-size:var(--fs-panel-title);
-  font-weight:var(--fw-strong);
   line-height:1.5;
 }
 
 body #page-admin .admin-panel>h3,
 body #adminBody>h3 {
   margin:0 0 var(--sp-18);
-}
-
-body #page-admin .subnav>button,
-body .admin-tabs>button {
-  font:500 13px/20px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif!important;
-}
-
-body #page-admin .subnav>button.active,
-body .admin-tabs>button.active {
-  font-weight:var(--fw-strong)!important;
 }
 
 body #adminBody,
@@ -9043,10 +10840,6 @@ body #profileBody {
 body #page-admin .admin-panel button:not(.storage-remove),
 body #adminBody button.btn,
 body .settings-block button {
-  font:var(--fw-medium) 14px/20px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif!important;
-  min-height:var(--h-control);
-  height:var(--h-control);
-  padding:var(--sp-8) var(--sp-12);
   border-radius:var(--r-md);
 }
 
@@ -9070,25 +10863,14 @@ body #adminBody input[type=file] {
   display:block;
   width:100%;
   min-width:0;
-  min-height:46px;
   margin:var(--sp-8) 0 0;
-  padding:var(--sp-8) var(--sp-10);
-  border:1px solid var(--c-line);
   border-radius:var(--r-md);
-  background:var(--c-block);
-  color:var(--c-text);
-  font:400 14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif;
 }
 
 body #page-admin input[type=file]::file-selector-button,
 body #adminBody input[type=file]::file-selector-button {
-  font:inherit;
-  border:1px solid var(--c-line);
   border-radius:var(--r-sm);
-  padding:var(--sp-4) var(--sp-8);
   margin-right:var(--sp-10);
-  background:var(--c-card);
-  color:var(--c-text);
   cursor:pointer;
 }
 
@@ -9107,10 +10889,7 @@ body #page-admin .settings-section-heading>button {
 }
 
 @media(max-width:700px) {
-  body #page-admin .admin-panel input[type=file],
-  body #adminBody input[type=file] {
-    font-size:var(--fs-body);
-  }
+  
 }
 
 body #adminBody [data-account] {
@@ -9227,12 +11006,6 @@ body #workspace .product-ingredient {
   margin-top:var(--sp-12);
 }
 
-.comment-manage-actions .btn {
-  font-size:var(--fs-caption);
-  font-weight:var(--fw-medium);
-  padding:var(--sp-6) var(--sp-10);
-}
-
 .overview-summaries {
   display:grid;
   gap:var(--sp-16);
@@ -9248,8 +11021,6 @@ body #workspace .product-ingredient {
 
 .summary-placeholder h2,
 .attachment-history-block h2 {
-  font-size:var(--fs-panel-title);
-  font-weight:var(--fw-strong);
   margin:0 0 var(--sp-12);
 }
 
@@ -9420,10 +11191,7 @@ body .note-card .all-note-controls .all-note-more {
   align-items:center;
   justify-content:center;
   box-sizing:border-box;
-  min-height:var(--h-control-xs)!important;
   max-height:var(--h-control-xs)!important;
-  padding:var(--sp-4) var(--sp-8)!important;
-  font:var(--fw-medium) 12px/18px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif!important;
   border-radius:var(--r-sm)!important;
   white-space:nowrap;
   margin-top:0;
@@ -9553,26 +11321,9 @@ body.dark .settings-block.settings-admin-only {
 
 body #mainNav>button,
 body .note-top-nav>.nav-item {
-  font-size:var(--fs-body)!important;
   line-height:20px!important;
-  color:var(--c-text-sub)!important;
   opacity:1;
   letter-spacing:0;
-}
-
-body #mainNav>button.active,
-body .note-top-nav>.nav-item.active {
-  color:var(--c-text)!important;
-}
-
-body.dark #mainNav>button,
-body.dark .note-top-nav>.nav-item {
-  color:var(--c-text)!important;
-}
-
-body.dark #mainNav>button.active,
-body.dark .note-top-nav>.nav-item.active {
-  color:var(--c-on-primary)!important;
 }
 
 body #mainNav .menu-symbol,
@@ -9583,10 +11334,7 @@ body .note-top-nav .menu-symbol {
 }
 
 @media(max-width:700px) {
-  body #mainNav>button,
-  body .note-top-nav>.nav-item {
-    font-size:var(--fs-small)!important;
-  }
+  
 }
 
 /* Clip a full-width panel instead of squeezing/re-wrapping its text. */
@@ -9697,22 +11445,9 @@ body .editor-toolbar {
 }
 
 body .editor-toolbar button {
-  min-height:var(--h-control-sm);
-  height:var(--h-control-sm);
-  padding:var(--sp-4) var(--sp-8);
-  font-weight:var(--fw-medium);
   line-height:20px;
   white-space:nowrap;
-  background:var(--c-card);
-  color:var(--c-text);
-  border:1px solid var(--c-line);
   border-radius:var(--r-sm);
-}
-
-body .editor-toolbar button[aria-pressed=true],
-body .sketch-tools button[aria-pressed=true] {
-  background:var(--c-selected,var(--c-hierarchy-head));
-  border-color:var(--blue,var(--c-primary));
 }
 
 body .editor-toolbar .editor-tool-select,
@@ -9729,12 +11464,9 @@ body .editor-toolbar select {
   max-width:150px;
   margin:0;
   border-radius:var(--r-sm);
-  font:400 12px/20px system-ui;
 }
 
 body .editor-toolbar input[type=color] {
-  padding:var(--sp-2);
-  border:1px solid var(--c-line);
   border-radius:var(--r-sm);
 }
 
@@ -9767,12 +11499,6 @@ body .rich-note-body table {
   min-width:0;
 }
 
-body .rich-note-editor th,
-body .rich-note-body th {
-  background:var(--c-block,var(--c-page));
-  font-weight:var(--fw-strong);
-}
-
 .editor-status {
   font-size:var(--fs-tiny);
   color:var(--c-text-sub);
@@ -9800,7 +11526,6 @@ body .rich-note-body th {
 .editor-image-tools input[type=range] {
   width:150px;
   margin:0;
-  padding:0;
 }
 
 .editor-image-tools output {
@@ -9875,14 +11600,11 @@ body dialog.image-edit-dialog {
 
 .sketch-tools input[type=color] {
   width:36px;
-  height:32px;
-  padding:var(--sp-2);
   margin:0;
 }
 
 .sketch-tools input[type=range] {
   width:140px;
-  padding:0;
   margin:0;
 }
 
@@ -10110,12 +11832,6 @@ body .editor-toolbar .editor-object-picker select {
   padding-top:var(--sp-8);
 }
 
-.editor-image-tools>button {
-  padding:var(--sp-4) var(--sp-8)!important;
-  min-height:var(--h-control-sm)!important;
-  height:var(--h-control-sm)!important;
-}
-
 body .attachment-dialog label.check {
   display:flex!important;
   align-items:center;
@@ -10129,11 +11845,9 @@ body .attachment-dialog label.check {
 body .attachment-dialog label.check>input[type=checkbox] {
   display:inline-block!important;
   width:16px!important;
-  height:16px!important;
   min-width:16px;
   flex:0 0 16px;
   margin:0!important;
-  padding:0;
 }
 
 body #noticeForm,
@@ -10147,8 +11861,6 @@ body #noticeForm textarea[name=notice] {
   display:block;
   width:100%;
   max-width:none;
-  height:clamp(360px,55vh,680px);
-  min-height:360px;
   resize:none;
   line-height:1.8;
 }
@@ -10226,11 +11938,7 @@ textarea) {
   box-sizing:border-box;
   width:100%;
   min-width:0;
-  padding:var(--sp-10) var(--sp-12);
-  border:1px solid var(--c-line);
   border-radius:var(--r-md);
-  background:var(--c-page);
-  color:var(--c-text);
   font-family:inherit;
 }
 
@@ -10249,8 +11957,6 @@ body :is(#appDialog,#loginDialog,#signupDialog,#actionDialog,#storageDialog,#res
   justify-content:center;
   box-sizing:border-box;
   margin:0;
-  padding:var(--sp-8) var(--sp-14);
-  font:var(--fw-medium) 14px/20px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif!important;
 }
 
 /* Two deliberate tool rows, grouped by the kind of edit. */
@@ -10297,32 +12003,13 @@ body #appDialog .editor-toolbar button {
   justify-content:center;
   gap:var(--sp-6);
   box-sizing:border-box;
-  height:var(--h-control-sm);
-  min-height:var(--h-control-sm);
   max-height:var(--h-control-sm);
-  padding:var(--sp-6) var(--sp-8);
-  font:500 14px/20px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif!important;
-  border:1px solid transparent;
   border-radius:var(--r-sm);
-  background:transparent;
-  color:var(--c-text);
-  box-shadow:none;
 }
 
 body #appDialog .editor-toolbar button.editor-icon-button {
   width:34px;
   min-width:34px;
-  padding:var(--sp-6);
-}
-
-body #appDialog .editor-toolbar button:hover {
-  background:var(--c-block,var(--c-page));
-  border-color:var(--c-line);
-}
-
-body #appDialog .editor-toolbar button[aria-pressed=true] {
-  background:var(--c-selected);
-  border-color:var(--blue,var(--c-primary));
 }
 
 .editor-tool-icon {
@@ -10343,13 +12030,10 @@ body .editor-toolbar .editor-color-tool {
 body .editor-toolbar select {
   max-height:34px;
   box-sizing:border-box;
-  padding:var(--sp-4) var(--sp-8);
   line-height:22px;
 }
 
 body .editor-toolbar input[type=color] {
-  height:34px;
-  min-height:34px;
   width:32px;
   margin:0;
 }
@@ -10436,12 +12120,6 @@ body:has(#adminNav.active:not([hidden])) .app-version {
   flex-wrap:wrap;
 }
 
-.note-save-warning button {
-  height:var(--h-control);
-  padding:var(--sp-8) var(--sp-14);
-  font:500 14px/20px system-ui;
-}
-
 .unsaved-note-preview {
   width:100%;
   height:40vh;
@@ -10484,21 +12162,13 @@ body:has(#adminNav.active:not([hidden])) .app-version {
   margin:0;
 }
 
-body #appDialog .note-draft-status .actions>button {
-  font:var(--fw-medium) 14px/20px system-ui!important;
-}
-
 body .attachment-dialog .actions>button {
   box-sizing:border-box;
-  padding:var(--sp-8) var(--sp-14);
-  font:var(--fw-medium) 14px/20px system-ui!important;
   margin:0;
 }
 
 .note-save-warning .actions>button {
   box-sizing:border-box;
-  font:var(--fw-medium) 14px/20px system-ui!important;
-  padding:var(--sp-8) var(--sp-14);
   margin:0;
 }
 
@@ -10638,8 +12308,6 @@ body dialog.note-draft-list-dialog {
 
 .note-draft-entry h3 {
   margin:0;
-  font-size:var(--fs-reading);
-  font-weight:var(--fw-strong);
   line-height:1.5;
   overflow-wrap:anywhere;
 }
@@ -10840,10 +12508,6 @@ body.dark .api-connection .api-key-label {
   color:var(--c-text)!important;
 }
 
-body.dark .api-connection button:is(.primary,.btn-primary) {
-  background:var(--c-primary-hover)!important;
-}
-
 /* Keep viewer actions in the viewport; only the document and long metadata scroll. */
 
 body dialog.attachment-reader-dialog[open] {
@@ -10851,9 +12515,7 @@ body dialog.attachment-reader-dialog[open] {
   flex-direction:column;
   box-sizing:border-box;
   width:min(1100px,calc(100vw - 24px))!important;
-  height:calc(100dvh - 24px);
   max-height:calc(100dvh - 24px)!important;
-  padding:var(--sp-20)!important;
   overflow:hidden!important;
   gap:var(--sp-12);
 }
@@ -10861,7 +12523,6 @@ body dialog.attachment-reader-dialog[open] {
 body dialog.attachment-reader-dialog>h2 {
   flex:0 0 auto;
   margin:0;
-  font-size:var(--fs-section-title);
   line-height:1.4;
 }
 
@@ -10875,7 +12536,6 @@ body dialog.attachment-reader-dialog>.attachment-reader-header {
 
 .attachment-reader-header>h3 {
   margin:0 0 var(--sp-8);
-  font-size:var(--fs-reading);
   line-height:1.5;
   overflow-wrap:anywhere;
 }
@@ -10941,9 +12601,7 @@ body dialog.attachment-reader-dialog .attachment-reader>iframe {
 @media(max-width:600px) {
   body dialog.attachment-reader-dialog[open] {
     width:calc(100vw - 16px)!important;
-    height:calc(100dvh - 16px);
     max-height:calc(100dvh - 16px)!important;
-    padding:var(--sp-14)!important;
     gap:var(--sp-10);
   }
 }
@@ -10961,7 +12619,6 @@ body dialog.attachment-reader-dialog .attachment-reader>iframe {
 
 .all-notes-heading>h1 {
   line-height:1.4;
-  font-weight:var(--fw-strong);
   letter-spacing:-.6px;
   margin:0;
   flex:0 0 auto;
@@ -10997,20 +12654,10 @@ body dialog.attachment-reader-dialog .attachment-reader>iframe {
 
 .all-notes-pagination>button {
   flex:0 0 auto;
-  height:var(--h-control);
   min-width:36px;
-  padding:var(--sp-8) var(--sp-10);
-  font-weight:var(--fw-medium);
   line-height:20px;
-  border:1px solid var(--c-line);
   border-radius:var(--r-md);
   white-space:nowrap;
-}
-
-.all-notes-pagination>button[aria-current=page] {
-  background:var(--c-primary);
-  border-color:var(--c-primary);
-  color:var(--c-on-primary);
 }
 
 .all-notes-pagination>button:disabled {
@@ -11118,14 +12765,8 @@ body dialog textarea {
   width:100%;
   max-width:100%;
   min-width:0;
-  min-height:128px;
   margin-top:var(--sp-8);
-  padding:var(--sp-12);
-  border:1px solid var(--c-line);
   border-radius:var(--r-md);
-  background:var(--c-page);
-  color:var(--c-text);
-  font:400 14px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;
   resize:none;
 }
 
@@ -11145,8 +12786,6 @@ body #editCommentForm>label {
 }
 
 body #editCommentForm textarea {
-  height:clamp(180px,30vh,320px);
-  min-height:180px;
   margin:0;
 }
 
@@ -11157,19 +12796,13 @@ body #editCommentForm .dialog-actions {
 }
 
 body #editCommentForm .dialog-actions>.btn {
-  padding:var(--sp-8) var(--sp-16);
-  font-size:var(--fs-body);
   line-height:20px;
 }
 
 @media(max-width:700px) {
-  body dialog textarea {
-    font-size:var(--fs-reading);
-  }
+  
 
-  body #editCommentForm textarea {
-    height:220px;
-  }
+  
 }
 
 /* Slow substantive saves get a quiet indicator; navigation saves never block reading. */
@@ -11379,7 +13012,6 @@ body.dark .note-header-counts .positive-request-count {
 }
 
 .journal-import-dialog h2 {
-  font-size:var(--fs-section-title-compact);
   margin:0 0 var(--sp-16);
 }
 
@@ -11401,18 +13033,7 @@ body.dark .note-header-counts .positive-request-count {
 .journal-import-dialog input:not([type=checkbox]) {
   box-sizing:border-box;
   width:100%;
-  height:42px;
-  border:1px solid var(--c-line);
   border-radius:var(--r-md);
-  background:var(--c-block,var(--c-card));
-  color:var(--c-text);
-  padding:var(--sp-8) var(--sp-12);
-  font:inherit;
-}
-
-.journal-import-dialog input[type=file] {
-  height:auto;
-  min-height:42px;
 }
 
 .journal-import-row {
@@ -11430,7 +13051,6 @@ body.dark .note-header-counts .positive-request-count {
 .journal-import-check input {
   flex:0 0 18px;
   width:18px;
-  height:18px;
   margin:0;
 }
 
@@ -11438,10 +13058,6 @@ body.dark .note-header-counts .positive-request-count {
   display:flex;
   justify-content:flex-start;
   gap:var(--sp-8);
-}
-
-.journal-import-dialog .actions button {
-  font-size:var(--fs-body);
 }
 
 .journal-reading-layout {
@@ -11492,14 +13108,10 @@ body.dark .note-header-counts .positive-request-count {
 }
 
 .journal-pane-heading h2 {
-  font-size:var(--fs-panel-title);
-  font-weight:var(--fw-strong);
   margin:0;
 }
 
 .journal-pane button {
-  font-size:var(--fs-body);
-  font-weight:var(--fw-medium);
   line-height:20px;
 }
 
@@ -11641,19 +13253,9 @@ from{opacity:0}to{opacity:1}
   font-weight:var(--fw-medium);
 }
 
-.journal-pane button {
-  height:var(--h-control);
-  min-height:var(--h-control);
-}
-
 #toggleJournalPane[aria-expanded=true] {
   background:var(--c-selected);
   border-color:var(--c-line-strong,var(--c-line));
-}
-
-.journal-import-row input[aria-invalid=true] {
-  border-color:var(--c-danger-border)!important;
-  box-shadow:0 0 0 2px #bf4b4b20;
 }
 
 .journal-reading-layout {
@@ -11724,10 +13326,6 @@ body #landing .catalog-list:has(>.catalog-document-list) {
   max-height:none!important;
   overflow:auto;
   overscroll-behavior:contain;
-}
-
-.journal-common-document h2 {
-  font-size:var(--fs-section-title-compact);
 }
 
 .journal-anchor-badge {
@@ -12122,10 +13720,7 @@ body #landing .catalog-list:has(>.catalog-document-list) {
 .journal-mark-form textarea {
   width:100%;
   box-sizing:border-box;
-  min-height:60px;
   resize:vertical;
-  font:inherit;
-  font-size:var(--fs-body);
 }
 
 .journal-mark-form>div {
@@ -12259,11 +13854,6 @@ body #landing .catalog-list:has(>.catalog-document-list) {
 .journal-import-row>[data-journal-row-status] {
   grid-column:2 / 4;
   margin:var(--sp-10) 0 0;
-}
-
-.journal-import-row input[readonly] {
-  background:var(--c-block,var(--c-page));
-  color:var(--c-text-sub);
 }
 
 @media(max-width:760px) {
@@ -12443,15 +14033,9 @@ body #workspace .tabs [data-tab="documents"] {
   flex:1;
   min-width:50px;
   width:100%;
-  height:18px;
-  min-height:0;
   margin:0;
-  padding:0;
-  border:0;
-  background:transparent;
   accent-color:var(--c-primary);
   cursor:pointer;
-  box-shadow:none;
 }
 
 .pdf-zoom-toolbar output {
@@ -12463,11 +14047,6 @@ body #workspace .tabs [data-tab="documents"] {
 }
 
 .pdf-zoom-toolbar>.btn {
-  height:var(--h-control-sm);
-  min-height:var(--h-control-sm);
-  padding:var(--sp-4) var(--sp-8);
-  font-size:var(--fs-caption);
-  font-weight:var(--fw-regular);
   white-space:nowrap;
 }
 
@@ -12536,14 +14115,6 @@ body :is(#toggleLeftPanel,#toggleRightPanel,#toggleJournalPane) {
   justify-content:flex-start;
   gap:var(--sp-8);
   padding:var(--sp-4) 0 var(--sp-8);
-}
-
-.journal-import-selection .btn {
-  height:var(--h-control-sm);
-  min-height:var(--h-control-sm);
-  padding:var(--sp-4) var(--sp-12);
-  font-size:var(--fs-small);
-  font-weight:var(--fw-regular);
 }
 
 .journal-version-bar[hidden] {
@@ -12656,10 +14227,6 @@ body.dark .journal-version-button .journal-version-count {
 }
 
 .journal-pending-row .btn {
-  height:var(--h-control);
-  min-height:var(--h-control);
-  font-size:var(--fs-body);
-  font-weight:var(--fw-regular);
   flex-shrink:0;
 }
 
@@ -12689,10 +14256,6 @@ body.dark .journal-version-button .journal-version-count {
   margin-top:var(--sp-18);
 }
 
-#confirmJournalPlacement .actions .btn {
-  font-size:var(--fs-body);
-}
-
 @media(max-width:600px) {
   .journal-pending-row {
     align-items:flex-start;
@@ -12720,15 +14283,7 @@ body.dark .journal-version-button .journal-version-count {
 
 .journal-placement-target select {
   width:100%;
-  height:var(--h-control);
-  min-height:var(--h-control);
-  font-size:var(--fs-body);
-  font-weight:var(--fw-regular);
-  border:1px solid var(--c-line);
   border-radius:var(--r-sm);
-  background:var(--c-card);
-  color:var(--c-text);
-  padding:var(--sp-6) var(--sp-10);
 }
 
 @media(max-width:600px) {
@@ -12995,11 +14550,7 @@ body #noteForm>#noteEditor:focus-visible {
 
 #appDialog.note-editor-compact .note-meta-row input[name=title],
 #appDialog.note-editor-compact .note-meta-row select {
-  height:44px!important;
-  min-height:44px!important;
   margin:0!important;
-  font-size:var(--fs-body)!important;
-  background:var(--c-card);
   border-radius:var(--r-md);
 }
 
@@ -13056,10 +14607,6 @@ body #noteForm>#noteEditor:focus-visible {
 }
 
 #appDialog.note-editor-compact .editor-tool-select select {
-  font-size:var(--fs-small)!important;
-  min-height:30px!important;
-  height:30px!important;
-  background:var(--c-card)!important;
   min-width:68px;
 }
 
@@ -13071,19 +14618,6 @@ body #noteForm>#noteEditor:focus-visible {
 
 #appDialog.note-editor-compact .editor-color-tool input {
   width:27px!important;
-  height:27px!important;
-  min-height:27px!important;
-  padding:var(--sp-4)!important;
-}
-
-#appDialog.note-editor-compact .editor-toolbar button {
-  font-size:var(--fs-small)!important;
-  border:0!important;
-  padding:var(--sp-4) var(--sp-8)!important;
-}
-
-#appDialog.note-editor-compact .editor-toolbar button:hover {
-  background:var(--c-block)!important;
 }
 
 #appDialog.note-editor-compact .editor-image-tools[hidden],
@@ -13125,7 +14659,6 @@ body #noteForm>#noteEditor:focus-visible {
 }
 
 #appDialog.note-editor-compact .dialog-actions .btn {
-  padding:var(--sp-8) var(--sp-16)!important;
   border-radius:var(--r-sm)!important;
 }
 
@@ -13525,14 +15058,6 @@ body .journal-reading-layout.journal-pane-open:not(.journal-stacked)>.journal-pa
   display:none;
 }
 
-.journal-heading-actions .btn {
-  height:var(--h-control-xs);
-  min-height:var(--h-control-xs);
-  padding:var(--sp-2) var(--sp-10);
-  font-size:var(--fs-small);
-  font-weight:var(--fw-medium);
-}
-
 .journal-pdf-host,
 .journal-common-pdf-host {
   position:relative;
@@ -13617,7 +15142,6 @@ body .journal-reading-layout.journal-pane-open:not(.journal-stacked)>.journal-pa
   writing-mode:vertical-lr;
   direction:rtl;
   width:18px;
-  height:96px;
   min-width:0;
   flex:0 0 auto;
 }
@@ -13650,10 +15174,6 @@ body .journal-width-divider::after {
 }
 
 body .journal-heading-actions>.btn {
-  height:var(--h-control-xs)!important;
-  min-height:var(--h-control-xs)!important;
-  padding:var(--sp-2) var(--sp-10)!important;
-  font-size:var(--fs-small)!important;
   line-height:22px!important;
 }
 
@@ -13742,11 +15262,8 @@ body #profileBody .profile-form label.profile-check input[type=checkbox] {
   width:18px!important;
   min-width:18px!important;
   max-width:18px!important;
-  height:18px!important;
-  min-height:18px!important;
   max-height:18px!important;
   margin:0!important;
-  padding:0!important;
 }
 
 /* 시험법 '분석 일정표' (src/11-run-plan.js) */
@@ -13865,31 +15382,7 @@ body #profileBody .profile-form label.profile-check input[type=checkbox] {
 }
 
 .run-table th {
-  padding:0 var(--sp-10);
-}
-
-.run-table th,
-.run-grad th {
-  font-weight:var(--fw-medium);
-  color:var(--c-text-sub);
-  background:var(--c-block);
-  border-bottom:1px solid var(--c-line);
-}
-
-.run-table th {
   white-space:nowrap;
-}
-
-.run-table th+th,
-.run-grad th+th,
-.run-table td+td,
-.run-grad td+td {
-  border-left:1px solid var(--c-line);
-}
-
-.run-grad th:first-child,
-.run-table th:first-child {
-  border-left-color:transparent;
 }
 
 .run-table td,
@@ -13916,34 +15409,17 @@ body #profileBody .profile-form label.profile-check input[type=checkbox] {
 .run-cell input {
   display:block;
   width:100%;
-  height:var(--run-row);
-  min-height:0;
   box-sizing:border-box;
   margin:0;
-  padding:0 var(--sp-10);
-  border:0;
   border-radius:0;
-  background:transparent;
-  box-shadow:none;
-  color:var(--c-text);
-  font:inherit;
 }
 
 @media(pointer:coarse) {
-  .run-cell input.is-fill-source {
-    background:var(--c-card);
-    box-shadow:inset 0 0 0 2px var(--c-primary);
-  }
+  
 }
 
 .run-cell input:focus {
   outline:0;
-  background:var(--c-card);
-  box-shadow:inset 0 0 0 2px var(--c-primary);
-}
-
-.run-cell.is-unknown input {
-  color:var(--c-danger);
 }
 
 .run-n,
@@ -13955,7 +15431,6 @@ body #profileBody .profile-form label.profile-check input[type=checkbox] {
 
 .run-check input {
   width:16px;
-  height:16px;
   margin:0;
   accent-color:var(--c-primary);
 }
@@ -14016,8 +15491,6 @@ tr:hover .run-icon,
 
 .run-card h3 {
   margin:0 0 var(--sp-12);
-  font-size:var(--fs-card-title);
-  font-weight:var(--fw-strong);
 }
 
 .run-method-tabs {
@@ -14030,20 +15503,7 @@ tr:hover .run-icon,
 }
 
 .run-method-tabs button {
-  min-height:0;
-  padding:0 var(--sp-12);
-  border:1px solid transparent;
   border-radius:var(--r-sm);
-  background:transparent;
-  box-shadow:none;
-  color:var(--c-text-sub);
-  font-weight:var(--fw-medium);
-}
-
-.run-method-tabs button.is-active {
-  background:var(--c-card);
-  border-color:var(--c-line);
-  color:var(--c-text);
 }
 
 .run-method-tabs .run-method-add {
@@ -14166,23 +15626,13 @@ tr:hover .run-icon,
 
 .run-start input,
 .run-method-fields input {
-  height:36px;
-  min-height:0;
   box-sizing:border-box;
-  padding:0 var(--sp-10);
-  border:1px solid var(--c-line);
   border-radius:var(--r-md);
-  background:var(--c-card);
-  box-shadow:none;
-  color:var(--c-text);
-  font:inherit;
 }
 
 .run-start input:focus,
 .run-method-fields input:focus {
   outline:0;
-  border-color:var(--c-primary);
-  box-shadow:0 0 0 3px var(--c-primary-soft);
 }
 
 .all-note-entry.is-expanded .all-note-detail {
@@ -14257,10 +15707,6 @@ tr:hover .run-icon,
   cursor:pointer;
 }
 
-.run-grad tr.is-invalid input {
-  color:var(--c-danger);
-}
-
 .run-method-foot {
   align-items:center;
 }
@@ -14288,11 +15734,6 @@ tr:hover .run-icon,
 
 /* SST 체크 행: 배경 없이 굵은 글씨만 */
 
-.run-table tbody tr.is-checked td,
-.run-table tbody tr.is-checked td input {
-  font-weight:var(--fw-strong);
-}
-
 .run-calc.is-alt-day {
   background:var(--c-band);
 }
@@ -14307,45 +15748,12 @@ tr:hover .run-icon,
   font-size:var(--fs-body);
 }
 
-.run-table,
-.run-grad,
-.run-kv,
-.run-sst,
-.run-cell input,
-.run-start input,
-.run-method-fields input,
-.run-pop {
-  font-size:var(--fs-body);
-}
-
-.run-table th,
-.run-grad th,
-.run-start label,
-.run-method-fields label,
-.run-note,
-.run-channels-title,
-.run-channels span {
-  font-size:var(--fs-caption);
-}
-
-.run-table th,
-.run-grad th,
-.run-table td,
-.run-grad td {
-  height:var(--h-input);
-}
-
 .run-method-tabs {
   box-sizing:border-box;
   min-height:var(--h-control);
   padding:var(--sp-2);
   flex-wrap:wrap;
   overflow:visible;
-}
-
-.run-method-tabs button {
-  height:var(--h-control-sm);
-  font-size:var(--fs-body);
 }
 
 .run-channels b {
@@ -14359,27 +15767,15 @@ tr:hover .run-icon,
 .run-memo-head input {
   display:block;
   width:100%;
-  height:var(--h-input);
-  min-height:0;
   box-sizing:border-box;
   margin:0;
-  padding:0 var(--sp-10);
-  border:0;
   border-radius:0;
-  background:transparent;
-  box-shadow:none;
-  color:var(--c-text-sub);
-  font:inherit;
-  font-size:var(--fs-caption);
-  font-weight:var(--fw-medium);
   text-decoration:underline dotted var(--c-line-strong);
   text-underline-offset:4px;
 }
 
 .run-memo-head input:focus {
   outline:0;
-  background:var(--c-card);
-  box-shadow:inset 0 0 0 2px var(--c-primary);
   text-decoration:none;
 }
 
@@ -14413,12 +15809,7 @@ tr:hover .run-icon,
   table-layout:fixed;
 }
 
-.run-grad .run-cell input {
-  padding:0 var(--sp-8);
-}
-
 .run-grad th {
-  padding:var(--sp-4) var(--sp-8);
   line-height:1.3;
 }
 
@@ -14579,29 +15970,10 @@ tr:hover .run-icon,
 
 .run-vendor button {
   flex:1;
-  height:var(--h-control-sm);
-  min-height:0;
-  padding:0 var(--sp-12);
-  border:1px solid transparent;
   border-radius:var(--r-sm);
-  background:transparent;
-  box-shadow:none;
-  color:var(--c-text-sub);
-  font-size:var(--fs-body);
-  font-weight:var(--fw-medium);
-}
-
-.run-vendor button.is-active {
-  color:var(--c-text);
 }
 
 /* 기울기 표: Waters(Curve 칸 포함)에서도 100이 잘리지 않게 여백을 줄이고 칸을 나눈다 */
-
-.run-grad th,
-.run-grad .run-cell input {
-  padding-left:var(--sp-6);
-  padding-right:var(--sp-4);
-}
 
 .run-grad th {
   overflow-wrap:normal;
@@ -14682,11 +16054,6 @@ tr:hover .run-icon,
 
 .run-vendor:has(button + button.is-active) .run-vendor-indicator {
   transform:translateX(calc(100% + 4px));
-}
-
-.run-vendor button.is-active {
-  background:transparent;
-  border-color:transparent;
 }
 
 /* 그래프: 0분 → 끝으로 1초 동안 그려진다 */
@@ -14893,11 +16260,6 @@ from {
   font-weight:var(--fw-medium);
 }
 
-.run-grad td.is-bad input {
-  color:var(--c-danger);
-  background:var(--c-danger-soft);
-}
-
 /* 기울기 표 위 행 추가 */
 
 .run-grad-tools {
@@ -14980,13 +16342,6 @@ body :is(#toggleLeftPanel,#toggleRightPanel,#toggleJournalPane):is(:hover,:focus
 }
 
 /* 도구 줄 버튼은 저장 버튼·날짜 칸과 같은 36px */
-
-.run-toolbar .btn {
-  height:var(--h-control);
-  min-height:0;
-  padding-top:0;
-  padding-bottom:0;
-}
 
 .run-toolbar>.run-undo:disabled {
   opacity:.4;
@@ -15105,10 +16460,6 @@ body.dark .run-curve-figure img {
   white-space:nowrap;
 }
 
-.run-plan .run-toolbar .run-start input {
-  height:36px;
-}
-
 /* 열람 전용 자료(시험일지·SOP)는 인쇄하지 않는다 */
 @media print {
   .journal-pane,
@@ -15146,7 +16497,6 @@ body.dark .run-curve-figure img {
 
 /* 다른 관리자 표(note-admin-table)와 같은 모양: 제목 줄 회색 바탕·작은 굵은 글씨, 스크롤해도 제목 줄 고정. 이 표는 칸을 넉넉하게 */
 #adminBody .product-departments-table:not(.audit-table) :is(th,td) {
-  padding:var(--sp-14) var(--sp-20);
   vertical-align:middle;
 }
 
@@ -15171,9 +16521,6 @@ body.dark .run-curve-figure img {
 }
 
 /* '담당 부서' 제목을 선택 상자 안 글자(바이오의약…·미지정) 시작점에 맞춤 */
-#adminBody .product-departments-table:not(.audit-table) th:nth-child(3) {
-  padding-left:calc(var(--sp-20) + var(--sp-18));
-}
 
 .product-departments-table th:nth-child(4) {
   width:170px;
@@ -15232,8 +16579,6 @@ body.dark .run-curve-figure img {
 
 .product-journal-version-head>h3 {
   margin:0;
-  font-size:var(--fs-panel-title);
-  font-weight:var(--fw-strong);
 }
 
 .product-journal-version-head>small {
@@ -15311,14 +16656,7 @@ body #appDialog.product-journal-dialog {
 }
 
 /* 관리자 표 제목 줄(회색 바탕)도 둥근 모서리(디자인 규칙, 2026-11-27) */
-#adminBody .note-admin-table thead th:first-child {
-  border-top-left-radius:var(--r-sm);
-}
 
-#adminBody .note-admin-table thead th:last-child {
-  border-top-right-radius:var(--r-sm);
-  border-bottom-right-radius:var(--r-sm);
-}
 
 
 /* iPhone Safari가 가로 화면 등에서 글자를 멋대로 키우지 않게(글자 크기는 화면 규칙대로만) */
