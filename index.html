@@ -2055,7 +2055,7 @@ html body :is(#treeSearch,#globalSearch) {
 }
 
 /* 칸 이름(라벨): 13px·500·설명 글자색 */
-html body :is(main,dialog,#extra,.page,.run-plan) label:not(.check):not(.profile-check):not(.choice-types>label):not(#requestTypes>label):not(.global-search):not(.tree-search):not(:has(>input[type=checkbox])):not(:has(>input[type=radio])):not(.editor-toolbar *):not(.pdf-zoom-toolbar *):not(.upload-label):not(.logo-reset):not(.note-meta-row>label) {
+html body :is(main,dialog,#extra,.page,.run-plan) label:not(.check):not(.profile-check):not(.choice-types>label):not(#requestTypes>label):not(.global-search):not(.tree-search):not(:has(>input[type=checkbox])):not(:has(>input[type=radio])):not(.editor-toolbar *):not(.pdf-zoom-toolbar *):not(.upload-label):not(.logo-reset) {
   color:var(--c-text-sub)!important;
   font-size:var(--fs-small)!important;
   font-weight:var(--fw-medium)!important;
@@ -12564,7 +12564,6 @@ body #noteForm>#noteEditor:focus-visible {
 }
 
 #appDialog.note-editor-compact .note-meta-row>label:not(.anonymous-toggle) {
-  font-size:0;
   margin:0!important;
   gap:0!important;
 }
