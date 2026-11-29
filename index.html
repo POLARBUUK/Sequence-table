@@ -1316,7 +1316,7 @@ body.dark {
 }
 
 :where([data-app=note]) #adminBody .note-admin-table:not(.audit-table) :is(th,td) {
-  padding:var(--sp-12);
+  padding:var(--sp-12) var(--sp-14);
   border-bottom:1px solid var(--c-line);
 }
 
@@ -1365,7 +1365,7 @@ body.dark {
 
 :where([data-app=note]) .note-admin-table th,
 :where([data-app=note]) .note-admin-table td {
-  padding:var(--sp-12);
+  padding:var(--sp-12) var(--sp-14);
   border-bottom:1px solid var(--c-line);
 }
 
@@ -2289,11 +2289,11 @@ body.dark {
 }
 
 :where([data-app=note]) #adminBody .product-departments-table:not(.audit-table) :is(th,td) {
-  padding:var(--sp-14) var(--sp-20);
+  padding:var(--sp-12) var(--sp-14);
 }
 
 :where([data-app=note]) #adminBody .product-departments-table:not(.audit-table) th:nth-child(3) {
-  padding-left:calc(var(--sp-20) + var(--sp-18));
+  padding-left:calc(var(--sp-14) + var(--sp-18));
 }
 
 :where([data-app=note]) .product-journal-version-head>h3 {
@@ -4005,6 +4005,7 @@ html body .app-select-trigger {
 html body table thead th {
   font-size:var(--fs-caption)!important;
   font-weight:var(--fw-strong)!important;
+  line-height:1.75!important;
   color:var(--c-text)!important;
 }
 
@@ -4104,6 +4105,21 @@ html body .connection-settings button:not(.primary):not(.btn-primary):not(.dange
   background:var(--c-block)!important;
   border-color:var(--c-line)!important;
   color:var(--c-text)!important;
+}
+
+/* 두 앱 같은 역할(2026-11-29): 머리 오른쪽 요청 건수 숫자는 보통 굵기(500), 1건 이상은 알림 파랑(--c-primary-text) */
+html body :is(.header-request-counts strong,.note-header-counts span) {
+  font-weight:var(--fw-medium)!important;
+}
+
+html body :is(.header-request-counts,.note-header-counts) .positive-request-count {
+  color:var(--c-primary-text)!important;
+}
+
+/* 두 앱 표: 제목·칸 안쪽 여백 위아래 12px·좌우 14px 한 가지 */
+html body .audit-view .audit-table :is(th,td) {
+  padding-left:var(--sp-14)!important;
+  padding-right:var(--sp-14)!important;
 }
 
 /* ===== shared/design/scrollbar.css ===== */
