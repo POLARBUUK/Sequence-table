@@ -3626,7 +3626,6 @@ button {
 }
 
 .right-head h2 {
-  font-size:var(--fs-body);
   margin:0;
 }
 
@@ -3749,9 +3748,7 @@ button {
 }
 
 @media(max-width:700px) {
-  .global-search input {
-    font-size:var(--fs-tiny);
-  }
+  
 
   .title-line h1 {
     font-size:var(--fs-section-title-compact);
@@ -3910,10 +3907,6 @@ button {
   color:var(--c-text);
   border-radius:var(--r-md);
   font-size:var(--fs-caption);
-}
-
-.tree-search input {
-  color:var(--c-on-primary);
 }
 
 .header-light {
@@ -4168,7 +4161,6 @@ textarea:focus-visible {
 }
 
 .selection-grid h2 {
-  font-size:var(--fs-body);
   margin:0 0 var(--sp-18);
 }
 
@@ -5022,11 +5014,6 @@ body.dark .admin-content {
   background:var(--c-card);
 }
 
-body.dark .admin-content input,
-body.dark .admin-content textarea {
-  border-color:var(--c-line);
-}
-
 #profileBtn {
   width:100%;
   border:0;
@@ -5103,11 +5090,6 @@ body.dark .admin-content textarea {
 
 .category-navigation[hidden] {
   display:none;
-}
-
-.category-navigation .btn {
-  font-size:var(--fs-tiny);
-  padding:var(--sp-6) var(--sp-8);
 }
 
 #knowhowPanel .section-head {
@@ -5331,10 +5313,8 @@ body.dark .search-match {
 
 .audit-table th,
 .audit-table td {
-  padding:var(--sp-12);
   text-align:left;
   vertical-align:top;
-  border-bottom:1px solid var(--c-line);
   overflow-wrap:anywhere;
 }
 
@@ -5342,8 +5322,6 @@ body.dark .search-match {
   position:sticky;
   top:0;
   z-index:3;
-  background:var(--c-block,var(--c-block));
-  font-size:var(--fs-caption);
   white-space:nowrap;
 }
 
@@ -5393,10 +5371,6 @@ body.dark .search-match {
   .nav-icon {
     flex-shrink:0;
   }
-}
-
-body.dark .audit-table th {
-  background:var(--c-block);
 }
 
 /* Keep the sidebar scrollbar track continuous with its background. */
@@ -5528,9 +5502,6 @@ body.dark .left {
   justify-content:center;
   box-sizing:border-box;
   flex:0 0 auto;
-  padding:var(--sp-8) var(--sp-10);
-  border:1px solid var(--c-line);
-  border-radius:var(--r-md);
   font:var(--fw-medium) 12px/18px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;
 }
 
@@ -5699,15 +5670,8 @@ body.dark .left {
   display:block;
   width:100%;
   box-sizing:border-box;
-  height:42px;
-  min-height:42px;
   max-height:42px;
   margin-top:var(--sp-8);
-  padding:var(--sp-10) var(--sp-12);
-  border:1px solid var(--c-line);
-  border-radius:var(--r-md);
-  background:transparent;
-  color:inherit;
   font:400 14px/20px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;
 }
 
@@ -5721,10 +5685,6 @@ body.dark .left {
 .profile-form .actions>button {
   box-sizing:border-box;
   margin:0;
-  padding:var(--sp-8) var(--sp-12);
-  border-width:1px;
-  border-radius:var(--r-md);
-  font-size:var(--fs-caption);
   line-height:18px;
 }
 
@@ -5736,21 +5696,7 @@ body.dark .left {
 
 .admin-tabs>button {
   box-sizing:border-box;
-  height:var(--h-control);
-  min-height:var(--h-control);
-  padding:var(--sp-8) var(--sp-12);
-  border:1px solid var(--c-line);
-  border-radius:var(--r-md);
-  background:var(--c-card);
-  color:var(--c-text);
   font:600 12px/18px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;
-}
-
-.admin-tabs>button.active {
-  background:var(--c-seg-active);
-  border-color:var(--c-line-strong);
-  color:var(--c-text);
-  font-weight:var(--fw-strong);
 }
 
 .admin-content {
@@ -5813,12 +5759,6 @@ body.dark .left {
   font:600 12px/18px -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR",sans-serif;
 }
 
-.top-actions>button {
-  background:var(--c-card);
-  color:var(--c-text);
-  border-color:var(--c-line);
-}
-
 .admin-content :is(button,input,textarea,select):focus-visible {
   outline:2px solid var(--c-focus);
   outline-offset:3px;
@@ -5833,12 +5773,6 @@ body.dark .left {
 body.dark .top-actions>button,
 body.dark #adminBody .note-admin-table button:not([role=option]) {
   background:var(--c-block);
-  color:var(--c-text);
-  border-color:var(--c-line);
-}
-
-body.dark .admin-tabs>button:not(.active) {
-  background:var(--c-card);
   color:var(--c-text);
   border-color:var(--c-line);
 }
@@ -6199,13 +6133,6 @@ body.dark .topbar .tool-btn {
   line-height:18px;
 }
 
-.admin-tabs .btn.active {
-  background:var(--c-primary-soft);
-  border-color:var(--c-line-strong);
-  color:var(--c-primary-text);
-  font-weight:var(--fw-strong);
-}
-
 .admin-content {
   padding:var(--sp-24);
   /* 컬럼 관리자 카드(.card)와 같은 안쪽 여백 */
@@ -6473,7 +6400,6 @@ body.dark .client-logo.logo-light {
   cursor:default;
   opacity:.65;
 }
-
 
 body #adminBody table.ailab-account-table {
   min-width:calc(var(--sp-64) * 21);
@@ -7606,13 +7532,6 @@ body .top-actions>button {
   line-height:1.5!important;
 }
 
-body .profile-form .actions>button,
-body #page-admin>.subnav>button,
-body .admin-tabs>button,
-body :is(#loginForm,#signupForm,#registerForm) button {
-  font-size:var(--fs-body)!important;
-}
-
 body .btn,
 body .actions>button,
 body .subnav>button,
@@ -7621,12 +7540,6 @@ body #page-admin>.subnav>button,
 body .admin-tabs>button,
 body :is(#loginForm,#signupForm,#registerForm) button {
   line-height:1.5!important;
-}
-
-body #page-admin>.subnav>button,
-body .admin-tabs>button,
-body :is(#loginForm,#signupForm,#registerForm) button {
-  font-weight:var(--fw-medium)!important;
 }
 
 body .btn,
@@ -7658,11 +7571,6 @@ body dialog h2 {
   letter-spacing:-.3px;
 }
 
-body .brand-title,
-body header h1 {
-  font-weight:var(--fw-strong)!important;
-}
-
 body header h1 {
   letter-spacing:-.25px;
 }
@@ -7679,15 +7587,11 @@ body .category-navigation .btn {
 
 body .editor-toolbar .btn,
 body .category-navigation .btn {
-  min-height:var(--h-control-sm);
   padding:var(--sp-6) var(--sp-10);
 }
 
 @media(max-width:600px) {
-  body .tools>button,
-  body .top-actions>button {
-    font-size:var(--fs-small)!important;
-  }
+  
 
   body .page>.card,
   body .selection-grid>section {
@@ -7859,8 +7763,6 @@ body .header-command-row>.top-actions {
 
 body #mainNav>button,
 body .note-top-nav>.nav-item {
-  height:var(--h-menu)!important;
-  min-height:var(--h-menu)!important;
   margin:0!important;
   padding:var(--sp-10) 0!important;
   box-sizing:border-box;
@@ -8045,20 +7947,6 @@ body .btn-primary {
   box-shadow:0 1px 2px #0000000a;
 }
 
-body .tools>button,
-body .top-actions>button {
-  background:var(--c-card)!important;
-  color:var(--c-text)!important;
-  border-color:var(--c-line)!important;
-  border-radius:var(--r-md);
-  font-size:var(--fs-caption)!important;
-}
-
-body .tools>button:hover,
-body .top-actions>button:hover {
-  background:var(--c-block)!important;
-}
-
 body .catalog-search {
   background:var(--c-block)!important;
 }
@@ -8179,14 +8067,7 @@ body .note-meta {
     border-bottom:0;
   }
 
-  body .tools>button,
-  body .top-actions>button {
-    font-size:var(--fs-caption)!important;
-  }
-}
-
-body .header-command-row>.top-actions>button {
-  font-size:var(--fs-caption)!important;
+  
 }
 
 body .selection-grid .choice .catalog-parent {
@@ -8397,15 +8278,6 @@ body>header,
 body .header-command-row>.top-actions>button {
   font:var(--fw-medium) 13px/20px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif!important;
   padding:var(--sp-8) var(--sp-12)!important;
-  border:1px solid var(--c-line)!important;
-  border-radius:var(--r-md)!important;
-  background:var(--c-card)!important;
-  color:var(--c-text)!important;
-  box-shadow:none!important;
-}
-
-body .header-command-row>.top-actions>button:hover {
-  background:var(--c-block)!important;
 }
 
 body #sessionLabel {
@@ -8572,9 +8444,7 @@ body .global-search {
     padding:var(--sp-18)!important;
   }
 
-  body textarea {
-    font-size:var(--fs-reading);
-  }
+  
 
   body .reading-context {
     padding:var(--sp-16) var(--sp-16) 0;
@@ -8607,11 +8477,6 @@ body .admin-tabs>button {
 }
 
 body .reading-context>.tabs>.tab,
-body .subnav>button {
-  min-height:var(--h-control)!important;
-}
-
-body .reading-context>.tabs>.tab,
 body .subnav>button,
 body .admin-tabs>button {
   margin:0;
@@ -8633,10 +8498,7 @@ body .admin-tabs>button {
 body .reading-context>.tabs>.tab.active,
 body .subnav>button.active,
 body .admin-tabs>button.active {
-  background:var(--c-card)!important;
-  border-color:var(--c-line)!important;
   color:var(--c-text)!important;
-  box-shadow:0 1px 2px #00000005;
 }
 
 body .reading-context>.tabs>.tab.active,
@@ -9004,8 +8866,6 @@ body .audit-heading {
 body .settings-section-heading>h3,
 body .audit-heading>h3 {
   margin:0;
-  font-size:var(--fs-panel-title);
-  font-weight:var(--fw-strong);
 }
 
 body #page-admin>.card:has(#admin-backup:not([hidden])),
@@ -9075,29 +8935,10 @@ body .audit-filter-form select {
   width:100%;
 }
 
-body .audit-filter-form input {
-  height:44px;
-}
-
 body .audit-filter-form input,
 body .audit-filter-form select {
   min-width:0;
   margin:var(--sp-8) 0 0;
-}
-
-body .audit-filter-form input {
-  padding:var(--sp-10) var(--sp-12);
-  border:1px solid var(--c-line);
-  border-radius:var(--r-md);
-}
-
-body .audit-filter-form input,
-body .audit-filter-form select {
-  background:var(--c-card);
-}
-
-body .audit-filter-form input {
-  color:var(--c-text);
 }
 
 body .audit-filter-form input,
@@ -9139,14 +8980,6 @@ body .admin-tabs.has-moving-selection>button {
   align-items:center;
   justify-content:center;
   height:var(--h-control);
-  min-height:var(--h-control)!important;
-}
-
-body .admin-tabs.has-moving-selection>button.active,
-body.dark .admin-tabs.has-moving-selection>button.active {
-  background:transparent!important;
-  border-color:transparent!important;
-  box-shadow:none!important;
 }
 
 .admin-moving-surface {
@@ -9176,10 +9009,7 @@ body.dark .admin-tabs.has-moving-selection>button.active {
     width:100%;
   }
 
-  body .audit-filter-form input,
-  body .audit-filter-form select {
-    font-size:var(--fs-reading);
-  }
+  
 }
 
 /* Section hierarchy, controls and file fields share exact metrics. */
@@ -9198,8 +9028,6 @@ body #adminBody>h3 {
 body #page-admin .subnav>button,
 body .admin-tabs>button {
   font:500 13px/20px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif!important;
-  height:var(--h-control)!important;
-  min-height:var(--h-control)!important;
 }
 
 body #page-admin .subnav>button.active,
@@ -9592,7 +9420,6 @@ body .note-card .all-note-controls .all-note-more {
   align-items:center;
   justify-content:center;
   box-sizing:border-box;
-  height:var(--h-control-xs)!important;
   min-height:var(--h-control-xs)!important;
   max-height:var(--h-control-xs)!important;
   padding:var(--sp-4) var(--sp-8)!important;
@@ -9728,7 +9555,6 @@ body #mainNav>button,
 body .note-top-nav>.nav-item {
   font-size:var(--fs-body)!important;
   line-height:20px!important;
-  font-weight:var(--fw-medium)!important;
   color:var(--c-text-sub)!important;
   opacity:1;
   letter-spacing:0;
@@ -9736,7 +9562,6 @@ body .note-top-nav>.nav-item {
 
 body #mainNav>button.active,
 body .note-top-nav>.nav-item.active {
-  font-weight:var(--fw-strong)!important;
   color:var(--c-text)!important;
 }
 
@@ -9761,7 +9586,6 @@ body .note-top-nav .menu-symbol {
   body #mainNav>button,
   body .note-top-nav>.nav-item {
     font-size:var(--fs-small)!important;
-    min-height:var(--h-control);
   }
 }
 
@@ -9904,10 +9728,7 @@ body .editor-toolbar select {
   width:auto;
   max-width:150px;
   margin:0;
-  border:1px solid var(--c-line);
   border-radius:var(--r-sm);
-  background:var(--c-card);
-  color:var(--c-text);
   font:400 12px/20px system-ui;
 }
 
@@ -10520,12 +10341,9 @@ body .editor-toolbar .editor-color-tool {
 }
 
 body .editor-toolbar select {
-  height:34px;
-  min-height:34px;
   max-height:34px;
   box-sizing:border-box;
   padding:var(--sp-4) var(--sp-8);
-  font-size:var(--fs-body);
   line-height:22px;
 }
 
@@ -10910,36 +10728,11 @@ body .note-draft-entry>.actions {
 
 /* Match API action typography and height across both services. */
 
-body #page-admin .connection-settings button,
-body #adminBody .connection-settings button,
-body #page-admin .tavily-credits>button,
-body #adminBody .tavily-credits>button {
-  height:var(--h-control);
-  min-height:var(--h-control);
-}
-
-body #page-admin .connection-settings button,
-body #adminBody .connection-settings button,
-body #adminBody .connection-settings button.btn-primary,
-body #page-admin .tavily-credits>button,
-body #adminBody .tavily-credits>button {
-  font-size:var(--fs-body)!important;
-}
-
-body #page-admin .connection-settings button,
-body #adminBody .connection-settings button,
-body #page-admin .tavily-credits>button,
-body #adminBody .tavily-credits>button {
-  font-weight:var(--fw-medium)!important;
-}
-
 /* Shared API settings order and geometry: COLUMN Tavily, NOTE Tavily/Brandfetch. */
 
 .api-connection>h3 {
-  font-size:var(--fs-reading);
   line-height:1.5;
   margin:0 0 var(--sp-12);
-  font-weight:var(--fw-strong);
 }
 
 .api-connection .api-provider-description,
@@ -10964,7 +10757,6 @@ body #adminBody .tavily-credits>button {
   display:block;
   width:100%;
   margin-top:var(--sp-8);
-  min-height:44px;
 }
 
 .api-connection .actions,
@@ -11004,9 +10796,7 @@ body #adminBody .tavily-credits>button {
 }
 
 .api-connection .api-usage>h3 {
-  font-size:var(--fs-card-title);
   line-height:1.5;
-  font-weight:var(--fw-strong);
   margin:0 0 var(--sp-12);
 }
 
@@ -11046,44 +10836,12 @@ body .api-connection .api-key-label {
   color:var(--c-text)!important;
 }
 
-body .api-connection input[data-api-key] {
-  background:var(--c-block)!important;
-  border-color:var(--c-line)!important;
-  color:var(--c-text)!important;
-}
-
-body .api-connection button {
-  background:var(--c-card)!important;
-  border-color:var(--c-line)!important;
-  color:var(--c-text-sub)!important;
-}
-
-body .api-connection button:is(.primary,.btn-primary) {
-  background:var(--c-primary)!important;
-  border-color:var(--c-primary)!important;
-  color:var(--c-on-primary)!important;
-}
-
 body.dark .api-connection .api-key-label {
-  color:var(--c-text)!important;
-}
-
-body.dark .api-connection input[data-api-key] {
-  background:var(--c-block)!important;
-  border-color:var(--c-line)!important;
-  color:var(--c-text)!important;
-}
-
-body.dark .api-connection button {
-  background:var(--c-block)!important;
-  border-color:var(--c-line)!important;
   color:var(--c-text)!important;
 }
 
 body.dark .api-connection button:is(.primary,.btn-primary) {
   background:var(--c-primary-hover)!important;
-  border-color:var(--c-primary)!important;
-  color:var(--c-on-primary)!important;
 }
 
 /* Keep viewer actions in the viewport; only the document and long metadata scroll. */
@@ -11202,7 +10960,6 @@ body dialog.attachment-reader-dialog .attachment-reader>iframe {
 }
 
 .all-notes-heading>h1 {
-  font-size:var(--fs-page-title);
   line-height:1.4;
   font-weight:var(--fw-strong);
   letter-spacing:-.6px;
@@ -11241,16 +10998,12 @@ body dialog.attachment-reader-dialog .attachment-reader>iframe {
 .all-notes-pagination>button {
   flex:0 0 auto;
   height:var(--h-control);
-  min-height:var(--h-control);
   min-width:36px;
   padding:var(--sp-8) var(--sp-10);
-  font-size:var(--fs-body);
   font-weight:var(--fw-medium);
   line-height:20px;
   border:1px solid var(--c-line);
   border-radius:var(--r-md);
-  background:var(--c-card);
-  color:var(--c-text);
   white-space:nowrap;
 }
 
@@ -11323,9 +11076,7 @@ body .all-note-entry {
     width:100%;
   }
 
-  .all-notes-heading>h1 {
-    font-size:var(--fs-page-title);
-  }
+  
 }
 
 @media(prefers-reduced-motion:reduce) {
@@ -11977,7 +11728,6 @@ body #landing .catalog-list:has(>.catalog-document-list) {
 
 .journal-common-document h2 {
   font-size:var(--fs-section-title-compact);
-  font-weight:var(--fw-strong);
 }
 
 .journal-anchor-badge {
@@ -13327,12 +13077,8 @@ body #noteForm>#noteEditor:focus-visible {
 }
 
 #appDialog.note-editor-compact .editor-toolbar button {
-  min-height:var(--h-control-sm)!important;
-  height:var(--h-control-sm)!important;
   font-size:var(--fs-small)!important;
   border:0!important;
-  background:transparent!important;
-  border-radius:var(--r-sm)!important;
   padding:var(--sp-4) var(--sp-8)!important;
 }
 
@@ -13380,7 +13126,6 @@ body #noteForm>#noteEditor:focus-visible {
 
 #appDialog.note-editor-compact .dialog-actions .btn {
   padding:var(--sp-8) var(--sp-16)!important;
-  font-size:var(--fs-body)!important;
   border-radius:var(--r-sm)!important;
 }
 
@@ -15568,7 +15313,6 @@ body #appDialog.product-journal-dialog {
 /* 관리자 표 제목 줄(회색 바탕)도 둥근 모서리(디자인 규칙, 2026-11-27) */
 #adminBody .note-admin-table thead th:first-child {
   border-top-left-radius:var(--r-sm);
-  border-bottom-left-radius:var(--r-sm);
 }
 
 #adminBody .note-admin-table thead th:last-child {
