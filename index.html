@@ -2127,6 +2127,94 @@ html body .editor-toolbar select {
   min-height:var(--h-control-sm)!important;
 }
 
+/* ===== 세 앱 전체 규격 2차(2026-11-29): 앱의 아이디 규칙에 밀리지 않게 :not(#…)로 우선순위를 올림 ===== */
+
+/* 팝업·블록 아래 버튼 묶음: 높이 36·좌우 12·모서리 8(색은 역할대로) */
+html body:not(#ailab-a):not(#ailab-b) :is(.dialog-actions,.actions)>:is(button,.btn) {
+  height:var(--h-control)!important;
+  min-height:var(--h-control)!important;
+  padding:0 var(--sp-12)!important;
+  border-radius:var(--r-md)!important;
+  font-size:var(--fs-body)!important;
+  font-weight:var(--fw-medium)!important;
+}
+
+/* 미분류 내역 창: 입력칸·버튼 36px·14px */
+html body:not(#ailab-a):not(#ailab-b) .usage-review-dialog :is(input:not([type=checkbox]):not([type=radio]),button.primary,.usage-review-fields>button) {
+  height:var(--h-control)!important;
+  min-height:var(--h-control)!important;
+  padding:0 var(--sp-12)!important;
+}
+
+html body:not(#ailab-a):not(#ailab-b) .usage-review-dialog :is(button.primary,.usage-review-fields>button) {
+  font-size:var(--fs-body)!important;
+}
+
+/* 작은 버튼(칩): 높이 28·12px·500·좌우 8·모서리 6, 기본은 흰 바탕+선 */
+html body:not(#ailab-a):not(#ailab-b) :is(.journal-heading-actions>button,.journal-version-scroll>button,.note-editor-heading>button,.pdf-zoom-toolbar button,.all-note-controls .btn,.note-manage-actions>.btn) {
+  height:var(--h-control-xs)!important;
+  min-height:var(--h-control-xs)!important;
+  padding:0 var(--sp-8)!important;
+  border-radius:var(--r-sm)!important;
+  font-size:var(--fs-caption)!important;
+  font-weight:var(--fw-medium)!important;
+}
+
+html body:not(#ailab-a):not(#ailab-b) :is(.journal-heading-actions>button,.journal-version-scroll>button,.note-editor-heading>button,.pdf-zoom-toolbar button,.all-note-controls .btn,.note-manage-actions>.btn):not(.active):not(.is-active):not([aria-pressed=true]):not([aria-current]):not(.favorite-active) {
+  border:1px solid var(--c-line)!important;
+  background:var(--c-card)!important;
+  color:var(--c-text)!important;
+}
+
+/* 페이지 번호 버튼: 좌우 12(현재 페이지 포함) */
+html body:not(#ailab-a):not(#ailab-b) .all-notes-pagination>button {
+  padding:0 var(--sp-12)!important;
+}
+
+/* 편집 도구막대: 버튼·선택칸 높이 32·14px·좌우 8·모서리 6 */
+html body:not(#ailab-a):not(#ailab-b) .editor-toolbar :is(button,select) {
+  height:var(--h-control-sm)!important;
+  min-height:var(--h-control-sm)!important;
+  font-size:var(--fs-body)!important;
+  border-radius:var(--r-sm)!important;
+}
+
+html body:not(#ailab-a):not(#ailab-b) .editor-toolbar button {
+  padding:0 var(--sp-8)!important;
+}
+
+/* 사용 통계 검색 카드: 맨 윗줄 세 칸은 주 검색칸(40·흰 바탕·15px, 컬럼 통합 검색·노트 카탈로그 검색과 같음), 카드 여백 24 */
+html body:not(#ailab-a):not(#ailab-b) .usage-search-primary input {
+  height:var(--h-search)!important;
+  min-height:var(--h-search)!important;
+  padding:0 var(--sp-14)!important;
+  background:var(--c-card)!important;
+  font-size:15px!important;
+}
+
+html body:not(#ailab-a):not(#ailab-b) .usage-search-card {
+  padding:var(--sp-24)!important;
+}
+
+/* 선택칸 글자 400, 날짜 칸 옆 [달력] 좌우 12, 날짜·시간 칸 좌우 12 */
+html body:not(#ailab-a):not(#ailab-b) .app-select-trigger {
+  font-weight:var(--fw-regular)!important;
+}
+
+html body:not(#ailab-a):not(#ailab-b) .date-field>button {
+  padding:0 var(--sp-12)!important;
+}
+
+html body:not(#ailab-a):not(#ailab-b) input:is([data-plan-field=date],[data-plan-field=time]) {
+  padding:0 var(--sp-12)!important;
+}
+
+/* 설명 글 13px·설명 글자색 */
+html body:not(#ailab-a):not(#ailab-b) :is(#usageFxSource,#usageSource,#usageCollectionStart) {
+  color:var(--c-text-sub)!important;
+  font-size:var(--fs-small)!important;
+}
+
 /* ===== shared/design/scrollbar.css ===== */
 /* 공통 스크롤바 (노트·컬럼 동일, 2026-11-12): 화살표 없는 둥근 얇은 막대, 평소 옅게·마우스 올리면 진하게. 숨겨 둔 상단 메뉴·도구 줄은 그대로 숨김. */
 
@@ -10008,14 +10096,6 @@ body .editor-toolbar .editor-tool-group {
   background:var(--c-card);
 }
 
-body .editor-toolbar .editor-group-label {
-  font-size:var(--fs-caption);
-  font-weight:var(--fw-medium);
-  line-height:20px;
-  color:var(--c-text-sub);
-  padding:0 var(--sp-6) 0 var(--sp-2);
-  white-space:nowrap;
-}
 
 body #appDialog .editor-toolbar button {
   display:inline-flex;
@@ -12615,12 +12695,8 @@ body #noteForm>#noteEditor:focus-visible {
   border-right:0!important;
 }
 
-#appDialog.note-editor-compact .editor-group-label {
-  display:none!important;
-}
 
 #appDialog.note-editor-compact .editor-tool-select {
-  font-size:0!important;
   gap:0!important;
   margin:0!important;
 }
@@ -12630,7 +12706,6 @@ body #noteForm>#noteEditor:focus-visible {
 }
 
 #appDialog.note-editor-compact .editor-color-tool {
-  font-size:0!important;
   gap:0!important;
   margin:0 var(--sp-2)!important;
 }
@@ -13153,8 +13228,6 @@ body .journal-reading-layout.journal-pane-open:not(.journal-stacked)>.journal-pa
   flex:0 0 auto;
   flex-direction:column;
   gap:0;
-  font-size:0;
-  line-height:0;
 }
 
 .pdf-zoom-floating input[type=range] {
