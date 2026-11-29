@@ -2085,6 +2085,13 @@ html body :is(main,#extra,.page,.app) :is(h2,h3):not(dialog *):not(.page-title):
   font-weight:var(--fw-strong)!important;
 }
 
+/* 구역 제목(여러 카드를 묶는 맨 위 단계 제목: 컬럼 사용 통계의 의뢰사, 노트 제품별 조회의 시험법): 18px·600.
+   안의 카드 제목(15px)보다 한 단계 크게. 위에 다른 구역 제목이 있는 묶음 제목(노트 시험법 화면의 단계별 묶음)은 블록 제목 15px 그대로 */
+html body:not(#ailab-a):not(#ailab-b) :is(#page-usage .usage-company-heading,.product-notes-group>.note-category-title) {
+  font-size:var(--fs-panel-title)!important;
+  font-weight:var(--fw-strong)!important;
+}
+
 /* 카드·블록 안쪽 여백 24px */
 html body :is(.usage-overview,details.notice.card) {
   padding:var(--sp-24)!important;
