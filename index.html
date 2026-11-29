@@ -16889,9 +16889,8 @@ body{margin:0;background:var(--c-page);color:var(--c-text)}
 .solo-main .run-toolbar>.run-start{margin-left:0!important}
 /* 날짜·시간 칸 너비·정렬은 공통 규칙(shared/design/controls.css '날짜·시간 칸') */
 .solo-main .run-toolbar>.run-spacer{display:none}
-/* 날짜·시간·현재 시각을 행 추가·되돌리기 다음에, 전체 비우기는 맨 뒤(넓은 화면에서 도구 줄과 한 줄) */
+/* 순서: 행 편집·되돌리기·전체 비우기 → 날짜·시간·현재 시각(맨 뒤). 한 줄에 다 안 들어가면 날짜·시간 묶음만 통째로 아랫줄로 */
 .solo-main .run-toolbar>.run-start{order:1}
-.solo-main .run-toolbar>.run-tool-group:has([data-row-clear]){order:2}
 /* 표 제목(비고 1·2·3 등)이 잘리지 않게: 제목은 한 줄, 표가 넓으면 표만 옆으로 밀어 보기 */
 .solo-main .run-table th{white-space:nowrap}
 .solo-main .run-table{table-layout:fixed;width:max-content;min-width:100%}
