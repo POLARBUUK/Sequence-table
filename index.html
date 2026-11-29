@@ -12241,6 +12241,11 @@ body .product-notes-layout.journal-stacked[data-tab=journal]>.product-journal-pa
   margin-top:0;
 }
 
+.product-journal-host {
+  flex:1;
+  min-height:0;
+}
+
 /* 제품별 전체 노트 조회: 이어 붙인 시험일지 사이 간격 */
 .product-journal-file+.product-journal-file {
   margin-top:var(--sp-16);
@@ -12328,14 +12333,16 @@ body .product-notes-layout.journal-stacked[data-tab=journal]>.product-journal-pa
   scrollbar-width:thin;
 }
 
-.pdf-zoomable>.attachment-pdf-page {
+.pdf-zoomable>.attachment-pdf-page,
+.pdf-zoomable>.product-journal-file>.attachment-pdf-page {
   max-width:none!important;
   margin-left:auto;
   margin-right:auto;
   position:relative;
 }
 
-.pdf-zoomable>.attachment-pdf-page>canvas {
+.pdf-zoomable>.attachment-pdf-page>canvas,
+.pdf-zoomable>.product-journal-file>.attachment-pdf-page>canvas {
   max-width:none!important;
   display:block;
 }
