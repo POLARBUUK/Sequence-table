@@ -12223,6 +12223,24 @@ body #workspace .tabs [data-tab="documents"] {
   flex:1;
 }
 
+/* 제품별 전체 노트 조회: 넓은 화면은 노트·시험일지 나란히(탭 없음), 좁은 화면은 탭으로 하나씩 */
+.product-notes-layout:not(.journal-stacked)>.product-notes-tabs {
+  display:none;
+}
+
+.product-notes-layout.journal-stacked>.product-notes-tabs {
+  margin-bottom:var(--sp-16);
+}
+
+.product-notes-layout.journal-stacked[data-tab=notes]>.product-journal-pane,
+.product-notes-layout.journal-stacked[data-tab=journal]>.product-notes-list {
+  display:none;
+}
+
+body .product-notes-layout.journal-stacked[data-tab=journal]>.product-journal-pane {
+  margin-top:0;
+}
+
 /* 제품별 전체 노트 조회: 이어 붙인 시험일지 사이 간격 */
 .product-journal-file+.product-journal-file {
   margin-top:var(--sp-16);
