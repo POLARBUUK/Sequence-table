@@ -2164,7 +2164,7 @@ html body:not(#ailab-a):not(#ailab-b) .usage-review-dialog :is(button.primary,.u
 }
 
 /* 작은 버튼(칩): 높이 28·12px·500·좌우 8·모서리 6, 기본은 흰 바탕+선 */
-html body:not(#ailab-a):not(#ailab-b) :is(.journal-heading-actions>button,.journal-version-scroll>button,.note-editor-heading>button,.pdf-zoom-toolbar button,.all-note-controls .btn,.note-manage-actions>.btn,.catalog-heading>.catalog-product-notes) {
+html body:not(#ailab-a):not(#ailab-b) :is(.journal-heading-actions>button,.journal-version-scroll>button,.note-editor-heading>button,.pdf-zoom-toolbar button,.all-note-controls .btn,.note-manage-actions>.btn) {
   height:var(--h-control-xs)!important;
   min-height:var(--h-control-xs)!important;
   padding:0 var(--sp-8)!important;
@@ -2173,7 +2173,7 @@ html body:not(#ailab-a):not(#ailab-b) :is(.journal-heading-actions>button,.journ
   font-weight:var(--fw-medium)!important;
 }
 
-html body:not(#ailab-a):not(#ailab-b) :is(.journal-heading-actions>button,.journal-version-scroll>button,.note-editor-heading>button,.pdf-zoom-toolbar button,.all-note-controls .btn,.note-manage-actions>.btn,.catalog-heading>.catalog-product-notes):not(.active):not(.is-active):not([aria-pressed=true]):not([aria-current]):not(.favorite-active):not(.journal-mark-add) {
+html body:not(#ailab-a):not(#ailab-b) :is(.journal-heading-actions>button,.journal-version-scroll>button,.note-editor-heading>button,.pdf-zoom-toolbar button,.all-note-controls .btn,.note-manage-actions>.btn):not(.active):not(.is-active):not([aria-pressed=true]):not([aria-current]):not(.favorite-active):not(.journal-mark-add) {
   border:1px solid var(--c-line)!important;
   background:var(--c-card)!important;
   color:var(--c-text)!important;
@@ -15256,6 +15256,12 @@ body .app>.left #tree .tree-row[data-tree-sample] {
   justify-content:flex-end;
   gap:var(--sp-12);
   margin-left:auto;
+}
+
+/* 시험법 칸 제목 줄 [제품별 노트 조회]: 보통 버튼 크기, 제목 글자 줄 가운데에(제목 줄 높이는 다른 칸과 같게) */
+.selection-grid .catalog-heading>.catalog-product-notes {
+  align-self:flex-start;
+  margin-top:calc(var(--sp-6) * -1);
 }
 
 /* ===== shared/design/app-roles.css ===== */
