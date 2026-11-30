@@ -15163,24 +15163,24 @@ body .app>.left #tree .tree-row[data-tree-sample] {
 }
 
 /* 로고 상자: 로고 + 아래 가운데 '한글명(영문명)' */
-#landing.step-layout .step-tile:has(.step-client-name) {
+#landing.step-layout :is(.step-tile,.step-tile-selected):has(.step-client-name) {
   flex-direction:column;
   gap:var(--sp-8);
   min-height:calc(var(--sp-64) * 2);
 }
 
-#landing.step-layout .step-tile .client-logo-frame {
+#landing.step-layout :is(.step-tile,.step-tile-selected) .client-logo-frame {
   width:100%;
   max-width:calc(var(--sp-64) * 2 + var(--sp-24));
   flex-basis:auto;
 }
 
-#landing.step-layout .step-tile .client-logo-frame.is-large {
+#landing.step-layout :is(.step-tile,.step-tile-selected) .client-logo-frame.is-large {
   height:var(--sp-64);
   max-width:calc(var(--sp-64) * 3);
 }
 
-#landing.step-layout .step-tile .client-logo-frame.is-large .client-logo {
+#landing.step-layout :is(.step-tile,.step-tile-selected) .client-logo-frame.is-large .client-logo {
   width:100%;
   height:calc(var(--logo-height,30px) * 1.5);
   max-height:var(--sp-64);
@@ -15223,6 +15223,11 @@ body .app>.left #tree .tree-row[data-tree-sample] {
 
 .product-notes-actions:empty {
   display:none;
+}
+
+/* Layout 2 제품명 단계: 고른 업체 로고 상자(누르면 의뢰사 다시 고르기) */
+#landing.step-layout .step-selected {
+  margin:var(--sp-16) 0 var(--sp-4);
 }
 
 /* ===== shared/design/app-roles.css ===== */
