@@ -15248,6 +15248,15 @@ body .app>.left #tree .tree-row[data-tree-sample] {
   margin:var(--sp-16) 0 var(--sp-4);
 }
 
+/* 메인 화면 제목 옆 [목록 | 로고]: 각자 고르는 화면 배치 */
+#landing .landing-title-main {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:var(--sp-16);
+  min-width:0;
+}
+
 /* ===== shared/design/app-roles.css ===== */
 /* 자동 생성 아님: tools/migrate_app_roles.py로 앱 CSS에서 옮겨 온 역할 부품 모양(버튼·입력칸·표 제목·팝업·제목).
    앱별 범위는 <html data-app>로, :where()라서 우선순위는 옮기기 전과 같다. 앞으로 이 파일에서 두 앱 모양을 하나로 맞춰 나간다. */
