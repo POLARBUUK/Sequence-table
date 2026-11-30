@@ -15157,12 +15157,25 @@ body .app>.left #tree .tree-row[data-tree-sample] {
   font-weight:var(--fw-strong);
 }
 
-/* 제목 줄: 왼쪽 제목 · 가운데 검색 · 오른쪽 끝 추가 */
+/* 검색 줄: 왼쪽 제목 · 가운데 검색 · 오른쪽 끝 추가 */
 #landing.step-layout .step-title-row {
   display:grid;
   grid-template-columns:minmax(0,1fr) minmax(0,calc(var(--sp-64) * 6)) minmax(0,1fr);
   align-items:center;
   gap:var(--sp-16);
+}
+
+#landing.step-layout .step-section-row {
+  margin:var(--sp-16) 0 var(--sp-12);
+}
+
+#landing.step-layout .step-section-row>.step-crumb {
+  margin:0;
+}
+
+#landing.step-layout .step-section-row>.catalog-add {
+  align-self:center;
+  margin-top:0;
 }
 
 #landing.step-layout .step-title-row>.step-search {
