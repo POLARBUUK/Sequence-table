@@ -15090,6 +15090,16 @@ body .journal-reading-layout.journal-pane-open:not(.journal-stacked)>.journal-wi
   top:var(--reading-context-space,0px);
 }
 
+/* 왼쪽 의뢰사 목록 글자: 의뢰사 굵게·두 단계 크게(14px), 제품명 한 단계 크게(13px), 시험법은 그대로(12px) */
+body .app>.left #tree .tree-row[data-tree-client] {
+  font-size:var(--fs-body);
+  font-weight:var(--fw-strong);
+}
+
+body .app>.left #tree .tree-row[data-tree-sample] {
+  font-size:var(--fs-small);
+}
+
 /* ===== shared/design/app-roles.css ===== */
 /* 자동 생성 아님: tools/migrate_app_roles.py로 앱 CSS에서 옮겨 온 역할 부품 모양(버튼·입력칸·표 제목·팝업·제목).
    앱별 범위는 <html data-app>로, :where()라서 우선순위는 옮기기 전과 같다. 앞으로 이 파일에서 두 앱 모양을 하나로 맞춰 나간다. */
