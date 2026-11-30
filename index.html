@@ -15118,13 +15118,6 @@ body .app>.left #tree .tree-row[data-tree-sample] {
   font-size:var(--fs-small);
 }
 
-/* 화면 배치 layout 1 · 제품별 노트 조회: 의뢰사·제품명 두 칸 */
-@media (min-width:701px) {
-  #landing.product-purpose .selection-grid {
-    grid-template-columns:repeat(2,minmax(0,1fr));
-  }
-}
-
 /* 화면 배치 layout 2: 단계 표시·검색·상자 */
 #landing.step-layout .step-crumb {
   display:flex;
@@ -15153,18 +15146,6 @@ body .app>.left #tree .tree-row[data-tree-sample] {
   max-width:calc(var(--sp-64) * 6);
 }
 
-#landing.step-layout .step-extras {
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:var(--sp-8);
-  margin-bottom:var(--sp-16);
-}
-
-#landing.step-layout .step-extras .catalog-document-list {
-  display:contents;
-}
-
 .layout-setting-row {
   display:flex;
   flex-wrap:wrap;
@@ -15176,6 +15157,25 @@ body .app>.left #tree .tree-row[data-tree-sample] {
 .layout-setting-label {
   min-width:calc(var(--sp-64) * 2);
   font-weight:var(--fw-strong);
+}
+
+/* 제품 화면 맨 위 카드: 제품 이름 줄 오른쪽에 시험일지 업로드·추가 요청·시험법 추가 */
+.product-notes-intro-head {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:var(--sp-12);
+}
+
+.product-notes-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:var(--sp-8);
+}
+
+.product-notes-actions:empty {
+  display:none;
 }
 
 /* ===== shared/design/app-roles.css ===== */
