@@ -1173,10 +1173,15 @@ body .audit-pagination[hidden] {
   display:none;
 }
 
-/* 선택창 공통 움직임(AiLabMotion.segments): 흰 바탕(.ailab-seg-mark)이 고른 칸 뒤로 미끄러지고, 고른 칸 자체 바탕은 비운다 */
+/* 선택창 공통 움직임(AiLabMotion.segments): 흰 바탕(.ailab-seg-mark)이 고른 칸 뒤로 미끄러지고, 고른 칸 자체 바탕은 비운다.
+   고른 칸 표시는 공통 선택 모양(진한 파란 테두리·파란 굵은 글자) */
 .ailab-seg {
   position:relative;
   isolation:isolate;
+}
+
+.ailab-seg>.ailab-seg-on {
+  color:var(--c-primary-text)!important;
 }
 
 .ailab-seg>.ailab-seg-mark {
@@ -1184,7 +1189,7 @@ body .audit-pagination[hidden] {
   top:0;
   left:0;
   z-index:-1;
-  border:1px solid var(--c-line);
+  border:1.5px solid var(--c-primary-text);
   background:var(--c-card);
   box-shadow:0 1px 3px #00000014;
   box-sizing:border-box;
@@ -1632,12 +1637,13 @@ body .ailab-list-kinds>button {
 }
 
 body .ailab-list-kinds>button.active {
-  color:var(--c-text);
+  color:var(--c-primary-text);
   font-weight:var(--fw-strong);
 }
 
 body .ailab-list-kinds:not(.ailab-seg)>button.active {
-  border-color:var(--c-line);
+  border-color:var(--c-primary-text);
+  box-shadow:inset 0 0 0 .5px var(--c-primary-text);
   background:var(--c-card);
 }
 
@@ -2222,11 +2228,13 @@ html body:not(#ailab-a):not(#ailab-b) :is(#usageFxSource,#usageSource,#usageColl
   font-size:var(--fs-small)!important;
 }
 
-/* 시험일지 개정 요청: 개정 요청 색(초록, --c-mark)으로 켜짐 표시. 켜면 왼쪽에 초록 바탕 [+]가 공통 움직임으로 스르르 나온다 */
+/* 시험일지 개정 요청: 공통 켜짐 모양을 개정 요청 색(초록, --c-mark)으로. 켜면 왼쪽에 바탕 없는 초록 [+]가 공통 움직임으로 스르르 나온다 */
 html body:not(#ailab-a):not(#ailab-b) .journal-heading-actions>button.journal-mark-toggle[aria-pressed=true] {
   border:1px solid var(--c-mark)!important;
+  box-shadow:inset 0 0 0 .5px var(--c-mark);
   background:var(--c-mark-soft)!important;
   color:var(--c-mark)!important;
+  font-weight:var(--fw-strong)!important;
 }
 
 html body:not(#ailab-a):not(#ailab-b) .journal-heading-actions>button.journal-mark-add {
@@ -2235,8 +2243,8 @@ html body:not(#ailab-a):not(#ailab-b) .journal-heading-actions>button.journal-ma
   padding:0!important;
   overflow:hidden;
   border:1px solid var(--c-mark)!important;
-  background:var(--c-mark)!important;
-  color:var(--c-on-primary)!important;
+  background:var(--c-card)!important;
+  color:var(--c-mark)!important;
   opacity:1;
   transform:none;
   transition:max-width var(--t-slow) var(--ease),margin var(--t-slow) var(--ease),opacity var(--t-slow) var(--ease),transform var(--t-slow) var(--ease),border-width var(--t-slow) var(--ease)!important;
@@ -3235,15 +3243,29 @@ body .main-notice :is(#noticeText,.note-notice-content) {
   white-space:pre-wrap;
 }
 
-/* Single-choice controls share the catalog selection appearance. */
+/* 선택·켜짐 표시(공통): 옅은 하늘 바탕 + 진한 파란 테두리(1.5px, 다크 모드는 밝은 하늘색). 주 버튼(꽉 찬 파랑)과 구분된다 */
 body #landing .choice.chosen,
 body .choice-types>label:has(input:checked),
 body .catalog-show-all[aria-pressed=true],
-body .product-picker-client[aria-pressed=true],
 body .product-departments-bar>button.btn[aria-pressed=true]:not(:disabled) {
   background:var(--c-selected);
-  border:1px solid var(--c-line-strong);
-  box-shadow:none;
+  border:1px solid var(--c-primary-text);
+  box-shadow:inset 0 0 0 .5px var(--c-primary-text);
+  color:var(--c-text);
+}
+
+/* 켜기/끄기 버튼: 글자도 파랗고 굵게 */
+body .catalog-show-all[aria-pressed=true],
+body .product-departments-bar>button.btn[aria-pressed=true]:not(:disabled) {
+  color:var(--c-primary-text);
+  font-weight:var(--fw-strong);
+}
+
+/* 고른 상자(로고 등): 두꺼운 파란 테두리 + 바깥으로 옅게 번지는 빛 */
+body .product-picker-client[aria-pressed=true] {
+  background:var(--c-selected);
+  border:2px solid var(--c-primary-text);
+  box-shadow:0 0 0 3px var(--c-primary-soft);
   color:var(--c-text);
 }
 
@@ -15165,25 +15187,20 @@ body .app>.left #tree .tree-row[data-tree-sample] {
 /* 로고 상자: 로고 + 아래 가운데 '한글명(영문명)' */
 #landing.step-layout :is(.step-tile,.step-tile-selected):has(.step-client-name) {
   flex-direction:column;
-  gap:var(--sp-8);
-  min-height:calc(var(--sp-64) * 2);
+  gap:var(--sp-10);
+  min-height:calc(var(--sp-64) * 2 + var(--sp-24));
+}
+
+/* 제품명 상자는 의뢰사 상자보다 얇게 */
+#landing.step-layout .step-tile[data-step-sample] {
+  min-height:calc(var(--sp-48) + var(--sp-12));
 }
 
 #landing.step-layout :is(.step-tile,.step-tile-selected) .client-logo-frame {
-  width:100%;
-  max-width:calc(var(--sp-64) * 2 + var(--sp-24));
-  flex-basis:auto;
-}
-
-#landing.step-layout :is(.step-tile,.step-tile-selected) .client-logo-frame.is-large {
+  width:auto;
   height:var(--sp-64);
-  max-width:calc(var(--sp-64) * 3);
-}
-
-#landing.step-layout :is(.step-tile,.step-tile-selected) .client-logo-frame.is-large .client-logo {
-  width:100%;
-  height:calc(var(--logo-height,30px) * 1.5);
-  max-height:var(--sp-64);
+  max-width:100%;
+  flex-basis:auto;
 }
 
 #landing.step-layout .step-client-name {
