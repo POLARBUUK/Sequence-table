@@ -2292,13 +2292,16 @@ html body:not(#ailab-a):not(#ailab-b) .note-category-title>.product-method-link:
   color:var(--c-primary);
 }
 
-/* 로딩 창(AiLabLoading): 반투명 바탕 + 가운데 카드(돌아가는 원 + 글) */
+/* 로딩 화면(AiLabLoading): 노트 첫 화면 로딩(index.html data-note-startup)과 같은 모양 — 화면 전체 바탕색, 로고, 문구, 가는 진행 막대 */
 html body .ailab-loading {
   position:fixed;
   inset:0;
   z-index:2147483000;
-  display:grid;
-  place-items:center;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:var(--sp-20);
   width:auto;
   height:auto;
   max-width:none;
@@ -2306,7 +2309,10 @@ html body .ailab-loading {
   margin:0;
   padding:0;
   border:0;
-  background:var(--c-backdrop);
+  background:var(--c-page);
+  color:var(--c-text);
+  font-size:var(--fs-card-title);
+  font-weight:var(--fw-medium);
 }
 
 html body .ailab-loading[hidden],
@@ -2314,43 +2320,45 @@ html body .ailab-loading[popover]:not(:popover-open) {
   display:none;
 }
 
-html body .ailab-loading-box {
-  display:flex;
-  align-items:center;
-  gap:var(--sp-12);
-  padding:var(--sp-20) var(--sp-24);
-  border:1px solid var(--c-line);
-  border-radius:var(--r-lg);
-  background:var(--c-card);
-  box-shadow:var(--shadow-dialog);
+html body .ailab-loading-logo {
+  width:calc(var(--sp-64) * 3 + var(--sp-18));
+  height:var(--sp-40);
+  object-fit:contain;
 }
 
-html body .ailab-loading-box>p {
-  margin:0;
-  color:var(--c-text);
-  font-size:var(--fs-body);
-  font-weight:var(--fw-medium);
+html body .ailab-loading-progress {
+  position:relative;
+  width:calc(var(--sp-64) * 2 + var(--sp-12));
+  height:calc(var(--sp-2) * 1.5);
+  overflow:hidden;
+  border-radius:var(--r-xs);
+  background:var(--c-line);
 }
 
-html body .ailab-spinner {
-  flex:0 0 auto;
-  width:var(--sp-20);
-  height:var(--sp-20);
-  border:2px solid var(--c-line);
-  border-top-color:var(--c-primary);
-  border-radius:50%;
-  animation:ailab-spin .8s linear infinite;
+html body .ailab-loading-progress::after {
+  content:'';
+  position:absolute;
+  top:0;
+  left:0;
+  width:var(--sp-32);
+  height:100%;
+  background:var(--c-primary);
+  animation:ailab-loading-progress 1.7s linear infinite;
 }
 
-@keyframes ailab-spin {
+@keyframes ailab-loading-progress {
+  from {
+    transform:translateX(calc(var(--sp-32) * -1));
+  }
   to {
-    transform:rotate(360deg);
+    transform:translateX(calc(var(--sp-64) * 2 + var(--sp-12)));
   }
 }
 
 @media (prefers-reduced-motion:reduce) {
-  html body .ailab-spinner {
-    animation-duration:2.4s;
+  html body .ailab-loading-progress::after {
+    animation:none;
+    left:calc(50% - var(--sp-16));
   }
 }
 
@@ -17317,13 +17325,14 @@ window.AiLabDigest={
   d.addEventListener('close',()=>d.remove(),{once:true});d.showModal();/* 첫 버튼에 선택 테두리가 생기지 않게 제목에 초점(로그인 직후 Enter로 잘못 누르는 일도 막음) */const head=d.querySelector('h2');head.tabIndex=-1;head.focus({preventScroll:true});return true}
 };
 
-/* 오래 걸리는 작업 표시(로그인·자료 불러오기 등): delay(기본 0.4초)가 지나도 안 끝나면 화면 가운데 '…중입니다' 창.
-   팝업(로그인 창) 위에도 뜨도록 브라우저 맨 위 층(popover)에 띄우고, 떠 있는 동안 뒤 화면은 누를 수 없다. */
+/* 오래 걸리는 작업 표시(로그인·자료 불러오기 등): delay(기본 0.4초)가 지나도 안 끝나면 로딩 화면.
+   모양은 노트 첫 화면 로딩(로고 + 문구 + 가는 진행 막대)과 같다. 팝업(로그인 창) 위에도 뜨도록 브라우저 맨 위 층(popover). */
 window.AiLabLoading=(()=>{let el,timer,count=0;
- const make=()=>{if(!el){el=document.createElement('div');el.className='ailab-loading';el.setAttribute('role','status');el.setAttribute('aria-live','polite');if('showPopover' in el)el.popover='manual';el.innerHTML='<div class="ailab-loading-box"><span class="ailab-spinner" aria-hidden="true"></span><p></p></div>';document.body.append(el)}return el};
- const open=()=>{const box=make();box.hidden=false;if(box.showPopover&&!box.matches(':popover-open'))box.showPopover()};
- function show(text='불러오는 중입니다…',delay=400){count++;make().querySelector('p').textContent=text;clearTimeout(timer);if(delay)timer=setTimeout(open,delay);else open()}
- function text(value){make().querySelector('p').textContent=value}
+ const logo=()=>{const shown=[...document.querySelectorAll('header img')].find(img=>img.offsetParent&&img.getBoundingClientRect().width>80);return shown?.currentSrc||shown?.src||''};
+ const make=()=>{if(!el){el=document.createElement('div');el.className='ailab-loading';el.setAttribute('role','status');el.setAttribute('aria-live','polite');if('showPopover' in el)el.popover='manual';el.innerHTML='<img class="ailab-loading-logo" alt=""><span class="ailab-loading-text"></span><span class="ailab-loading-progress" aria-hidden="true"></span>';document.body.append(el)}return el};
+ const open=()=>{const box=make(),img=box.querySelector('img'),src=logo();img.hidden=!src;if(src)img.src=src;box.hidden=false;if(box.showPopover&&!box.matches(':popover-open'))box.showPopover()};
+ function show(text='불러오는 중입니다…',delay=400){count++;make().querySelector('.ailab-loading-text').textContent=text;clearTimeout(timer);if(delay)timer=setTimeout(open,delay);else open()}
+ function text(value){make().querySelector('.ailab-loading-text').textContent=value}
  function hide(){count=Math.max(0,count-1);if(count)return;clearTimeout(timer);if(!el)return;if(el.hidePopover&&el.matches(':popover-open'))el.hidePopover();el.hidden=true}
  return Object.freeze({show,text,hide})})();
 
