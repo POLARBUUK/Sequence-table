@@ -17974,7 +17974,7 @@ function syncRunPlanButton(){const button=document.getElementById('runPlanBtn');
   body.querySelector('[data-restore]').onclick=()=>file.click();
   file.onchange=()=>restoreSequences(file.files[0],file);
   body.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>{dialog.close();show(b.dataset.id)});
-  body.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{const entry=seqList().find(x=>x.id===b.dataset.delete);if(!entry||!confirm(`'${entry.name}' 시퀀스를 지울까요?`))return;seqWrite(seqList().filter(x=>x.id!==entry.id));Object.keys(localStorage).filter(k=>k.startsWith(KEY)&&k.endsWith('-'+entry.id)).forEach(k=>localStorage.removeItem(k));if(entry.id===page)show('seq-'+uid());openList()});
+  body.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{const entry=seqList().find(x=>x.id===b.dataset.delete);if(!entry||!confirm(`'${entry.name}' 시퀀스를 지우시겠습니까?`))return;seqWrite(seqList().filter(x=>x.id!==entry.id));Object.keys(localStorage).filter(k=>k.startsWith(KEY)&&k.endsWith('-'+entry.id)).forEach(k=>localStorage.removeItem(k));if(entry.id===page)show('seq-'+uid());openList()});
   body.querySelector('[data-new]').onclick=()=>{dialog.close();show('seq-'+uid())};body.querySelector('[data-close]').onclick=()=>dialog.close();if(!dialog.open)dialog.showModal()}
  document.getElementById('listBtn').onclick=()=>openList();
  /* 머리의 [저장] = 표 위 [저장](앱에서는 표 위 저장 버튼과 '시작' 글자를 숨김) */
@@ -18047,7 +18047,7 @@ function syncRunPlanButton(){const button=document.getElementById('runPlanBtn');
   const showCode=()=>{const code=pushCode(sub);draw(`${recode?'<p class="push-recode">받은 알림에 내용이 없었습니다. 아래 코드를 복사해 앱허브 [내 정보] → <b>알림 연동</b>에 다시 등록해 주세요.</p>':''}<p class="muted-copy">이 휴대폰은 알림을 받을 준비가 되었습니다. 아래 코드를 회사 PC 앱허브 [내 정보] → <b>알림 연동</b>에 붙여 넣고 [등록]을 눌러 주세요.</p><textarea class="push-code" readonly rows="4">${esc(code)}</textarea><p class="muted-copy">알림에는 요청 유형과 제품명·시험법·요청자가 표시됩니다.</p>`,'<button type="button" class="btn btn-primary" data-copy>코드 복사</button><button type="button" class="btn" data-off>알림 끄기</button>');
    const area=body.querySelector('.push-code');area.onclick=()=>area.select();
    body.querySelector('[data-copy]').onclick=async()=>{clearRecode();try{await navigator.clipboard.writeText(code);toast('코드를 복사했습니다.')}catch{area.select();toast('코드를 길게 눌러 복사해 주세요.')}};
-   body.querySelector('[data-off]').onclick=async()=>{if(!confirm('이 휴대폰의 알림을 끌까요? 다시 켜면 코드가 바뀌어 다시 등록해야 합니다.'))return;await sub.unsubscribe().catch(()=>{});sub=null;if(dialog.open&&body.contains(area))openPushSettings()}};
+   body.querySelector('[data-off]').onclick=async()=>{if(!confirm('이 휴대폰의 알림을 끄시겠습니까? 다시 켜면 코드가 바뀌어 다시 등록해야 합니다.'))return;await sub.unsubscribe().catch(()=>{});sub=null;if(dialog.open&&body.contains(area))openPushSettings()}};
   if(sub)return showCode();
   draw('<p class="muted-copy">[알림 켜기]를 누르고 알림을 허용하면 코드가 나옵니다. 그 코드를 회사 PC 앱허브 [내 정보] → <b>알림 연동</b>에 등록하면, 앱허브에 새 알림이 생길 때 이 휴대폰에 알림이 옵니다.</p>','<button type="button" class="btn btn-primary" data-on>알림 켜기</button>');
   const enable=body.querySelector('[data-on]');enable.onclick=async()=>{try{if(await Notification.requestPermission()!=='granted')return toast('알림이 허용되지 않았습니다. 설정 → 알림에서 허용해 주세요.');const raw=atob(PUSH_KEY.replace(/-/g,'+').replace(/_/g,'/'));sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(raw,c=>c.charCodeAt(0))});if(dialog.open&&body.contains(enable))showCode()}catch(error){toast('알림을 켜지 못했습니다: '+(error?.message||error))}}}
