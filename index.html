@@ -15134,16 +15134,63 @@ body .app>.left #tree .tree-row[data-tree-sample] {
   font-weight:var(--fw-strong);
 }
 
-#landing.step-layout .step-toolbar {
-  display:flex;
+/* 제목 줄: 왼쪽 제목 · 가운데 검색 · 오른쪽 끝 추가 */
+#landing.step-layout .step-title-row {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,calc(var(--sp-64) * 6)) minmax(0,1fr);
   align-items:center;
-  gap:var(--sp-12);
-  margin-bottom:var(--sp-16);
+  gap:var(--sp-16);
 }
 
-#landing.step-layout .step-toolbar>.step-search {
-  flex:1;
-  max-width:calc(var(--sp-64) * 6);
+#landing.step-layout .step-title-row>.step-search {
+  width:100%;
+  margin:0;
+}
+
+#landing.step-layout .step-title-row>:last-child {
+  justify-self:end;
+}
+
+@media (max-width:900px) {
+  #landing.step-layout .step-title-row {
+    grid-template-columns:minmax(0,1fr) auto;
+  }
+
+  #landing.step-layout .step-title-row>.step-search {
+    grid-column:1 / -1;
+    grid-row:2;
+  }
+}
+
+/* 로고 상자: 로고 + 아래 가운데 '한글명(영문명)' */
+#landing.step-layout .step-tile:has(.step-client-name) {
+  flex-direction:column;
+  gap:var(--sp-8);
+  min-height:calc(var(--sp-64) * 2);
+}
+
+#landing.step-layout .step-tile .client-logo-frame {
+  width:100%;
+  max-width:calc(var(--sp-64) * 2 + var(--sp-24));
+  flex-basis:auto;
+}
+
+#landing.step-layout .step-tile .client-logo-frame.is-large {
+  height:var(--sp-64);
+  max-width:calc(var(--sp-64) * 3);
+}
+
+#landing.step-layout .step-tile .client-logo-frame.is-large .client-logo {
+  width:100%;
+  height:calc(var(--logo-height,30px) * 1.5);
+  max-height:var(--sp-64);
+}
+
+#landing.step-layout .step-client-name {
+  color:var(--c-text-sub);
+  font-size:var(--fs-small);
+  line-height:1.4;
+  overflow-wrap:anywhere;
 }
 
 .layout-setting-row {
