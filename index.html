@@ -13263,7 +13263,8 @@ body .app:not(.choosing)>.main:has(>#journalReadingLayout:not([hidden])) {
   padding-right:var(--sp-24);
 }
 
-body .journal-reading-active #workspace .page-title {
+/* 시험법 화면 머리(제목·버튼·탭)는 시험일지 칸이 열려 있든 닫혀 있든(계산기 등) 같은 모양: 버튼이 움직이지 않게 */
+body .app:not(.choosing) #workspace .page-title {
   margin-top:var(--sp-12);
   margin-bottom:var(--sp-12);
   gap:var(--sp-12);
@@ -13272,18 +13273,18 @@ body .journal-reading-active #workspace .page-title {
   flex-wrap:wrap;
 }
 
-body .journal-reading-active #workspace .page-title>div {
+body .app:not(.choosing) #workspace .page-title>div {
   width:auto;
   min-width:0;
   max-width:100%;
 }
 
-body .journal-reading-active #workspace .page-title>.title-actions {
+body .app:not(.choosing) #workspace .page-title>.title-actions {
   width:auto;
   margin-left:auto;
 }
 
-body .journal-reading-active .reading-context>.tabs {
+body .app:not(.choosing) #workspace .reading-context>.tabs {
   margin:var(--sp-12) 0;
 }
 
@@ -13375,28 +13376,29 @@ body .journal-reading-layout.journal-stacked>.journal-pane {
 }
 
 @media(max-width:700px) {
-  body .journal-reading-active>.main {
+  body .journal-reading-active>.main,
+  body .app:not(.choosing)>.main:has(>#journalReadingLayout:not([hidden])) {
     padding-left:var(--sp-12);
     padding-right:var(--sp-12);
   }
 
-  body .journal-reading-active #workspace .page-title {
+  body .app:not(.choosing) #workspace .page-title {
     display:block;
   }
 
-  body .journal-reading-active #workspace .page-title>.title-actions {
+  body .app:not(.choosing) #workspace .page-title>.title-actions {
     margin:var(--sp-12) 0 0;
   }
 }
 
-body .journal-reading-active #workspace .reading-context>.crumb {
+body .app:not(.choosing) #workspace .reading-context>.crumb {
   font-size:var(--fs-section-title)!important;
   font-weight:var(--fw-strong)!important;
   line-height:var(--lh-heading);
 }
 
 @media(max-width:700px) {
-  body .journal-reading-active #workspace .reading-context>.crumb {
+  body .app:not(.choosing) #workspace .reading-context>.crumb {
     font-size:var(--fs-section-title-compact)!important;
   }
 }
