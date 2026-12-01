@@ -2024,7 +2024,7 @@ html body input[data-ailab-datetime] {
 /* ===== 세 앱 전체 규격(2026-11-29, tools/role_audit_all.js 실측 → 역할마다 가장 많이 쓰는 모양 하나) ===== */
 
 /* 일반 버튼: 회색 바탕·14px·500·36px·좌우 12px·모서리 8 */
-html body :is(#categoryNavigation .btn,.right-head .icon-button,#runPlanBtn:not([aria-pressed=true]),.note-compact-content,.usage-review-pagination>button,.comment-form button:not(.btn-primary):not(.primary)),
+html body :is(#categoryNavigation .btn,.right-head .icon-button,.note-compact-content,.usage-review-pagination>button,.comment-form button:not(.btn-primary):not(.primary)),
 html body :is(.dialog-actions,.actions)>:is(button,.btn):not(.btn-primary):not(.primary):not(.danger):not(.danger-outline):not(.dialog-extra) {
   height:var(--h-control)!important;
   min-height:var(--h-control)!important;
@@ -2447,6 +2447,25 @@ html body:not(#ailab-a):not(#ailab-b) #landing .step-crumb>button:hover {
   color:var(--c-primary);
   text-decoration:underline;
   text-underline-offset:var(--sp-4);
+}
+
+/* 계산기(분석 일정) 아이콘 버튼: 켜짐·꺼짐 모두 36px 정사각·여백 0(아이콘이 움직이지 않게). 켜짐은 공통 선택 모양 */
+html body:not(#ailab-a):not(#ailab-b) #runPlanBtn {
+  width:var(--h-control)!important;
+  height:var(--h-control)!important;
+  min-height:var(--h-control)!important;
+  padding:0!important;
+  border:1px solid var(--c-line)!important;
+  border-radius:var(--r-md)!important;
+  background:var(--c-block)!important;
+  color:var(--c-text)!important;
+}
+
+html body:not(#ailab-a):not(#ailab-b) #runPlanBtn[aria-pressed=true] {
+  border-color:var(--c-primary-text)!important;
+  box-shadow:inset 0 0 0 .5px var(--c-primary-text);
+  background:var(--c-selected)!important;
+  color:var(--c-primary-text)!important;
 }
 
 /* ===== shared/design/scrollbar.css ===== */
@@ -13237,7 +13256,9 @@ body .journal-reading-layout.journal-pane-open:not(.journal-stacked) {
   gap:var(--sp-20);
 }
 
-body .journal-reading-active>.main {
+/* 시험법 화면은 시험일지 칸이 열려 있든(읽기) 닫혀 있든(계산기 등) 좌우 여백이 같게: 버튼·카드가 좌우로 움직이지 않게 */
+body .journal-reading-active>.main,
+body .app:not(.choosing)>.main:has(>#journalReadingLayout:not([hidden])) {
   padding-left:var(--sp-24);
   padding-right:var(--sp-24);
 }
@@ -14165,12 +14186,6 @@ tr:hover .run-icon,
 
 .run-method-foot {
   align-items:center;
-}
-
-#runPlanBtn.is-active {
-  background:var(--c-primary-soft);
-  border-color:var(--c-line-strong);
-  color:var(--c-primary-text);
 }
 
 /* 분석 일정표 정렬: #·SST·주입·종료만 가운데, 나머지는 왼쪽. SST 체크 행은 굵은 글씨, 날짜가 바뀌면 하루 건너 진한 회색. */
@@ -15115,7 +15130,7 @@ body #appDialog.product-journal-dialog {
 
 
 /* 시험법 화면: 시험일지 칸이 열려 있으면 맨 위 카드를 오른쪽 끝까지 길게, 시험일지 칸·너비 구분선은 카드 아래에서 시작(값은 setupJournalReadingSpace가 잼) */
-body .journal-reading-layout.journal-pane-open:not(.journal-stacked)>#workspace>.reading-context {
+body .journal-reading-layout:not(.journal-stacked)>#workspace>.reading-context {
   position:relative;
   z-index:1;
   box-sizing:border-box;
