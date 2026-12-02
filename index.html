@@ -15294,6 +15294,21 @@ body .app>.left #tree .tree-row[data-tree-sample] {
   margin-top:calc(var(--sp-6) * -1);
 }
 
+/* 블록 화면 [편집]: 블록 아래 [수정]·[삭제](목록 화면과 같은 글자 버튼) */
+#landing.step-layout .step-tile-edit {
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+}
+
+#landing.step-layout .step-tile-edit>.step-tile {
+  flex:1;
+}
+
+#landing.step-layout .step-tile-edit[hidden] {
+  display:none;
+}
+
 /* ===== shared/design/app-roles.css ===== */
 /* 자동 생성 아님: tools/migrate_app_roles.py로 앱 CSS에서 옮겨 온 역할 부품 모양(버튼·입력칸·표 제목·팝업·제목).
    앱별 범위는 <html data-app>로, :where()라서 우선순위는 옮기기 전과 같다. 앞으로 이 파일에서 두 앱 모양을 하나로 맞춰 나간다. */
