@@ -2098,6 +2098,16 @@ html body:not(#ailab-a):not(#ailab-b) :is(#page-usage .usage-company-heading,.pr
   font-weight:var(--fw-strong)!important;
 }
 
+/* 이어 붙인 시험일지 사이 시험법 제목: PDF 쪽 왼쪽 끝에 맞추고 위아래 간격을 두어 앞 시험일지와 나눔 */
+html body:not(#ailab-a):not(#ailab-b) .product-journal-file>.note-category-title {
+  margin:0 var(--sp-12) var(--sp-12)!important;
+  padding:var(--sp-24) 0 var(--sp-10)!important;
+}
+
+html body:not(#ailab-a):not(#ailab-b) .product-journal-file:first-child>.note-category-title {
+  padding-top:var(--sp-12)!important;
+}
+
 /* 카드·블록 안쪽 여백 24px */
 html body :is(.usage-overview,details.notice.card) {
   padding:var(--sp-24)!important;
