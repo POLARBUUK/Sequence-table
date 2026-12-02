@@ -2793,9 +2793,9 @@ body #landing .selection-grid>section>h2 {
 }
 
 body #landing .catalog-row>.choice {
-  min-height:60px;
-  padding-top:12px;
-  padding-bottom:12px;
+  min-height:68px;
+  padding-top:var(--sp-16);
+  padding-bottom:var(--sp-16);
   gap:8px;
 }
 
@@ -15298,6 +15298,17 @@ body .app>.left #tree .tree-row[data-tree-sample] {
 
 #landing.step-layout .step-tile-edit[hidden] {
   display:none;
+}
+
+/* 왼쪽 목록: 줄마다 위아래 간격을 두어 선택 표시(의뢰사·제품·시험법)가 서로 붙지 않게 */
+body .app>.left #tree .tree-group>.tree-row,
+body .app>.left #tree .tree-product-line,
+body .app>.left #tree .tree-row.grandchild {
+  margin-block:var(--sp-6);
+}
+
+body .app>.left #tree .tree-product-line>.tree-row.child {
+  margin-block:0;
 }
 
 /* ===== shared/design/app-roles.css ===== */
