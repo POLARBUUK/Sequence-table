@@ -2468,6 +2468,15 @@ html body:not(#ailab-a):not(#ailab-b) #runPlanBtn[aria-pressed=true] {
   color:var(--c-primary-text)!important;
 }
 
+/* 목록 거르기 칸(최근 삭제된 항목·Audit Log 등) 위 이름표: 입력칸 안 글자 시작 위치(안쪽 여백)에 맞춤 */
+body :is(.list-controls>label,.audit-filter-form label) {
+  text-indent:var(--sp-12);
+}
+
+body :is(.list-controls>label,.audit-filter-form label) * {
+  text-indent:0;
+}
+
 /* ===== shared/design/scrollbar.css ===== */
 /* 공통 스크롤바 (노트·컬럼 동일, 2026-11-12): 화살표 없는 둥근 얇은 막대, 평소 옅게·마우스 올리면 진하게. 숨겨 둔 상단 메뉴·도구 줄은 그대로 숨김. */
 
@@ -11915,18 +11924,6 @@ body #landing .catalog-list:has(>.catalog-document-list) {
   background:none;
 }
 
-.journal-mark-pin {
-  position:absolute;
-  top:calc(var(--sp-4) * -1);
-  left:calc(var(--sp-4) * -1);
-  width:var(--sp-8);
-  height:var(--sp-8);
-  border-radius:50%;
-  background:var(--c-mark);
-  pointer-events:auto;
-  cursor:pointer;
-}
-
 /* 켜짐일 때 왼쪽의 [+]: 초록 바탕 버튼(공통 규칙 components.css '개정 요청') 안의 더하기 */
 .journal-mark-plus {
   font-size:var(--fs-body);
@@ -17618,6 +17615,28 @@ window.AiLabLoading=(()=>{let el,timer,count=0;
  function text(value){make().querySelector('.ailab-loading-text').textContent=value}
  function hide(){count=Math.max(0,count-1);if(count)return;clearTimeout(timer);if(!el)return;if(el.hidePopover&&el.matches(':popover-open'))el.hidePopover();el.hidden=true}
  return Object.freeze({show,text,hide})})();
+
+/* Audit Log 작업 유형 묶음(두 앱 공통): 고르기 칸에는 묶음, 표에는 자세한 작업 이름 */
+window.AiLabAuditGroup=label=>{
+ const s=String(label||'').trim();
+ const rules=[
+  [/^(계정 관리|사용자 등록|초기 Admin 등록|가입 승인|관리자 (추가|지정|해제)|Admin (지정|해제)|비밀번호 초기화|잠금 해제|계정 삭제|사용자 소속)/,'계정 관리'],
+  [/^로그(인|아웃)/,'로그인'],
+  [/^(내 정보|비밀번호 변경|브라우저 알림)/,'내 정보'],
+  [/^노트/,'노트'],
+  [/^댓글/,'댓글'],
+  [/^(의뢰사|제품|시험법)/,'의뢰사·제품·시험법'],
+  [/시험일지|위치 지정/,'시험일지'],
+  [/^첨부파일/,'첨부파일'],
+  [/^(항목 삭제|삭제 항목 복구|휴지통)/,'삭제·복구'],
+  [/^요청/,'요청'],
+  [/^반출/,'반출'],
+  [/백업/,'백업·복원'],
+  [/업데이트|가격|규격 검색/,'데이터 업데이트']
+ ];
+ for(const [rule,group] of rules)if(rule.test(s))return group;
+ return '설정·관리';
+};
 
 /* 공통 맞춤 선택 칸(shared/ui/ailab-select.js 원본 → 두 앱 select-ui.js 사본, tools/sync_shared_design.py). 원래 select가 값의 기준. 도구막대 등은 data-native-select로 제외. */
 (()=>{
