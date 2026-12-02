@@ -3272,7 +3272,6 @@ body .choice-types>label:has(input:checked) {
 }
 
 /* 켜기/끄기 버튼: 같은 바탕·테두리에 글자도 파랗고 굵게 */
-body .catalog-show-all[aria-pressed=true],
 body .product-departments-bar>button.btn[aria-pressed=true]:not(:disabled) {
   background:var(--c-selected);
   border:1px solid var(--c-primary-text);
@@ -5341,10 +5340,6 @@ body.dark .logo-plate .client-logo {
   align-items:center;
   justify-content:space-between;
   gap:var(--sp-16);
-}
-
-.catalog-show-all {
-  flex-shrink:0;
 }
 
 .client-logo-frame {
@@ -8937,10 +8932,6 @@ html.catalog-two-stage #landing .catalog-list {
 
 html.catalog-two-stage #landing .landing-title-row {
   flex-wrap:nowrap;
-}
-
-html.catalog-two-stage #landing .catalog-show-all {
-  margin-left:auto;
 }
 
 /* Only the hierarchy list moves under the sidebar heading and search. */
@@ -15278,7 +15269,7 @@ body .app>.left #tree .tree-row[data-tree-sample] {
   margin:var(--sp-16) 0 var(--sp-4);
 }
 
-/* 메인 화면 오른쪽 위 [전체 보기]·[＋ 추가] 뒤 [목록 | 블록]: 각자 고르는 화면 배치 */
+/* 메인 화면 오른쪽 위 [＋ 추가] 뒤 [목록 | 블록]: 각자 고르는 화면 배치 */
 #landing .landing-title-tools {
   display:flex;
   flex-wrap:wrap;
