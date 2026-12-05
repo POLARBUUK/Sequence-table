@@ -2232,6 +2232,15 @@ html body:not(#ailab-a):not(#ailab-b) input:is([data-plan-field=date],[data-plan
   padding:0 var(--sp-12)!important;
 }
 
+/* 시퀀스 테이블 시작 날짜·시간: 좌우 여백 12px만큼 넓혀 '2026-12-05 (토)'·'04:53' 끝 글자가 잘리지 않게 */
+html body:not(#ailab-a):not(#ailab-b) input[data-plan-field=date] {
+  width:calc(9.2em + var(--sp-12))!important;
+}
+
+html body:not(#ailab-a):not(#ailab-b) input[data-plan-field=time] {
+  width:calc(4.4em + var(--sp-12))!important;
+}
+
 /* 설명 글 13px·설명 글자색 */
 html body:not(#ailab-a):not(#ailab-b) :is(#usageFxSource,#usageSource,#usageCollectionStart) {
   color:var(--c-text-sub)!important;
@@ -2478,12 +2487,12 @@ html body:not(#ailab-a):not(#ailab-b) #runPlanBtn[aria-pressed=true] {
   color:var(--c-primary-text)!important;
 }
 
-/* 목록 거르기 칸(최근 삭제된 항목·Audit Log 등) 위 이름표: 입력칸 안 글자 시작 위치(안쪽 여백)에 맞춤 */
-body :is(.list-controls>label,.audit-filter-form label) {
+/* 목록 거르기 칸(최근 삭제된 항목·Audit Log·컬럼 등록 상태 조회·컬럼 사용 통계 등) 위 이름표: 입력칸 안 글자 시작 위치(안쪽 여백)에 맞춤 */
+body :is(.list-controls>label,.audit-filter-form label,.grid.search>label,.usage-search-card label) {
   text-indent:var(--sp-12);
 }
 
-body :is(.list-controls>label,.audit-filter-form label) * {
+body :is(.list-controls>label,.audit-filter-form label,.grid.search>label,.usage-search-card label) * {
   text-indent:0;
 }
 
@@ -8148,15 +8157,21 @@ body .selection-grid h2 {
     color:var(--c-text-sub);
   }
 
-  body .brand-title>span:nth-child(2) {
+  body .brand-title>span:first-child {
     grid-column:1;
+  }
+
+  body .brand-title>span:nth-child(2) {
+    grid-column:1/-1;
     grid-row:2;
     font:600 16px/22px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif!important;
   }
 
+  /* 휴대폰: 관리자 화면의 버전은 윗줄(본부 이름 옆)에(컬럼 앱과 같은 배치) */
   body .brand-title>.app-version {
     grid-column:2;
-    grid-row:2;
+    grid-row:1;
+    line-height:18px!important;
     font-size:var(--fs-tiny)!important;
   }
 }
@@ -13365,6 +13380,11 @@ body .journal-reading-layout.journal-stacked {
   display:block!important;
 }
 
+/* 시험일지가 노트 아래로 쌓인 좁은 화면: 옆으로 접는 화살표는 의미가 없어 숨긴다(접힌 상태에서는 쌓이지 않으므로 펼치기 화살표는 그대로 보인다). */
+body .journal-reading-layout.journal-stacked>.journal-pane-toggle {
+  display:none!important;
+}
+
 body .journal-reading-layout.journal-stacked>.journal-pane {
   position:relative;
   top:auto;
@@ -15286,6 +15306,12 @@ body .app>.left #tree .tree-row[data-tree-sample] {
   margin-left:auto;
 }
 
+/* [목록 | 블록]은 좁은 화면에서도 세로로 쌓이지 않고 한 줄로 */
+#landing .landing-title-tools>.layout-switch {
+  flex:none;
+  flex-wrap:nowrap;
+}
+
 /* 시험법 칸 제목 줄 [제품별 노트 조회]: 보통 버튼 크기, 제목 글자 줄 가운데에(제목 줄 높이는 다른 칸과 같게) */
 .selection-grid .catalog-heading>.catalog-product-notes {
   align-self:flex-start;
@@ -15316,6 +15342,37 @@ body .app>.left #tree .tree-row.grandchild {
 
 body .app>.left #tree .tree-product-line>.tree-row.child {
   margin-block:0;
+}
+
+/* 관리자 화면에서만 보이는 버전 표시가 넓은 화면에서도 가운데 검색창 밑으로 겹치지 않게:
+   관리자 화면일 때 제목 묶음을 휴대폰과 같은 두 줄(본부 / 제목·버전)로 놓는다. */
+@media(min-width:701px) {
+  body:has(#adminNav.active:not([hidden])) .brand-title {
+    display:grid!important;
+    grid-template-columns:max-content auto;
+    grid-template-rows:18px 22px;
+    justify-content:start;
+    column-gap:var(--sp-6)!important;
+    row-gap:0!important;
+    line-height:22px!important;
+  }
+
+  body:has(#adminNav.active:not([hidden])) .brand-title>span:first-child {
+    grid-column:1/-1;
+    grid-row:1;
+    font:500 12px/18px -apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans KR',sans-serif!important;
+    color:var(--c-text-sub);
+  }
+
+  body:has(#adminNav.active:not([hidden])) .brand-title>span:nth-child(2) {
+    grid-column:1;
+    grid-row:2;
+  }
+
+  body:has(#adminNav.active:not([hidden])) .brand-title>.app-version {
+    grid-column:2;
+    grid-row:2;
+  }
 }
 
 /* ===== shared/design/app-roles.css ===== */
@@ -17647,6 +17704,15 @@ window.AiLabAuditGroup=label=>{
  for(const [rule,group] of rules)if(rule.test(s))return group;
  return '설정·관리';
 };
+
+/* 가로로 넘치는 탭 줄(관리자 모드·내 정보 등, 두 앱 공통): 선택된 탭이 화면 밖에 잘려 있으면 탭 줄만 옆으로 넘겨 보이게 한다. */
+(()=>{
+ const rows='.subnav,.admin-tabs';
+ const reveal=()=>{for(const row of document.querySelectorAll(rows)){if(row.scrollWidth<=row.clientWidth+1||!row.getClientRects().length)continue;const on=row.querySelector(':scope>.active,:scope>[aria-pressed="true"],:scope>[aria-current="page"]');if(!on)continue;const left=on.getBoundingClientRect().left-row.getBoundingClientRect().left-row.clientLeft+row.scrollLeft,right=left+on.offsetWidth,pad=24;if(left-pad>=row.scrollLeft&&right+pad<=row.scrollLeft+row.clientWidth)continue;const reduced=window.AiLabMotion?.reduced?.()??matchMedia('(prefers-reduced-motion: reduce)').matches;row.scrollTo({left:Math.max(0,left-(row.clientWidth-on.offsetWidth)/2),behavior:reduced?'auto':'smooth'})}};
+ document.addEventListener('click',()=>requestAnimationFrame(()=>requestAnimationFrame(reveal)),true);
+ addEventListener('resize',()=>requestAnimationFrame(reveal));
+ window.AiLabRevealActiveTab=reveal;
+})();
 
 /* 공통 맞춤 선택 칸(shared/ui/ailab-select.js 원본 → 두 앱 select-ui.js 사본, tools/sync_shared_design.py). 원래 select가 값의 기준. 도구막대 등은 data-native-select로 제외. */
 (()=>{
