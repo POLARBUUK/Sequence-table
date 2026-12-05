@@ -2496,6 +2496,31 @@ body :is(.list-controls>label,.audit-filter-form label,.grid.search>label,.usage
   text-indent:0;
 }
 
+/* 공통 선 아이콘(shared/ui/ailab-motion.js AiLabIcons): 위 메뉴·다크 모드·검색 칸 */
+.menu-symbol {
+  width:17px;
+  height:17px;
+  flex:0 0 17px;
+  stroke:currentColor;
+  stroke-width:1.6;
+  fill:none;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  pointer-events:none;
+}
+
+.search-symbol {
+  display:inline-flex;
+  flex:0 0 auto;
+  color:var(--c-text-sub);
+}
+
+.search-symbol .menu-symbol {
+  width:16px;
+  height:16px;
+  flex-basis:16px;
+}
+
 /* ===== shared/design/scrollbar.css ===== */
 /* 공통 스크롤바 (노트·컬럼 동일, 2026-11-12): 화살표 없는 둥근 얇은 막대, 평소 옅게·마우스 올리면 진하게. 숨겨 둔 상단 메뉴·도구 줄은 그대로 숨김. */
 
@@ -7718,18 +7743,6 @@ body.attachments-denied .note-attachments {
   display:inline-flex!important;
   align-items:center!important;
   gap:var(--sp-8)!important;
-}
-
-.menu-symbol {
-  width:17px;
-  height:17px;
-  flex:0 0 17px;
-  stroke:currentColor;
-  stroke-width:1.6;
-  fill:none;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-  pointer-events:none;
 }
 
 button:active,
@@ -17610,6 +17623,19 @@ window.AiLabAuditGroup=label=>{
  document.addEventListener('click',()=>requestAnimationFrame(()=>requestAnimationFrame(reveal)),true);
  addEventListener('resize',()=>requestAnimationFrame(reveal));
  window.AiLabRevealActiveTab=reveal;
+})();
+
+/* 공통 선 아이콘: 위 메뉴·다크 모드·검색이 같은 모양(굵기 1.6, 둥근 끝)을 쓴다.
+   AiLabIcons.nav() 위 메뉴에 아이콘, AiLabIcons.theme(button) 다크 모드 버튼, [data-icon="search"] 같은 칸은 자동으로 채운다. */
+(()=>{
+ const paths=Object.assign({search:'<circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/>',select:'<path d="M4 5h16M4 12h11M4 19h6m6-4 3 3 4-5"/>',book:'<path d="M12 5c-3-2-7-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-2-1-6-1-9 1v15"/>',star:'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/>',clock:'<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>',request:'<path d="M5 4h10l4 4v12H5Z M14 4v5h5M8 14h8m-4-4v8"/>',out:'<path d="M11 5H4v14h7m2-12 5 5-5 5m-5-5h12"/>',progress:'<path d="M9 6h11M9 12h11M9 18h11m-17-12 1 1 2-3m-3 8 1 1 2-3"/><circle cx="4" cy="18" r="1"/>',archive:'<path d="M4 8h16v12H4ZM3 4h18v4H3Zm6 8h6"/>',settings:'<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="var(--context-card,var(--c-card,#fff))"/><circle cx="16" cy="12" r="2" fill="var(--context-card,var(--c-card,#fff))"/><circle cx="10" cy="18" r="2" fill="var(--context-card,var(--c-card,#fff))"/>',user:'<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',check:'<path d="m4 12 5 5L20 6"/>'},{moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'});
+ const svg=key=>'<svg class="menu-symbol" viewBox="0 0 24 24" aria-hidden="true">'+(paths[key]||'')+'</svg>';
+ const navKey=t=>/의뢰사|시험법 선택/.test(t)?'select':/제품별/.test(t)?'archive':/전체 노트/.test(t)?'book':/즐겨찾기/.test(t)?'star':/최근/.test(t)?'clock':/등록 상태/.test(t)?'search':/직접 불출/.test(t)?'out':/요청 현황/.test(t)?'progress':/폐기/.test(t)?'archive':/관리자/.test(t)?'settings':/내 정보/.test(t)?'user':/승인/.test(t)?'check':'request';
+ function nav(){for(const e of document.querySelectorAll('#mainNav button,.note-top-nav .nav-item')){e.querySelectorAll('.nav-icon,.menu-symbol').forEach(n=>n.remove());e.insertAdjacentHTML('afterbegin',svg(navKey(e.textContent)))}}
+ function theme(button){if(!button)return;const dark=document.body.classList.contains('dark'),label=dark?'라이트모드로 전환':'다크모드로 전환';button.innerHTML=svg(dark?'sun':'moon');button.title=label;button.setAttribute('aria-label',label);button.setAttribute('aria-pressed',String(dark))}
+ function fill(root=document){root.querySelectorAll('[data-icon]').forEach(e=>{if(!e.querySelector('svg'))e.innerHTML=svg(e.dataset.icon)})}
+ window.AiLabIcons={svg,nav,theme,fill};
+ if(document.readyState==='loading')addEventListener('DOMContentLoaded',()=>fill());else fill();
 })();
 
 /* 공통 맞춤 선택 칸(shared/ui/ailab-select.js 원본 → 두 앱 select-ui.js 사본, tools/sync_shared_design.py). 원래 select가 값의 기준. 도구막대 등은 data-native-select로 제외. */
