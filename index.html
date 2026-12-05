@@ -729,7 +729,8 @@ body .ailab-dt-clock {
 }
 
 body .ailab-dt-datetime {
-  width:410px;
+  /* 휴대폰에서는 화면 폭(양쪽 8px·창 안쪽 여백 빼고)에 맞춰 달력이 줄어든다 */
+  width:min(410px,calc(100vw - 38px));
 }
 
 body .ailab-dt-split {
@@ -17705,8 +17706,10 @@ window.AiLabAuditGroup=label=>{
  let pop=null,owner=null;
  function close(){pop?.remove();pop=null;owner=null}
  /* 입력칸 바로 아래(공간이 없으면 위)에 붙이고, 스크롤하면 따라 움직인다. 입력칸이 화면 밖으로 나가면 닫는다. */
- function place(){if(!pop||!owner)return;if(!owner.isConnected){close();return}const box=owner.getBoundingClientRect();if(box.bottom<0||box.top>innerHeight){close();return}pop.style.left=Math.max(8,Math.min(box.left,innerWidth-pop.offsetWidth-8))+'px';const h=pop.offsetHeight;pop.style.top=(innerHeight-box.bottom<h+12&&box.top>h+12?box.top-h-6:box.bottom+6)+'px'}
- function open(input,className,html,bind){close();const el=document.createElement('div');el.className='app-select-options ailab-dt-pop '+className;el.setAttribute('role','dialog');el.innerHTML=html;document.body.append(el);el.style.position='fixed';el.style.right='auto';el.addEventListener('mousedown',e=>e.preventDefault());pop=el;owner=input;place();bind(el);return el}
+ /* 휴대폰 키보드가 떠도 칸에 붙도록 문서 좌표(absolute)로 두고, 보이는 영역은 키보드를 뺀 visualViewport로 잰다. */
+ function view(){const v=window.visualViewport;return v?{top:v.offsetTop,bottom:v.offsetTop+v.height,left:v.offsetLeft,width:v.width}:{top:0,bottom:innerHeight,left:0,width:innerWidth}}
+ function place(resized){if(!pop||!owner)return;if(!owner.isConnected){close();return}let box=owner.getBoundingClientRect(),v=view();/* 키보드가 열려 칸이 가려지면 닫지 않고 칸을 보이는 곳으로 올린다 */if(resized===true&&document.activeElement===owner&&(box.bottom>v.bottom||box.top<v.top)){owner.scrollIntoView({block:'nearest'});box=owner.getBoundingClientRect();v=view()}if(box.bottom<v.top||box.top>v.bottom){close();return}const h=pop.offsetHeight,op=pop.offsetParent,base=(!op||op===document.body&&getComputedStyle(op).position==='static'?document.documentElement:op).getBoundingClientRect(),left=Math.max(v.left+8,Math.min(box.left,v.left+v.width-pop.offsetWidth-8)),top=v.bottom-box.bottom<h+12&&box.top-v.top>h+12?box.top-h-6:box.bottom+6;pop.style.left=(left-base.left)+'px';pop.style.top=(top-base.top)+'px'}
+ function open(input,className,html,bind){close();const el=document.createElement('div');el.className='app-select-options ailab-dt-pop '+className;el.setAttribute('role','dialog');el.innerHTML=html;document.body.append(el);el.style.position='absolute';el.style.right='auto';el.addEventListener('mousedown',e=>e.preventDefault());pop=el;owner=input;place();bind(el);return el}
  function calendar(value,month){const sel=isoDate(value),base=month||new Date((sel||today())+'T00:00'),y=base.getFullYear(),m=base.getMonth(),first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate(),t=today(),cells=[];for(let i=0;i<first;i++)cells.push('<span></span>');for(let d=1;d<=days;d++){const v=`${y}-${pad(m+1)}-${pad(d)}`;cells.push(`<button type="button" data-day="${v}" class="${v===sel?'is-selected':''} ${v===t?'is-today':''}">${d}</button>`)}return {y,m,html:`<div class="ailab-dt-cal"><div class="ailab-dt-head"><button type="button" data-month="-1" aria-label="이전 달">‹</button><b>${y}년 ${m+1}월</b><button type="button" data-month="1" aria-label="다음 달">›</button></div><div class="ailab-dt-week">${WEEK.map(d=>`<span>${d}</span>`).join('')}</div><div class="ailab-dt-days">${cells.join('')}</div></div>`}}
  function clock(value){const [h,m]=(isoTime(value)||nowTime()).split(':').map(Number);return `<div class="ailab-dt-time"><div data-col="h">${Array.from({length:24},(_,i)=>`<button type="button" data-h="${i}" class="${i===h?'is-selected':''}">${pad(i)}</button>`).join('')}</div><div data-col="m">${Array.from({length:12},(_,i)=>i*5).map(v=>`<button type="button" data-m="${v}" class="${v===m-m%5?'is-selected':''}">${pad(v)}</button>`).join('')}</div></div>`}
  function bindMonth(el,reopen,cur){el.querySelectorAll('[data-month]').forEach(b=>b.onclick=()=>reopen(new Date(cur.y,cur.m+Number(b.dataset.month),1)))}
@@ -17721,7 +17724,7 @@ window.AiLabAuditGroup=label=>{
  document.addEventListener('click',e=>{const input=e.target.closest?.(SELECTOR);if(input)auto(input)});
  document.addEventListener('keydown',e=>{if(pop&&['Escape','Tab','Enter'].includes(e.key)&&e.target===owner)close()});
  document.addEventListener('pointerdown',e=>{if(pop&&!pop.contains(e.target)&&e.target!==owner)close()});
- addEventListener('resize',place);addEventListener('scroll',e=>{if(pop&&!pop.contains(e.target))place()},true);
+ addEventListener('resize',()=>place(true));window.visualViewport?.addEventListener('resize',()=>place(true));addEventListener('scroll',e=>{if(pop&&!pop.contains(e.target))place()},true);
  window.AiLabDateTime={openDate,openTime,openDateTime,close,isoDate,isoTime,today,nowTime,weekday:v=>{const d=new Date(isoDate(v)+'T00:00');return isNaN(d)?'':WEEK[d.getDay()]}};
 })();
 
