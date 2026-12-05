@@ -730,13 +730,19 @@ body .ailab-dt-clock {
 
 body .ailab-dt-datetime {
   /* 휴대폰에서는 화면 폭(양쪽 8px·창 안쪽 여백 빼고)에 맞춰 달력이 줄어든다 */
-  width:min(410px,calc(100vw - 38px));
+  width:min(434px,calc(100vw - 38px));
 }
 
 body .ailab-dt-split {
   display:grid;
-  grid-template-columns:minmax(0,1fr) 120px;
-  gap:10px;
+  grid-template-columns:minmax(0,1fr) 132px;
+  gap:var(--sp-12);
+}
+
+/* 달력과 시간 열 사이: 간격 + 세로 구분선 */
+body .ailab-dt-split>.ailab-dt-time {
+  padding-left:var(--sp-12);
+  border-left:1px solid var(--c-line);
 }
 
 body .ailab-dt-head {
