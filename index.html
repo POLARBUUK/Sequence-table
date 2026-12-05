@@ -8822,9 +8822,6 @@ body form textarea::placeholder {
   opacity:1;
 }
 
-@media(max-width:700px) {
-  
-}
 
 /* Use the shared restrained opacity motion; disable legacy slide/scale animations. */
 
@@ -9032,9 +9029,6 @@ body #profileBody.profile-settings-view {
   box-shadow:none!important;
 }
 
-@media(max-width:700px) {
-  
-}
 
 body #adminBody.backup-settings-view {
   padding:0!important;
@@ -9288,9 +9282,6 @@ body #page-admin .settings-section-heading>button {
   flex-shrink:0;
 }
 
-@media(max-width:700px) {
-  
-}
 
 body #adminBody [data-account] {
   white-space:nowrap!important;
@@ -9785,9 +9776,6 @@ body .note-top-nav .menu-symbol {
   opacity:1;
 }
 
-@media(max-width:700px) {
-  
-}
 
 /* Clip a full-width panel instead of squeezing/re-wrapping its text. */
 
@@ -10084,23 +10072,7 @@ body dialog.image-edit-dialog {
   gap:var(--sp-14);
 }
 
-body a.legacy-placement-link {
-  margin-right:var(--sp-12);
-  display:inline;
-  text-decoration:underline;
-  text-underline-offset:3px;
-  background:none;
-  border:0;
-  border-radius:0;
-  padding:0;
-  white-space:nowrap;
-  cursor:pointer;
-}
 
-.legacy-placement-link:focus-visible {
-  outline:2px solid var(--blue,var(--c-primary));
-  outline-offset:4px;
-}
 
 @media(max-width:700px) {
   body .editor-toolbar {
@@ -11242,11 +11214,6 @@ body #editCommentForm .dialog-actions>.btn {
   line-height:20px;
 }
 
-@media(max-width:700px) {
-  
-
-  
-}
 
 /* Slow substantive saves get a quiet indicator; navigation saves never block reading. */
 
@@ -12656,68 +12623,19 @@ body.dark .journal-version-button .journal-version-count {
   color:var(--c-text);
 }
 
-.legacy-placement-dialog {
-  width:min(940px,calc(100vw - 32px))!important;
-  max-height:90dvh!important;
-  overflow:auto;
-}
 
-.journal-pending-list {
-  display:flex;
-  flex-direction:column;
-  gap:var(--sp-12);
-  margin:var(--sp-16) 0;
-}
 
-.journal-pending-row {
-  display:flex;
-  flex-direction:column;
-  align-items:stretch;
-  gap:var(--sp-12);
-  padding:var(--sp-16);
-  border:1px solid var(--c-line);
-  border-radius:var(--r-md);
-  background:var(--c-block,var(--c-page));
-}
 
-.journal-pending-row>div {
-  min-width:0;
-  flex:1;
-}
 
-.journal-pending-heading {
-  margin:var(--sp-24) 0 var(--sp-4);
-  font-size:var(--fs-card-title);
-}
 
 .journal-file-actions {
   display:flex;
   gap:var(--sp-6);
 }
 
-.journal-legacy-origin {
-  margin:var(--sp-4) 0 0;
-  color:var(--c-text-sub);
-  font-size:var(--fs-small);
-}
 
-.journal-pending-row strong {
-  font-size:var(--fs-card-title);
-  font-weight:var(--fw-medium);
-  overflow-wrap:anywhere;
-}
 
-.journal-pending-row p {
-  font-size:var(--fs-small);
-  line-height:1.7;
-  color:var(--c-text-sub);
-  margin:var(--sp-8) 0 0;
-  overflow-wrap:anywhere;
-}
 
-.journal-pending-row .btn {
-  flex-shrink:0;
-}
 
 .journal-placement-summary {
   padding:var(--sp-16);
@@ -12745,13 +12663,6 @@ body.dark .journal-version-button .journal-version-count {
   margin-top:var(--sp-18);
 }
 
-@media(max-width:600px) {
-  .journal-pending-row {
-    align-items:flex-start;
-    flex-direction:column;
-    gap:var(--sp-12);
-  }
-}
 
 .journal-placement-target {
   display:grid;
@@ -13907,9 +13818,6 @@ body #profileBody .profile-form label.profile-check input[type=checkbox] {
   border-radius:0;
 }
 
-@media(pointer:coarse) {
-  
-}
 
 .run-cell input:focus {
   outline:0;
@@ -17190,12 +17098,6 @@ body .app>.left #tree .tree-product-line>.tree-row.child {
   font-weight:var(--fw-regular);
 }
 
-:where([data-app=note]) .journal-pending-row .btn {
-  height:var(--h-control);
-  min-height:var(--h-control);
-  font-size:var(--fs-body);
-  font-weight:var(--fw-regular);
-}
 
 :where([data-app=note]) #confirmJournalPlacement .actions .btn {
   font-size:var(--fs-body);
