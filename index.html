@@ -2521,6 +2521,11 @@ body :is(.list-controls>label,.audit-filter-form label,.grid.search>label,.usage
   flex-basis:16px;
 }
 
+/* 안내·결과 문구는 문장마다 줄을 나눠 쓴다(\n). 상태·오류 칸은 그 줄바꿈을 그대로 보여 준다 */
+:is([role=status],[role=alert],form .error,.muted-copy,[data-review-message],.admin-lock-note) {
+  white-space:pre-line;
+}
+
 /* ===== shared/design/scrollbar.css ===== */
 /* 공통 스크롤바 (노트·컬럼 동일, 2026-11-12): 화살표 없는 둥근 얇은 막대, 평소 옅게·마우스 올리면 진하게. 숨겨 둔 상단 메뉴·도구 줄은 그대로 숨김. */
 
@@ -17854,7 +17859,7 @@ function renderRunPlan(host){if(!renderRunPlan.methodMotion&&window.AiLabMotion)
  const travel=step=>{clearTimeout(history.timer);const s=JSON.stringify(plan);if(history.list[history.at]!==s){history.list=history.list.slice(0,history.at+1);history.list.push(s);history.at=history.list.length-1}const to=history.at+step;if(to<0||to>=history.list.length)return;history.at=to;plan=JSON.parse(history.list[to]);if(!plan.methods.some(m=>m.id===activeMethod))activeMethod=plan.methods[0].id;focus=null;pointFocus=null;draw();historyButtons()};
  host.innerHTML=`<section class="run-plan" data-test="${esc(testId)}"><p class="run-note">분석 일정표를 불러오고 있습니다.</p></section>`;
  const status=()=>{const meta=host.querySelector('[data-run-meta]');if(meta)meta.textContent=runSavedLabel(pageMeta)};
- const persist=(now=false)=>{clearTimeout(saveTimer);saveTimer=null;if(now)return runSave(testId,runCompact()?plan:{...plan,name:sequenceName},'page').then(res=>{if(!res)return false;pageMeta={updatedAt:res.updatedAt,by:res.by};baseline=JSON.stringify(plan);dirty=false;status();return true});const changed=JSON.stringify(plan)!==baseline;if(!changed&&!dirty)return;dirty=changed;status();if(!changed)return;saveTimer=setTimeout(()=>{saveTimer=null;runSave(testId,plan,'draft').catch(()=>toast('임시 저장하지 못했습니다. 연결을 확인해 주세요.'))},600)};
+ const persist=(now=false)=>{clearTimeout(saveTimer);saveTimer=null;if(now)return runSave(testId,runCompact()?plan:{...plan,name:sequenceName},'page').then(res=>{if(!res)return false;pageMeta={updatedAt:res.updatedAt,by:res.by};baseline=JSON.stringify(plan);dirty=false;status();return true});const changed=JSON.stringify(plan)!==baseline;if(!changed&&!dirty)return;dirty=changed;status();if(!changed)return;saveTimer=setTimeout(()=>{saveTimer=null;runSave(testId,plan,'draft').catch(()=>toast('임시 저장하지 못했습니다.\n연결을 확인해 주십시오.'))},600)};
  if(runCompact())host.flushRunDraft=()=>{
   if(saveTimer===null)return;
   clearTimeout(saveTimer);saveTimer=null;
@@ -18052,7 +18057,7 @@ Sample A_3</pre></div>
   bindScrollAction(q('[data-fill-down]'),()=>{
    if(pointFocus){
     const {i,k}=pointFocus,from=host.querySelector(`[data-point="${i}"] [data-point-field="${k}"]`);
-    if(!from)return toast('채울 칸을 먼저 선택해 주세요.');
+    if(!from)return toast('채울 칸을 먼저 선택해 주십시오.');
     const method=plan.methods.find(item=>item.id===activeMethod);
     const value=RUN_CHANNELS.includes(k)?runPercentText(from.value):from.value;
     let count=0;
@@ -18065,7 +18070,7 @@ Sample A_3</pre></div>
     return toast(`Method 표 아래 ${count}개 행에 채웠습니다.`);
    }
    const source=plan.rows.findIndex(row=>row.id===focus?.row);
-   if(source<0)return toast('채울 칸을 먼저 선택해 주세요.');
+   if(source<0)return toast('채울 칸을 먼저 선택해 주십시오.');
    const {field}=focus,value=plan.rows[source][field];
    const rows=host.querySelectorAll('[data-row]');
    let count=0;
@@ -18083,8 +18088,8 @@ Sample A_3</pre></div>
   for(const [sel,step] of [['[data-run-undo]',-1],['[data-run-redo]',1]])bindScrollAction(q(sel),()=>travel(step));
    /* Ctrl+Z = 이전으로, Ctrl+Shift+Z(또는 Ctrl+Y) = 앞으로. 시퀀스 화면 안 어디서든(입력 중 포함), 한 번만 연결 */
    if(!window.runUndoKeys){window.runUndoKeys=true;document.addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey||e.isComposing)return;const k=e.key.toLowerCase(),redo=(k==='z'&&e.shiftKey)||(k==='y'&&!e.shiftKey);if(!redo&&!(k==='z'&&!e.shiftKey))return;/* 시퀀스 표 안이거나, 되돌리기 뒤처럼 아무 칸도 선택되지 않았을 때만(노트 편집기 등 다른 입력칸은 브라우저 기본) */const box=e.target.closest?.('.run-plan')||(e.target===document.body&&document.querySelector('.run-plan'));if(!box||!box.isConnected)return;const b=box.querySelector(redo?'[data-run-redo]':'[data-run-undo]');if(!b)return;e.preventDefault();if(!b.disabled)b.click()})}
-  bindScrollAction(q('[data-row-clear]'),()=>{if(!confirm('표의 행을 모두 비우시겠습니까? Method는 유지됩니다.'))return;plan.rows=[runEmptyRow(plan.methods[0].name)];focus=null;drawRows()});
-  q('[data-run-save]').onclick=()=>persist(true).then(saved=>{if(saved)toast(runCompact()?'시퀀스를 저장했습니다.':'이 시험법 페이지에 저장했습니다.')}).catch(()=>toast('저장하지 못했습니다. 연결을 확인해 주세요.'));
+  bindScrollAction(q('[data-row-clear]'),()=>{if(!confirm('표의 행을 모두 비우시겠습니까?\nMethod는 유지됩니다.'))return;plan.rows=[runEmptyRow(plan.methods[0].name)];focus=null;drawRows()});
+  q('[data-run-save]').onclick=()=>persist(true).then(saved=>{if(saved)toast(runCompact()?'시퀀스를 저장했습니다.':'이 시험법 페이지에 저장했습니다.')}).catch(()=>toast('저장하지 못했습니다.\n연결을 확인해 주십시오.'));
   host.querySelectorAll('[data-memo-title]').forEach(el=>el.oninput=()=>{plan.memoTitles[Number(el.dataset.memoTitle)]=el.value;host.querySelectorAll(`[data-field=memo${Number(el.dataset.memoTitle)+1}]`).forEach(x=>x.setAttribute('aria-label',el.value||'비고'));update()});
   const sheet=q('.run-sheet'),nowLine=sheet.querySelector('.run-now-line'),nowTag=nowLine.querySelector('.run-now-time');
   /* 빨간 선: 평소엔 NOW, 선 가까이 마우스를 올리면 현재 시각. 끌어 위아래로 옮기면 새빨개지며 그 위치의 예상 시각, 놓으면 현재 위치로 돌아간다. */
@@ -18336,7 +18341,7 @@ function syncRunPlanButton(){const button=document.getElementById('runPlanBtn');
   try{
    let backup;
    try{backup=readSequenceBackup(JSON.parse(await file.text()))}
-   catch{toast('시퀀스 백업 파일을 선택해 주세요.');return}
+   catch{toast('시퀀스 백업 파일을 선택해 주십시오.');return}
    await host.flushRunDraft?.();
    const list=seqList().slice(), writes=new Map(), restored=new Map();
    const equivalent=(id,item)=>{
@@ -18442,21 +18447,21 @@ function syncRunPlanButton(){const button=document.getElementById('runPlanBtn');
  async function openPushSettings(recode=false){dialog.querySelector('h2').textContent=recode?'알림 연동 코드 다시 등록':'알림 연동';const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
   const ready='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&window.isSecureContext;
   const draw=(html,actions)=>{body.innerHTML=`<div class="push-help">${html}</div><div class="actions">${actions}<button type="button" class="btn" data-history>알림 내역</button><button type="button" class="btn" data-close>닫기</button></div><p class="seq-feedback muted-copy" role="status" hidden></p>`;body.querySelector('[data-close]').onclick=()=>dialog.close();body.querySelector('[data-history]').onclick=openPush;if(!dialog.open)dialog.showModal()};
-  if(!ready||!standalone)return draw(`<p class="muted-copy">${!standalone?'홈 화면에 추가한 앱에서만 알림을 켤 수 있습니다. Safari 공유 → 홈 화면에 추가 후, 홈 화면의 앱으로 열어 주세요.':'이 기기에서는 알림을 쓸 수 없습니다. (iPhone은 iOS 16.4 이상)'}</p>`,'');
+  if(!ready||!standalone)return draw(`<p class="muted-copy">${!standalone?'홈 화면에 추가한 앱에서만 알림을 켤 수 있습니다. Safari 공유 → 홈 화면에 추가 후, 홈 화면의 앱으로 열어 주십시오.':'이 기기에서는 알림을 쓸 수 없습니다. (iPhone은 iOS 16.4 이상)'}</p>`,'');
   draw('<p class="muted-copy">알림 연동 상태를 확인하는 중입니다.</p>','');
   const loading=body.querySelector('[data-history]');
   const current=()=>dialog.open&&body.contains(loading);
   let reg,sub;
   try{reg=await navigator.serviceWorker.getRegistration();if(!reg?.active)throw Error();sub=await reg.pushManager.getSubscription()}
-  catch{if(current())draw('<p class="muted-copy">알림 연동에 연결할 수 없습니다. 앱을 다시 열어 주세요.</p>','');return}
+  catch{if(current())draw('<p class="muted-copy">알림 연동에 연결할 수 없습니다. 앱을 다시 열어 주십시오.</p>','');return}
   if(!current())return;
-  const showCode=()=>{const code=pushCode(sub);draw(`${recode?'<p class="push-recode">받은 알림에 내용이 없었습니다. 아래 코드를 복사해 앱허브 [내 정보] → <b>알림 연동</b>에 다시 등록해 주세요.</p>':''}<p class="muted-copy">이 휴대폰은 알림을 받을 준비가 되었습니다. 아래 코드를 회사 PC 앱허브 [내 정보] → <b>알림 연동</b>에 붙여 넣고 [등록]을 눌러 주세요.</p><textarea class="push-code" readonly rows="4">${esc(code)}</textarea><p class="muted-copy">알림에는 요청 유형과 제품명·시험법·요청자가 표시됩니다.</p>`,'<button type="button" class="btn btn-primary" data-copy>코드 복사</button><button type="button" class="btn" data-off>알림 끄기</button>');
+  const showCode=()=>{const code=pushCode(sub);draw(`${recode?'<p class="push-recode">받은 알림에 내용이 없었습니다. 아래 코드를 복사해 앱허브 [내 정보] → <b>알림 연동</b>에 다시 등록해 주십시오.</p>':''}<p class="muted-copy">이 휴대폰은 알림을 받을 준비가 되었습니다. 아래 코드를 회사 PC 앱허브 [내 정보] → <b>알림 연동</b>에 붙여 넣고 [등록]을 눌러 주십시오.</p><textarea class="push-code" readonly rows="4">${esc(code)}</textarea><p class="muted-copy">알림에는 요청 유형과 제품명·시험법·요청자가 표시됩니다.</p>`,'<button type="button" class="btn btn-primary" data-copy>코드 복사</button><button type="button" class="btn" data-off>알림 끄기</button>');
    const area=body.querySelector('.push-code');area.onclick=()=>area.select();
-   body.querySelector('[data-copy]').onclick=async()=>{clearRecode();try{await navigator.clipboard.writeText(code);toast('코드를 복사했습니다.')}catch{area.select();toast('코드를 길게 눌러 복사해 주세요.')}};
+   body.querySelector('[data-copy]').onclick=async()=>{clearRecode();try{await navigator.clipboard.writeText(code);toast('코드를 복사했습니다.')}catch{area.select();toast('코드를 길게 눌러 복사해 주십시오.')}};
    body.querySelector('[data-off]').onclick=async()=>{if(!confirm('이 휴대폰의 알림을 끄시겠습니까? 다시 켜면 코드가 바뀌어 다시 등록해야 합니다.'))return;await sub.unsubscribe().catch(()=>{});sub=null;if(dialog.open&&body.contains(area))openPushSettings()}};
   if(sub)return showCode();
   draw('<p class="muted-copy">[알림 켜기]를 누르고 알림을 허용하면 코드가 나옵니다. 그 코드를 회사 PC 앱허브 [내 정보] → <b>알림 연동</b>에 등록하면, 앱허브에 새 알림이 생길 때 이 휴대폰에 알림이 옵니다.</p>','<button type="button" class="btn btn-primary" data-on>알림 켜기</button>');
-  const enable=body.querySelector('[data-on]');enable.onclick=async()=>{try{if(await Notification.requestPermission()!=='granted')return toast('알림이 허용되지 않았습니다. 설정 → 알림에서 허용해 주세요.');const raw=atob(PUSH_KEY.replace(/-/g,'+').replace(/_/g,'/'));sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(raw,c=>c.charCodeAt(0))});if(dialog.open&&body.contains(enable))showCode()}catch(error){toast('알림을 켜지 못했습니다: '+(error?.message||error))}}}
+  const enable=body.querySelector('[data-on]');enable.onclick=async()=>{try{if(await Notification.requestPermission()!=='granted')return toast('알림이 허용되지 않았습니다. 설정 → 알림에서 허용해 주십시오.');const raw=atob(PUSH_KEY.replace(/-/g,'+').replace(/_/g,'/'));sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:Uint8Array.from(raw,c=>c.charCodeAt(0))});if(dialog.open&&body.contains(enable))showCode()}catch(error){toast('알림을 켜지 못했습니다: '+(error?.message||error))}}}
  document.getElementById('pushBtn').onclick=()=>openPush();
  if('serviceWorker' in navigator&&window.isSecureContext){
   navigator.serviceWorker.addEventListener('message',event=>{
