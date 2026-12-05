@@ -2585,11 +2585,15 @@ body.dark {
   }
 }
 
-/* 목록 오른쪽 끝(업체 로고 등)과 스크롤바 사이 간격 */
+/* 목록 오른쪽 끝(업체 로고 등)과 스크롤바 사이 간격: 줄 안쪽에 두어 구분선은 스크롤바까지 닿게 한다 */
 
 .selection-grid .catalog-list {
   scrollbar-gutter:stable;
-  padding-right:10px!important;
+  padding-right:0!important;
+}
+
+.selection-grid .catalog-list>.catalog-row {
+  padding-right:10px;
 }
 
 /* ===== shared/design/workspace.css ===== */
@@ -15229,6 +15233,25 @@ body .app>.left #tree .tree-row[data-tree-sample] {
   flex-wrap:nowrap;
 }
 
+#landing .layout-switch>button {
+  display:inline-flex;
+  align-items:center;
+  gap:var(--sp-6);
+}
+
+/* 휴대폰: 제목은 한 줄로 두고, 자리가 모자라면 [목록 | 블록]이 다음 줄 오른쪽으로 내려간다 */
+@media(max-width:600px) {
+  #landing .landing-title-row,
+  html.catalog-two-stage #landing .landing-title-row {
+    flex-wrap:wrap;
+    row-gap:var(--sp-10);
+  }
+
+  #landing .landing-title-row>h1 {
+    white-space:nowrap;
+  }
+}
+
 /* 시험법 칸 제목 줄 [제품별 노트 조회]: 보통 버튼 크기, 제목 글자 줄 가운데에(제목 줄 높이는 다른 칸과 같게) */
 .selection-grid .catalog-heading>.catalog-product-notes {
   align-self:flex-start;
@@ -15348,7 +15371,7 @@ body .app>.left #tree .tree-product-line>.tree-row.child {
 
 :where([data-app=column]) #inventoryTable th:first-child,
 :where([data-app=column]) #inventoryTable td:first-child {
-  box-shadow:2px 0 0 var(--context-line,var(--c-line));
+  box-shadow:1px 0 0 var(--context-line,var(--c-line));
 }
 
 :where([data-app=column]) #requestFields textarea[name="reason"] {
@@ -17628,7 +17651,7 @@ window.AiLabAuditGroup=label=>{
 /* 공통 선 아이콘: 위 메뉴·다크 모드·검색이 같은 모양(굵기 1.6, 둥근 끝)을 쓴다.
    AiLabIcons.nav() 위 메뉴에 아이콘, AiLabIcons.theme(button) 다크 모드 버튼, [data-icon="search"] 같은 칸은 자동으로 채운다. */
 (()=>{
- const paths=Object.assign({search:'<circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/>',select:'<path d="M4 5h16M4 12h11M4 19h6m6-4 3 3 4-5"/>',book:'<path d="M12 5c-3-2-7-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-2-1-6-1-9 1v15"/>',star:'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/>',clock:'<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>',request:'<path d="M5 4h10l4 4v12H5Z M14 4v5h5M8 14h8m-4-4v8"/>',out:'<path d="M11 5H4v14h7m2-12 5 5-5 5m-5-5h12"/>',progress:'<path d="M9 6h11M9 12h11M9 18h11m-17-12 1 1 2-3m-3 8 1 1 2-3"/><circle cx="4" cy="18" r="1"/>',archive:'<path d="M4 8h16v12H4ZM3 4h18v4H3Zm6 8h6"/>',settings:'<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="var(--context-card,var(--c-card,#fff))"/><circle cx="16" cy="12" r="2" fill="var(--context-card,var(--c-card,#fff))"/><circle cx="10" cy="18" r="2" fill="var(--context-card,var(--c-card,#fff))"/>',user:'<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',check:'<path d="m4 12 5 5L20 6"/>'},{moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'});
+ const paths=Object.assign({list:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',grid:'<path d="M4 4h7v7H4ZM13 4h7v7h-7ZM4 13h7v7H4ZM13 13h7v7h-7Z"/>',search:'<circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/>',select:'<path d="M4 5h16M4 12h11M4 19h6m6-4 3 3 4-5"/>',book:'<path d="M12 5c-3-2-7-2-9-1v15c3-1 6-1 9 1 3-2 6-2 9-1V4c-2-1-6-1-9 1v15"/>',star:'<path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/>',clock:'<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/>',request:'<path d="M5 4h10l4 4v12H5Z M14 4v5h5M8 14h8m-4-4v8"/>',out:'<path d="M11 5H4v14h7m2-12 5 5-5 5m-5-5h12"/>',progress:'<path d="M9 6h11M9 12h11M9 18h11m-17-12 1 1 2-3m-3 8 1 1 2-3"/><circle cx="4" cy="18" r="1"/>',archive:'<path d="M4 8h16v12H4ZM3 4h18v4H3Zm6 8h6"/>',settings:'<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="var(--context-card,var(--c-card,#fff))"/><circle cx="16" cy="12" r="2" fill="var(--context-card,var(--c-card,#fff))"/><circle cx="10" cy="18" r="2" fill="var(--context-card,var(--c-card,#fff))"/>',user:'<circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/>',check:'<path d="m4 12 5 5L20 6"/>'},{moon:'<path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'});
  const svg=key=>'<svg class="menu-symbol" viewBox="0 0 24 24" aria-hidden="true">'+(paths[key]||'')+'</svg>';
  const navKey=t=>/의뢰사|시험법 선택/.test(t)?'select':/제품별/.test(t)?'archive':/전체 노트/.test(t)?'book':/즐겨찾기/.test(t)?'star':/최근/.test(t)?'clock':/등록 상태/.test(t)?'search':/직접 불출/.test(t)?'out':/요청 현황/.test(t)?'progress':/폐기/.test(t)?'archive':/관리자/.test(t)?'settings':/내 정보/.test(t)?'user':/승인/.test(t)?'check':'request';
  function nav(){for(const e of document.querySelectorAll('#mainNav button,.note-top-nav .nav-item')){e.querySelectorAll('.nav-icon,.menu-symbol').forEach(n=>n.remove());e.insertAdjacentHTML('afterbegin',svg(navKey(e.textContent)))}}
