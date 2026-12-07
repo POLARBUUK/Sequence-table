@@ -17486,15 +17486,15 @@ input,textarea,[contenteditable=true]{-webkit-user-select:text;user-select:text;
 .seq-list{display:grid;gap:var(--sp-6);margin-bottom:var(--sp-16)}
 .push-history-tabs{margin-bottom:var(--sp-12)}
 .push-history{list-style:none;padding:0;margin-top:0;max-height:48vh;overflow:auto}
-/* 알림 화면: 머리글 높이·'지금' 줄은 시퀀스 화면 그대로 두고 버튼만 [‹ 시퀀스]로 바꾼다. 본문은 시퀀스 화면처럼 왼쪽부터 카드 하나 */
+/* 알림 화면: 머리글 높이·'지금' 줄은 시퀀스 화면 그대로 두고 버튼만 [‹ 시퀀스]로 바꾼다. 본문은 시퀀스 화면처럼 전체 폭 카드 하나 */
 body:not(.is-push-page) #pushBack,body.is-push-page .solo-tools>:not(#pushBack){display:none}
 #pushBack svg{vertical-align:-2px;margin-right:var(--sp-4)}
 /* 움직이는 것은 안쪽 카드뿐, 바깥 틀이 잘라 페이지 폭이 늘지 않게(iOS가 화면을 축소하지 않도록) */
 #pushPage{overflow:hidden}
 /* 터치 화면은 버튼 대신 오른쪽으로 밀어서 돌아간다 */
 @media (pointer:coarse){body.is-push-page .solo-tools{display:none}#pushPage{touch-action:pan-y}}
-.solo-push-card{max-width:760px}
-@media (min-width:701px){.solo-tools{justify-content:flex-end}}
+/* PC(마우스)만 머리글 버튼을 오른쪽 끝으로. 터치 기기는 오른쪽 위 상태 표시·카메라 자리를 피해 원래 위치 */
+@media (min-width:701px) and (pointer:fine){.solo-tools{justify-content:flex-end}}
 .solo-push .push-history{max-height:none;overflow:visible}
 .solo-push .actions{display:flex;flex-wrap:wrap;gap:var(--sp-8)}
 .push-history .seq-open{cursor:default;min-width:0;align-items:stretch}
