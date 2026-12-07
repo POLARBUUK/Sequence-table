@@ -17487,8 +17487,7 @@ input,textarea,[contenteditable=true]{-webkit-user-select:text;user-select:text;
 .push-history-tabs{margin-bottom:var(--sp-12)}
 .push-history{list-style:none;padding:0;margin-top:0;max-height:48vh;overflow:auto}
 /* 알림 화면(별도 페이지): 머리글에는 상표만 남기고, 본문은 읽기 좋은 폭으로 */
-body.is-push-page .solo-tools>:not(#pushBtn),body.is-push-page .solo-current{display:none}
-#pushBtn[aria-pressed=true]{background:var(--c-selected);color:var(--c-primary-text)}
+body.is-push-page .solo-tools,body.is-push-page .solo-current{display:none}
 .solo-push{max-width:720px;margin:0 auto}
 .solo-page-head{display:flex;align-items:center;gap:var(--sp-12);margin-bottom:var(--sp-16)}
 .solo-page-head h2{margin:0;font-size:var(--fs-section-title,var(--fs-card-title))}
