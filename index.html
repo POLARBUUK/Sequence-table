@@ -18428,8 +18428,8 @@ function syncRunPlanButton(){const button=document.getElementById('runPlanBtn');
  let planScroll=0;
  const pushOpen=()=>!pushPage.hidden;
  /* 휴대폰: 알림 화면은 오른쪽에서 밀려 들어오고, 오른쪽으로 밀면(스와이프) 시퀀스로 돌아간다 */
- const slideMs=matchMedia('(prefers-reduced-motion: reduce)').matches?0:260;
- function slidePush(x,done){pushPage.style.transition=slideMs?`transform ${slideMs}ms cubic-bezier(.2,.8,.2,1)`:'none';pushPage.style.transform=`translateX(${x})`;setTimeout(()=>{if(x==='0px'){pushPage.style.transition='';pushPage.style.transform=''}done&&done()},slideMs)}
+ const slideMs=matchMedia('(prefers-reduced-motion: reduce)').matches?0:420;
+ function slidePush(x,done){pushPage.style.transition=slideMs?`transform ${slideMs}ms cubic-bezier(.32,.72,0,1)`:'none';pushPage.style.transform=`translateX(${x})`;setTimeout(()=>{if(x==='0px'){pushPage.style.transition='';pushPage.style.transform=''}done&&done()},slideMs)}
  function hidePush(){if(!pushOpen())return;pushPage.style.transition='';pushPage.style.transform='';pushPage.hidden=true;planPage.hidden=false;document.body.classList.remove('is-push-page');document.getElementById('pushBtn').setAttribute('aria-pressed','false');window.scrollTo(0,planScroll)}
  function showPush(){if(pushOpen())return;if(dialog.open)dialog.close();planScroll=window.scrollY;planPage.hidden=true;pushPage.hidden=false;document.body.classList.add('is-push-page');document.getElementById('pushBtn').setAttribute('aria-pressed','true');window.scrollTo(0,0);history.pushState({seqPage:'push'},'');if(slideMs){pushPage.style.transition='none';pushPage.style.transform='translateX(100%)';pushPage.getBoundingClientRect();slidePush('0px')}}
  function leavePush(){if(history.state?.seqPage==='push')history.back();else hidePush()}
