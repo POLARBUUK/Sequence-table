@@ -17606,7 +17606,7 @@ input,textarea,[contenteditable=true]{-webkit-user-select:text;user-select:text;
 .seq-open strong{white-space:pre-wrap}
 .seq-list{display:grid;gap:var(--sp-6);margin-bottom:var(--sp-16)}
 .push-history-tabs{margin-bottom:var(--sp-12)}
-.push-history{list-style:none;padding:0;margin-top:0;max-height:48vh;overflow:auto}
+.push-history{list-style:none;padding:0;margin-top:0}
 /* 알림 화면: 머리글 높이·시퀀스 이름 줄은 시퀀스 화면 그대로 두고 버튼만 [‹ 시퀀스]로 바꾼다. 본문은 시퀀스 화면처럼 전체 폭 카드 하나 */
 body:not(.is-push-page) #pushBack,body.is-push-page .solo-tools>:not(#pushBack){display:none}
 #pushBack svg{vertical-align:-2px;margin-right:var(--sp-4)}
@@ -17616,8 +17616,7 @@ body:not(.is-push-page) #pushBack,body.is-push-page .solo-tools>:not(#pushBack){
 @media (pointer:coarse){body.is-push-page .solo-tools{display:none}#pushPage{touch-action:pan-y}}
 /* PC(마우스)만 머리글 버튼을 오른쪽 끝으로. 터치 기기는 오른쪽 위 상태 표시·카메라 자리를 피해 원래 위치 */
 @media (min-width:701px) and (pointer:fine){.solo-tools{justify-content:flex-end}}
-.solo-push .push-history{max-height:none;overflow:visible}
-.solo-push .actions{display:flex;flex-wrap:wrap;gap:var(--sp-8)}
+.solo-push .actions{display:flex;flex-wrap:wrap;gap:var(--gap-control)}
 .push-history .seq-open{cursor:default;min-width:0;align-items:stretch}
 .push-history time{color:var(--c-text-sub);font-size:var(--fs-caption)}
 .push-history p{margin:var(--sp-4) 0 0;white-space:pre-line;overflow-wrap:anywhere}
@@ -18556,8 +18555,9 @@ function syncRunPlanButton(){const button=document.getElementById('runPlanBtn');
  const pushOpen=()=>!pushPage.hidden;
  /* 휴대폰: 알림 화면은 오른쪽에서 밀려 들어오고, 오른쪽으로 밀면(스와이프) 시퀀스로 돌아간다 */
  const pushSlide=pushPage.querySelector('.solo-push-card');
- const slideMs=matchMedia('(prefers-reduced-motion: reduce)').matches?0:420;
- function slidePush(x,done){pushSlide.style.willChange='transform';pushSlide.style.transition=slideMs?`transform ${slideMs}ms cubic-bezier(.32,.72,0,1)`:'none';pushSlide.style.transform=`translateX(${x})`;setTimeout(()=>{if(x==='0px'){pushSlide.style.transition='';pushSlide.style.transform=''}pushSlide.style.willChange='';done&&done()},slideMs+20)}
+ /* 공통 움직임 느림(420ms)·곡선(--ease), 움직임 줄이기면 0 */
+ const slideTiming=window.AiLabMotion?.timing('slow')||{duration:0,easing:''},slideMs=slideTiming.duration;
+ function slidePush(x,done){pushSlide.style.willChange='transform';pushSlide.style.transition=slideMs?`transform ${slideMs}ms ${slideTiming.easing}`:'none';pushSlide.style.transform=`translateX(${x})`;setTimeout(()=>{if(x==='0px'){pushSlide.style.transition='';pushSlide.style.transform=''}pushSlide.style.willChange='';done&&done()},slideMs+20)}
  function hidePush(){if(!pushOpen())return;pushSlide.style.transition='';pushSlide.style.transform='';pushPage.hidden=true;planPage.hidden=false;document.body.classList.remove('is-push-page');document.getElementById('pushBtn').setAttribute('aria-pressed','false');window.scrollTo(0,planScroll)}
  function showPush(){if(pushOpen())return;if(dialog.open)dialog.close();planScroll=window.scrollY;planPage.hidden=true;pushPage.hidden=false;document.body.classList.add('is-push-page');document.getElementById('pushBtn').setAttribute('aria-pressed','true');window.scrollTo(0,0);history.pushState({seqPage:'push'},'');if(slideMs){pushSlide.style.willChange='transform';pushSlide.style.transition='none';pushSlide.style.transform='translateX(100vw)';requestAnimationFrame(()=>requestAnimationFrame(()=>slidePush('0px')))}}
  function leavePush(){if(history.state?.seqPage==='push')history.back();else hidePush()}
@@ -18610,7 +18610,7 @@ function syncRunPlanButton(){const button=document.getElementById('runPlanBtn');
  const checkRecode=async()=>{if(!('caches' in window)||dialog.open)return;if(await recodeFlag())openPushSettings(true)};
  async function openPushSettings(recode=false){pushTitle.textContent=recode?'알림 연동 코드 다시 등록':'알림 연동';const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
   const ready='serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&window.isSecureContext;
-  const draw=(html,actions)=>{pbody.innerHTML=`<div class="push-help">${html}</div><div class="actions">${actions}<button type="button" class="btn" data-history>알림 내역</button></div><p class="seq-feedback muted-copy" role="status" hidden></p>`;pbody.querySelector('[data-history]').onclick=()=>openPush();showPush()};
+  const draw=(html,actions)=>{pbody.innerHTML=`<div class="push-help">${html}</div><div class="actions">${actions}<button type="button" class="btn" data-history>알림 내역</button></div>`;pbody.querySelector('[data-history]').onclick=()=>openPush();showPush()};
   if(!ready||!standalone)return draw(`<p class="muted-copy">${!standalone?'홈 화면에 추가한 앱에서만 알림을 켤 수 있습니다. Safari 공유 → 홈 화면에 추가 후, 홈 화면의 앱으로 열어 주십시오.':'이 기기에서는 알림을 쓸 수 없습니다. (iPhone은 iOS 16.4 이상)'}</p>`,'');
   draw('<p class="muted-copy">알림 연동 상태를 확인하는 중입니다.</p>','');
   const loading=pbody.querySelector('[data-history]');
