@@ -18431,14 +18431,14 @@ function syncRunPlanButton(){const button=document.getElementById('runPlanBtn');
  /* 휴대폰: 알림 화면은 오른쪽에서 밀려 들어오고, 오른쪽으로 밀면(스와이프) 시퀀스로 돌아간다 */
  const pushSlide=pushPage.querySelector('.solo-push-card');
  const slideMs=matchMedia('(prefers-reduced-motion: reduce)').matches?0:420;
- function slidePush(x,done){pushSlide.style.transition=slideMs?`transform ${slideMs}ms cubic-bezier(.32,.72,0,1)`:'none';pushSlide.style.transform=`translateX(${x})`;setTimeout(()=>{if(x==='0px'){pushSlide.style.transition='';pushSlide.style.transform=''}done&&done()},slideMs)}
+ function slidePush(x,done){pushSlide.style.willChange='transform';pushSlide.style.transition=slideMs?`transform ${slideMs}ms cubic-bezier(.32,.72,0,1)`:'none';pushSlide.style.transform=`translateX(${x})`;setTimeout(()=>{if(x==='0px'){pushSlide.style.transition='';pushSlide.style.transform=''}pushSlide.style.willChange='';done&&done()},slideMs+20)}
  function hidePush(){if(!pushOpen())return;pushSlide.style.transition='';pushSlide.style.transform='';pushPage.hidden=true;planPage.hidden=false;document.body.classList.remove('is-push-page');document.getElementById('pushBtn').setAttribute('aria-pressed','false');window.scrollTo(0,planScroll)}
- function showPush(){if(pushOpen())return;if(dialog.open)dialog.close();planScroll=window.scrollY;planPage.hidden=true;pushPage.hidden=false;document.body.classList.add('is-push-page');document.getElementById('pushBtn').setAttribute('aria-pressed','true');window.scrollTo(0,0);history.pushState({seqPage:'push'},'');if(slideMs){pushSlide.style.transition='none';pushSlide.style.transform='translateX(100vw)';pushSlide.getBoundingClientRect();slidePush('0px')}}
+ function showPush(){if(pushOpen())return;if(dialog.open)dialog.close();planScroll=window.scrollY;planPage.hidden=true;pushPage.hidden=false;document.body.classList.add('is-push-page');document.getElementById('pushBtn').setAttribute('aria-pressed','true');window.scrollTo(0,0);history.pushState({seqPage:'push'},'');if(slideMs){pushSlide.style.willChange='transform';pushSlide.style.transition='none';pushSlide.style.transform='translateX(100vw)';requestAnimationFrame(()=>requestAnimationFrame(()=>slidePush('0px')))}}
  function leavePush(){if(history.state?.seqPage==='push')history.back();else hidePush()}
  function closePush(){if(!pushOpen())return;if(slideMs)slidePush('100vw',leavePush);else leavePush()}
  {let sx=0,sy=0,st=0,dx=0,mode='';
   pushPage.addEventListener('touchstart',e=>{if(e.touches.length!==1||e.target.closest('input,textarea,select')){mode='no';return}sx=e.touches[0].clientX;sy=e.touches[0].clientY;st=Date.now();dx=0;mode=''},{passive:true});
-  pushPage.addEventListener('touchmove',e=>{if(mode==='no')return;const t=e.touches[0],x=t.clientX-sx,y=t.clientY-sy;if(!mode){if(Math.abs(x)<10&&Math.abs(y)<10)return;mode=x>0&&x>Math.abs(y)*1.5?'swipe':'no';if(mode==='no')return}e.preventDefault();dx=Math.max(0,x);pushSlide.style.transition='none';pushSlide.style.transform=`translateX(${dx}px)`},{passive:false});
+  pushPage.addEventListener('touchmove',e=>{if(mode==='no')return;const t=e.touches[0],x=t.clientX-sx,y=t.clientY-sy;if(!mode){if(Math.abs(x)<10&&Math.abs(y)<10)return;mode=x>0&&x>Math.abs(y)*1.5?'swipe':'no';if(mode==='no')return}e.preventDefault();dx=Math.max(0,x);pushSlide.style.willChange='transform';pushSlide.style.transition='none';pushSlide.style.transform=`translateX(${dx}px)`},{passive:false});
   const end=()=>{if(mode!=='swipe'){mode='';return}mode='';const fast=dx>40&&dx/Math.max(1,Date.now()-st)>0.5;if(dx>pushPage.offsetWidth*0.3||fast)slidePush('100vw',leavePush);else slidePush('0px')};
   pushPage.addEventListener('touchend',end);pushPage.addEventListener('touchcancel',end)}
  addEventListener('popstate',()=>{if(history.state?.seqPage!=='push')hidePush()});
@@ -18459,8 +18459,9 @@ function syncRunPlanButton(){const button=document.getElementById('runPlanBtn');
    return renderPushHistory(list);
   };
   tabs.forEach(button=>button.onclick=()=>{if(button.dataset.pushApp!==pushHistoryApp)select(button.dataset.pushApp)});
-  showPush();
+  /* 목록을 다 그린 뒤 밀어 넣는다(움직이는 도중에 내용·높이가 바뀌면 프레임이 끊김) */
   await renderPushHistory(list);
+  showPush();
  }
  async function renderPushHistory(list){
   try{
