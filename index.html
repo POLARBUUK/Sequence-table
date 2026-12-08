@@ -3745,6 +3745,124 @@ body dialog :is(#loginForm,#signupForm,#registerForm,#serverLoginForm,#serverReg
 }
 
 
+/* AiLAB 공통 움직임 (새 페이지 CSS, 두 앱의 동작 함수는 shared/ui/ailab-motion.js에서 같은 토큰 사용)
+   원칙: 차분하게(튀기·확대 없음), 짧게(120~280ms), 위치 이동은 5~10px 이내, prefers-reduced-motion이면 끈다. */
+
+@keyframes ailab-fade-in {
+from{opacity:0}to{opacity:1}
+}
+
+@keyframes ailab-rise-in {
+from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}
+}
+
+@keyframes ailab-slide-in {
+from{opacity:0;transform:translateX(10px)}to{opacity:1;transform:none}
+}
+
+/* 팝업: 아래에서 5px 올라오며 나타남 */
+
+:where(body) dialog[open] {
+  animation:ailab-rise-in var(--t-fast) var(--ease);
+}
+
+:where(body) dialog::backdrop {
+  background:rgba(15,18,24,.32);
+  animation:ailab-fade-in var(--t-fast) var(--ease);
+}
+
+/* 화면 전환: 새로 보이는 영역에 .ailab-enter 를 붙이면 오른쪽에서 살짝 들어옴 (ailab-ui.js의 showPage가 처리) */
+
+:where(body) .ailab-enter {
+  animation:ailab-slide-in var(--t-base) var(--ease);
+}
+
+
+/* 메뉴 밑줄·구분 선택(세그먼트)이 미끄러지듯 이동 — 표시 막대는 ailab-ui.js가 위치를 정한다 */
+
+:where(body) .app-nav.has-indicator>button.active::after {
+  display:none;
+}
+
+:where(body) .ailab-indicator {
+  position:absolute;
+  left:0;
+  bottom:0;
+  height:2px;
+  border-radius:2px;
+  background:var(--c-text);
+  pointer-events:none;
+  transition:transform var(--t-base) var(--ease),width var(--t-base) var(--ease);
+}
+
+:where(body) .ailab-segment {
+  position:relative;
+  display:inline-flex;
+  gap:2px;
+  padding:3px;
+  border-radius:var(--r-md);
+  background:var(--c-block);
+  border:1px solid var(--c-line);
+}
+
+:where(body) .ailab-segment>button {
+  position:relative;
+  z-index:1;
+  height:var(--h-control-sm);
+  min-height:0;
+  padding:0 14px;
+  border:0;
+  background:none;
+  color:var(--c-text-sub);
+  font-weight:var(--fw-medium);
+  transition:color var(--t-fast) var(--ease);
+}
+
+:where(body) .ailab-segment>button.active {
+  color:var(--c-primary-text);
+  background:none;
+}
+
+:where(body) .ailab-segment>.ailab-indicator {
+  top:3px;
+  bottom:3px;
+  height:auto;
+  border-radius:calc(var(--r-md) - 2px);
+  background:var(--c-card);
+  box-shadow:0 1px 2px #0000000f;
+  border:1px solid var(--c-line);
+}
+
+/* 버튼·입력: 색만 부드럽게 바뀜 */
+
+:where(body) :is(button,.btn,input,select,textarea) {
+  transition:background-color var(--t-fast) var(--ease),border-color var(--t-fast) var(--ease),color var(--t-fast) var(--ease),box-shadow var(--t-fast) var(--ease);
+}
+
+/* 다크모드 전환: 화면 전체가 180ms 동안 겹쳐 바뀜 (지원 브라우저) */
+
+::view-transition-old(root) {
+  animation:ailab-fade-in var(--t-fast) var(--ease) reverse both;
+}
+
+::view-transition-new(root) {
+  animation:ailab-fade-in var(--t-fast) var(--ease) both;
+}
+
+@media (prefers-reduced-motion:reduce) {
+  :where(body) *,
+  :where(body) *::before,
+  :where(body) *::after {
+    animation:none!important;
+    transition:none!important;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation:none!important;
+  }
+}
+
 :root {
   --mint:var(--c-success);
   --mint-soft:var(--c-success-soft);
