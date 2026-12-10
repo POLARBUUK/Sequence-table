@@ -14893,11 +14893,75 @@ body :is(#toggleLeftPanel,#toggleRightPanel,#toggleJournalPane):is(:hover,:focus
 
 /* [현재 시각]은 날짜·시간 입력칸과 같은 36px 높이 */
 
-.run-start>[data-run-now] {
+.run-start>:is([data-run-now],[data-run-fix]) {
   height:36px;
   min-height:0;
   padding-top:0;
   padding-bottom:0;
+  white-space:nowrap;
+}
+
+/* 주입 시간 보정: 줄을 고르는 동안 버튼은 눌린 모양, 표 줄은 누를 수 있는 모양 */
+
+.run-start>[data-run-fix][aria-pressed=true] {
+  background:var(--c-selected);
+  border-color:var(--c-focus);
+}
+
+.run-plan.is-picking .run-table tbody tr:not(.run-eq),
+.run-plan.is-picking .run-table tbody tr:not(.run-eq) * {
+  cursor:pointer;
+}
+
+/* 지금 분석 중인 줄을 고를 수 있게 NOW 선은 누름을 받지 않는다 */
+
+.run-plan.is-picking .run-now-line,
+.run-plan.is-picking .run-now-line * {
+  pointer-events:none;
+}
+
+.run-plan.is-picking .run-table tbody tr:not(.run-eq):hover td {
+  background:var(--c-hover);
+}
+
+.run-fix-dialog {
+  width:min(360px,calc(100% - var(--sp-24)));
+}
+
+.run-fix-form {
+  display:grid;
+  gap:var(--sp-12);
+}
+
+.run-fix-form h2,
+.run-fix-target {
+  margin:0;
+}
+
+.run-fix-target {
+  color:var(--c-text-sub);
+  font-size:var(--fs-small);
+}
+
+.run-fix-form label {
+  display:grid;
+  gap:var(--sp-6);
+}
+
+.run-fix-error {
+  margin:0;
+  color:var(--c-danger);
+  font-size:var(--fs-small);
+  white-space:pre-line;
+}
+
+.run-fix-actions {
+  display:flex;
+  justify-content:flex-end;
+  gap:var(--gap-control);
+}
+
+.run-fix-value {
   white-space:nowrap;
 }
 
@@ -17953,7 +18017,18 @@ function runPointTotal(p){return RUN_CHANNELS.reduce((n,ch)=>n+runNum(p[ch]),0)}
 function runRowCount(name){const m=String(name||'').match(/\s[×x*]\s*(\d+)\s*$/i);return m?Math.max(1,Math.min(200,Number(m[1]))):1}
 /* EQ 행(Waters 대기): 고른 Method의 첫 줄 유속·조성으로 n분 흐른 뒤 다음 행 시작. 주입이 아니므로 번호·주입 횟수에 넣지 않는다. 분은 Sample name 칸(row.name)에 적는다. */
 function runEqMinutes(row){return Math.max(0,runNum(String(row?.name||'').replace(/[^\d.]/g,'')))}
-function runCompute(plan){const stats=new Map(plan.methods.map(m=>[runKey(m.name),runMethodStats(m)])),byName=new Map(plan.methods.map(m=>[runKey(m.name),m])),start=new Date(`${plan.date}T${plan.time||'00:00'}`);let clock=isNaN(start)?null:start.getTime(),index=1,minutes=0;const use={a:0,b:0,c:0,d:0},rows=plan.rows.map(row=>{if(row.kind==='eq'){const m=byName.get(runKey(row.method)),p0=runPoints(m)[0],mins=runEqMinutes(row),out={id:row.id,method:row.method,eq:true,index,count:0,begin:clock,known:!!m||!row.method,minutes:mins};minutes+=mins;if(p0)for(const ch of RUN_CHANNELS)use[ch]+=p0.flow*p0[ch]/100*mins;if(clock!==null){clock+=mins*60000;out.end=clock;out.firstEnd=clock}return out}const s=stats.get(runKey(row.method)),count=runRowCount(row.name),out={id:row.id,method:row.method,index,count,begin:clock,known:!!s||!row.method};index+=count;if(s){minutes+=s.minutes*count;for(const ch of RUN_CHANNELS)use[ch]+=s.use[ch]*count}if(clock!==null){clock+=(s?.minutes||0)*count*60000;out.end=clock;out.firstEnd=out.begin+(s?.minutes||0)*60000}return out});return {rows,total:index-1,minutes,use,end:clock,startDay:isNaN(start)?null:new Date(start).setHours(0,0,0,0)}}
+/* 주입 시간 보정(plan.overhead, 분): 주입마다 Method 시간 뒤에 더 걸리는 시간(시료 흡입·주입·장비 준비). 다음 주입 시작이 그만큼 늦어지고, 그동안 마지막 조건으로 이동상이 흐른다. 종료 칸(stop)은 실제 분석이 끝나는 시각, end는 다음 주입이 시작되는 시각. */
+function runOverhead(plan){return Math.max(0,runNum(plan?.overhead))}
+function runCompute(plan){const over=runOverhead(plan),stats=new Map(plan.methods.map(m=>[runKey(m.name),runMethodStats(over?{...m,delay:Math.max(0,runNum(m.delay))+over}:m)])),byName=new Map(plan.methods.map(m=>[runKey(m.name),m])),start=new Date(`${plan.date}T${plan.time||'00:00'}`);let clock=isNaN(start)?null:start.getTime(),index=1,minutes=0,tail=0;const use={a:0,b:0,c:0,d:0},rows=plan.rows.map(row=>{if(row.kind==='eq'){const m=byName.get(runKey(row.method)),p0=runPoints(m)[0],mins=runEqMinutes(row),out={id:row.id,method:row.method,eq:true,index,count:0,begin:clock,known:!!m||!row.method,minutes:mins};minutes+=mins;tail=0;if(p0)for(const ch of RUN_CHANNELS)use[ch]+=p0.flow*p0[ch]/100*mins;if(clock!==null){clock+=mins*60000;out.end=clock;out.firstEnd=clock}return out}const s=stats.get(runKey(row.method)),count=runRowCount(row.name),out={id:row.id,method:row.method,index,count,begin:clock,known:!!s||!row.method};index+=count;tail=s?over:0;if(s){minutes+=s.minutes*count;for(const ch of RUN_CHANNELS)use[ch]+=s.use[ch]*count}if(clock!==null){clock+=(s?.minutes||0)*count*60000;out.end=clock;out.stop=clock-tail*60000;out.firstEnd=out.begin+((s?.minutes||0)-tail)*60000}return out});return {rows,total:index-1,minutes:minutes-tail,use,end:clock===null?null:clock-tail*60000,overhead:over,startDay:isNaN(start)?null:new Date(start).setHours(0,0,0,0)}}
+/* 주입 시간 보정 계산: 고른 줄이 지금 elapsed분째 분석 중이면, 주입당 더 걸린 시간 = (지금 − 보정 없는 계산의 그 주입 시작 − elapsed) ÷ 앞 주입 횟수. EQ는 주입 횟수에 넣지 않는다(시간은 계산에 포함). 다시 보정하면 이전 값과 상관없이 새로 계산한다. */
+function runOverheadFrom(plan,rowId,elapsed,now=Date.now()){const base=runCompute({...plan,overhead:0}),x=base.rows.find(r=>r.id===rowId),e=Number(elapsed);
+ if(!x||x.eq)return {error:'EQ가 아닌 주입 줄을 골라 주십시오.'};if(x.begin==null)return {error:'시작 날짜·시간을 먼저 넣어 주십시오.'};if(!x.known||!x.method)return {error:'Method가 정해진 줄을 골라 주십시오.'};
+ if(!Number.isFinite(e)||e<0)return {error:'진행 시간을 0 이상의 분으로 넣어 주십시오.'};const each=x.firstEnd-x.begin;if(e*60000>each)return {error:`진행 시간이 이 Method의 분석 시간(${+(each/60000).toFixed(1)}분)보다 깁니다.`};
+ /* 한 줄에 여러 번 주입(×N)이면 지금 몇 번째인지는 보정 없는 계산으로 잡는다 */const k=x.count>1&&each>0?Math.max(0,Math.min(x.count-1,Math.floor((now-e*60000-x.begin)/each))):0,prior=x.index-1+k;
+ if(prior<1)return {error:'첫 번째 주입은 앞 주입이 없어 계산할 수 없습니다.\n두 번째 이후 줄을 골라 주십시오.'};
+ const minutes=(now-e*60000-(x.begin+k*each))/60000/prior;if(minutes<0||minutes>10)return {error:`주입당 ${minutes.toFixed(1)}분으로 계산됩니다.\n분석 시작 시각을 확인해 주십시오.`};
+ return {minutes:Math.round(minutes*100)/100,prior}}
+function runOverheadText(min){return `주입당 +${(Math.round(min*10)/10).toFixed(1)}분`}
 const RUN_WEEK=['일','월','화','수','목','금','토'];
 function runDateLabel(value){const m=String(value||'').match(/\d{4}-\d{2}-\d{2}/);if(!m)return String(value||'');const d=new Date(m[0]+'T00:00');return isNaN(d)?m[0]:`${m[0]} (${RUN_WEEK[d.getDay()]})`}
 function runDateOnly(value){return String(value||'').match(/\d{4}-\d{2}-\d{2}/)?.[0]||String(value||'').trim()}
@@ -17997,6 +18072,7 @@ function runPopOpen(owner,className,html,bind,keys){runPopClose();const el=docum
  place();runPop.place=place;el.addEventListener('mousedown',e=>e.preventDefault());if(window.AiLabMotion&&!document.documentElement.classList.contains('no-motion'))el.animate([{opacity:0,transform:'translateY(-4px)'},{opacity:1,transform:'none'}],{...AiLabMotion.timing('fast')});runPop.el=el;runPop.owner=owner;runPop.keys=keys||null;bind(el);return el}
 /* 스크롤·키보드로 화면이 움직이면 닫지 않고 칸을 따라 자리만 다시 잡는다. 칸 밖을 누르거나 칸을 벗어나면 닫힌다 */
 document.addEventListener('pointerdown',e=>{if(runPop.el&&!runPop.el.contains(e.target)&&e.target!==runPop.owner)runPopClose()});addEventListener('resize',()=>runPop.place?.(true));window.visualViewport?.addEventListener('resize',()=>runPop.place?.(true));addEventListener('scroll',e=>{if(runPop.el&&!runPop.el.contains(e.target))runPop.place?.()},true);
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;document.querySelectorAll('.run-plan.is-picking').forEach(p=>{p.classList.remove('is-picking');p.querySelector('[data-run-fix]')?.setAttribute('aria-pressed','false')})});
 /* 지금 보고 있는 시험법 화면: '분석 일정' 버튼이 눌려 있으면 runplan, 아니면 탭 줄의 선택 탭. */
 function activeWorkspaceTab(){return document.getElementById('runPlanBtn')?.classList.contains('is-active')?'runplan':(document.querySelector('#workspace .tabs .tab.active')?.dataset.tab||'knowhow')}
 function renderRunPlan(host){if(!renderRunPlan.methodMotion&&window.AiLabMotion){
@@ -18045,7 +18121,8 @@ function renderRunPlan(host){if(!renderRunPlan.methodMotion&&window.AiLabMotion)
 
  function draw(){runPopClose();host.innerHTML=`<section class="run-plan" data-test="${esc(testId)}"><div class="run-body"><div class="run-main"><div class="run-plan-head"><div class="run-title"><h2 class="run-sequence-title">${esc(sequenceName||'주입 시간 및 이동상 소모량 계산')}</h2><span class="run-meta" data-run-meta>${esc(runSavedLabel(pageMeta))}</span></div></div>
   <div class="run-summary-bar"><div data-run-summary></div><div class="run-sst-box"><h4>주요 확인 시간</h4><div data-run-sst></div></div></div>
-  <div class="run-toolbar"><div class="run-tool-group" role="group" aria-label="행 편집"><button type="button" class="btn" data-row-add>+ 행 추가</button><button type="button" class="btn" data-eq-add title="Waters EQ: 고른 Method의 첫 줄 조건으로 적은 분만큼 흐른 뒤 다음 행 분석 시작">EQ</button><button type="button" class="btn" data-fill-down title="선택한 칸의 내용을 아래 행에 모두 채웁니다 (Ctrl+D)">Fill down</button></div><div class="run-tool-group" role="group" aria-label="되돌리기"><button type="button" class="btn run-undo" data-run-undo title="이전으로 (Ctrl+Z)" aria-label="이전으로"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7.5 5 3.5 9l4 4M4 9h7.5a4.5 4.5 0 0 1 0 9H9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="btn run-undo" data-run-redo title="앞으로 (Ctrl+Shift+Z)" aria-label="앞으로"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M12.5 5l4 4-4 4M16 9H8.5a4.5 4.5 0 0 0 0 9H11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="run-tool-group"><button type="button" class="btn" data-row-clear>전체 비우기</button></div><span class="run-spacer"></span><div class="run-start" role="group" aria-label="분석 시작"><span class="run-start-label">시작</span><input aria-label="시작 날짜" data-plan-field="date" value="${esc(runDateLabel(plan.date))}" placeholder="YYYY-MM-DD" autocomplete="off" inputmode="numeric"><input aria-label="시작 시간" data-plan-field="time" value="${esc(plan.time||'')}" placeholder="HH:MM" autocomplete="off" inputmode="numeric"><button type="button" class="btn" data-run-now title="시작 날짜·시간을 현재 시각으로">현재 시각</button></div><span class="run-save"><button type="button" class="btn btn-primary" data-run-save title="${runOnServer()?'이 시험법 페이지에 저장 · 모두 함께 봄':'이 브라우저에 저장(HTML)'}">저장</button></span></div>
+  <div class="run-toolbar"><div class="run-tool-group" role="group" aria-label="행 편집"><button type="button" class="btn" data-row-add>+ 행 추가</button><button type="button" class="btn" data-eq-add title="Waters EQ: 고른 Method의 첫 줄 조건으로 적은 분만큼 흐른 뒤 다음 행 분석 시작">EQ</button><button type="button" class="btn" data-fill-down title="선택한 칸의 내용을 아래 행에 모두 채웁니다 (Ctrl+D)">Fill down</button></div><div class="run-tool-group" role="group" aria-label="되돌리기"><button type="button" class="btn run-undo" data-run-undo title="이전으로 (Ctrl+Z)" aria-label="이전으로"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M7.5 5 3.5 9l4 4M4 9h7.5a4.5 4.5 0 0 1 0 9H9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="btn run-undo" data-run-redo title="앞으로 (Ctrl+Shift+Z)" aria-label="앞으로"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M12.5 5l4 4-4 4M16 9H8.5a4.5 4.5 0 0 0 0 9H11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="run-tool-group"><button type="button" class="btn" data-row-clear>전체 비우기</button></div><span class="run-spacer"></span><div class="run-start" role="group" aria-label="분석 시작"><span class="run-start-label">시작</span><input aria-label="시작 날짜" data-plan-field="date" value="${esc(runDateLabel(plan.date))}" placeholder="YYYY-MM-DD" autocomplete="off" inputmode="numeric"><input aria-label="시작 시간" data-plan-field="time" value="${esc(plan.time||'')}" placeholder="HH:MM" autocomplete="off" inputmode="numeric"><button type="button" class="btn" data-run-now title="시작 날짜·시간을 현재 시각으로">현재 시각</button><button type="button" class="btn" data-run-fix aria-pressed="false" title="지금 분석 중인 줄과 진행 시간(분)을 넣으면 주입마다 더 걸리는 시간을 계산해 일정에 반영">주입 시간 보정</button></div><span class="run-save"><button type="button" class="btn btn-primary" data-run-save title="${runOnServer()?'이 시험법 페이지에 저장 · 모두 함께 봄':'이 브라우저에 저장(HTML)'}">저장</button></span></div>
+  <dialog class="run-fix-dialog" data-fix-dialog aria-labelledby="runFixTitle"><form class="run-fix-form" data-fix-form novalidate><h2 id="runFixTitle">주입 시간 보정</h2><p class="run-fix-target" data-fix-target></p><label>이 주입의 진행 시간 (min)<input name="elapsed" inputmode="decimal" autocomplete="off" placeholder="장비 화면의 Run time"></label><p class="run-fix-error" data-fix-error role="alert" hidden></p><div class="run-fix-actions"><button type="submit" class="btn btn-primary">보정</button><button type="button" class="btn" data-fix-cancel>취소</button></div></form></dialog>
   ${runCompact()?'':`<dialog class="run-repeat-dialog" data-repeat-dialog aria-label="Sample name 반복 입력">
     <form method="dialog"><button type="submit" class="run-repeat-close" aria-label="닫기">×</button></form>
     <div class="run-repeat-example"><div class="run-repeat-inputs"><code>Sample A x3</code><span>or</span><code>Sample A *3</code></div><span aria-label="결과">→</span><pre>Sample A_1
@@ -18085,11 +18162,11 @@ Sample A_3</pre></div>
   if(line.hidden||line.dataset.placed!=='true'){line.hidden=false;line.dataset.placed='true';line.style.transition='none';placeNowLine(line,sheet,nowY??head);line.getBoundingClientRect();line.style.transition=''}
   nowY=target;if(line.classList.contains('is-drag'))return;requestAnimationFrame(()=>{placeNowLine(line,sheet,target)})}
  function update(){const r=runCompute(plan),byId=new Map(r.rows.map(x=>[x.id,x]));requestAnimationFrame(()=>markNow(r));
-  host.querySelectorAll('[data-row]').forEach(tr=>{const x=byId.get(tr.dataset.row),row=plan.rows.find(y=>y.id===tr.dataset.row);if(!x)return;tr.querySelector('[data-run-index]').textContent=x.eq?'EQ':x.count>1?`${x.index}–${x.index+x.count-1}`:x.index;const day=ms=>ms==null||!r.startDay?0:Math.floor((new Date(ms).setHours(0,0,0,0)-r.startDay)/864e5)%2;const begin=tr.querySelector('[data-run-begin]'),end=tr.querySelector('[data-run-end]');begin.textContent=runClock(x.begin);end.textContent=runClock(x.end);begin.classList.toggle('is-alt-day',day(x.begin)===1);end.classList.toggle('is-alt-day',day(x.end)===1);tr.classList.toggle('is-checked',!!row?.check);tr.querySelector('[data-field=method]').closest('td').classList.toggle('is-unknown',!x.known)});
-  host.querySelector('[data-run-summary]').innerHTML=`<dl class="run-kv"><dt>분석 시작</dt><dd>${runStamp(r.rows[0]?.begin)}</dd><dt>분석 종료</dt><dd>${runStamp(r.end)}</dd><dt>총 주입</dt><dd>${r.total}회</dd><dt>소요 시간</dt><dd>${runSpan(r.minutes)}</dd></dl>`;
+  host.querySelectorAll('[data-row]').forEach(tr=>{const x=byId.get(tr.dataset.row),row=plan.rows.find(y=>y.id===tr.dataset.row);if(!x)return;tr.querySelector('[data-run-index]').textContent=x.eq?'EQ':x.count>1?`${x.index}–${x.index+x.count-1}`:x.index;const day=ms=>ms==null||!r.startDay?0:Math.floor((new Date(ms).setHours(0,0,0,0)-r.startDay)/864e5)%2;const begin=tr.querySelector('[data-run-begin]'),end=tr.querySelector('[data-run-end]');begin.textContent=runClock(x.begin);end.textContent=runClock(x.stop??x.end);begin.classList.toggle('is-alt-day',day(x.begin)===1);end.classList.toggle('is-alt-day',day(x.stop??x.end)===1);tr.classList.toggle('is-checked',!!row?.check);tr.querySelector('[data-field=method]').closest('td').classList.toggle('is-unknown',!x.known)});
+  host.querySelector('[data-run-summary]').innerHTML=`<dl class="run-kv"><dt>분석 시작</dt><dd>${runStamp(r.rows[0]?.begin)}</dd><dt>분석 종료</dt><dd>${runStamp(r.end)}</dd><dt>총 주입</dt><dd>${r.total}회</dd><dt>소요 시간</dt><dd>${runSpan(r.minutes)}</dd>${r.overhead?`<dt>주입 보정</dt><dd class="run-fix-value">${runOverheadText(r.overhead)} <button type="button" class="run-link" data-run-fix-clear>해제</button></dd>`:''}</dl>`;host.querySelector('[data-run-fix-clear]')?.addEventListener('click',()=>{delete plan.overhead;update();toast('주입 시간 보정을 해제했습니다.')});
   host.querySelector('[data-run-channels]').innerHTML=`<p class="run-channels-title">이동상 총 사용량</p><div>${RUN_CHANNELS.map(ch=>`<div class="run-graph-key run-graph-${ch}"><span>${ch.toUpperCase()}</span><b>${runMl(r.use[ch])}</b></div>`).join('')}</div>`;
   const m=plan.methods.find(x=>x.id===activeMethod);let bad=false;const graph=host.querySelector('[data-run-graph]');if(graph){const before=update.reveal?null:runGraphLines(graph);graph.innerHTML=runGradientSvg(m,!!update.reveal);update.reveal=false;if(before)runGraphMorph(graph,before)}host.querySelectorAll('[data-point]').forEach(tr=>{const pt=m.points[Number(tr.dataset.point)],off=Math.abs(runPointTotal(pt)-100)>.01;tr.classList.toggle('is-invalid',off);bad||=off;/* Curve가 1~11 정수가 아니면 그 칸만 빨갛게(계산은 6) */tr.querySelector('[data-point-field=curve]')?.closest('td').classList.toggle('is-bad',!runCurveValid(pt.curve))});const warn=host.querySelector('[data-total-warning]');if(warn)warn.hidden=!bad;
-  const checked=plan.rows.filter(x=>x.check&&x.kind!=='eq');host.querySelector('[data-run-sst]').innerHTML=checked.length?`<ul class="run-sst">${checked.map(row=>{const x=byId.get(row.id);return `<li><b>${runClock(x.begin)} – ${runClock(x.count>1?x.firstEnd:x.end)}</b><span>${esc(row.name||'(이름 없음)')}</span></li>`}).join('')}</ul>`:'';
+  const checked=plan.rows.filter(x=>x.check&&x.kind!=='eq');host.querySelector('[data-run-sst]').innerHTML=checked.length?`<ul class="run-sst">${checked.map(row=>{const x=byId.get(row.id);return `<li><b>${runClock(x.begin)} – ${runClock(x.count>1?x.firstEnd:x.stop??x.end)}</b><span>${esc(row.name||'(이름 없음)')}</span></li>`}).join('')}</ul>`:'';
   if(!update.quiet){persist();remember()}historyButtons()}
  function addRows(after,list){const i=after?plan.rows.findIndex(x=>x.id===after)+1:plan.rows.length;plan.rows.splice(i,0,...list);drawRows();return i}
  // 터치로 버튼을 누를 때는 편집칸에 자동으로 초점을 주지 않는다.
@@ -18189,11 +18266,22 @@ Sample A_3</pre></div>
    };
   });
  }
+ /* 주입 시간 보정: 버튼 → 표에서 줄 고르기(Esc·버튼 다시 누르면 취소) → 진행 시간 입력 → 주입당 시간 저장 */
+ function bindFix(q){const button=q('[data-run-fix]'),sheet=q('.run-sheet'),dialog=q('[data-fix-dialog]'),form=q('[data-fix-form]'),section=q('.run-plan');let picked=null;
+  const picking=on=>{section.classList.toggle('is-picking',on);button.setAttribute('aria-pressed',String(on))};
+  button.onclick=()=>{const on=!section.classList.contains('is-picking');picking(on);if(on){document.activeElement?.blur?.();runPopClose();toast('지금 분석 중인 줄을 눌러 주십시오.')}};
+  /* 고르는 동안에는 칸 입력·끌기가 시작되지 않게 표 안 누름을 먼저 받는다 */
+  for(const type of ['pointerdown','mousedown','touchstart','touchend','focusin'])sheet.addEventListener(type,e=>{if(!section.classList.contains('is-picking')||!e.target.closest('[data-row]'))return;e.stopPropagation();if(type==='mousedown')e.preventDefault();if(type==='focusin')e.target.blur?.()},{capture:true,passive:type!=='mousedown'});
+  sheet.addEventListener('click',e=>{if(!section.classList.contains('is-picking'))return;const tr=e.target.closest('[data-row]');if(!tr)return;e.preventDefault();e.stopPropagation();const row=plan.rows.find(x=>x.id===tr.dataset.row),x=runCompute(plan).rows.find(y=>y.id===tr.dataset.row);if(!row||row.kind==='eq'){toast('EQ 줄은 고를 수 없습니다.');return}picking(false);picked=row.id;
+   q('[data-fix-target]').textContent=`#${x.count>1?`${x.index}–${x.index+x.count-1}`:x.index} ${row.name||'(이름 없음)'} · ${row.method||'Method 없음'}`;form.elements.elapsed.value='';q('[data-fix-error]').hidden=true;dialog.showModal();if(!matchMedia('(pointer:coarse)').matches)form.elements.elapsed.focus()},true);
+  q('[data-fix-cancel]').onclick=()=>dialog.close();
+  form.onsubmit=e=>{e.preventDefault();const text=form.elements.elapsed.value.trim(),err=q('[data-fix-error]'),r=text===''?{error:'진행 시간을 분으로 넣어 주십시오.'}:runOverheadFrom(plan,picked,Number(text));if(r.error){err.textContent=r.error;err.hidden=false;return}plan.overhead=r.minutes;dialog.close();update();toast(`${runOverheadText(r.minutes)} 보정했습니다.`)}}
  function bind(){const q=s=>host.querySelector(s);
   bindCurveHelp(q('.run-curve-help'));
   q('[data-repeat-help]')?.addEventListener('click',()=>q('[data-repeat-dialog]').showModal());
   const date=q('[data-plan-field=date]'),time=q('[data-plan-field=time]');
   date.onfocus=date.onclick=()=>openDate(date);time.onfocus=time.onclick=()=>openTime(time);q('[data-run-now]').onclick=()=>{Object.assign(plan,runNow());date.value=runDateLabel(plan.date);time.value=plan.time;AiLabDateTime.close();update()};
+  bindFix(q);
   for(const el of [date,time])el.oninput=()=>{plan[el.dataset.planField]=el===date?runDateOnly(el.value):el.value.trim();update()};
   date.onblur=()=>{date.value=runDateLabel(plan.date)};
   bindRows();
