@@ -14270,17 +14270,14 @@ tr:hover .run-icon,
   align-items:center;
 }
 
-/* 분석 일정표 정렬: #·SST·주입·종료만 가운데, 나머지는 왼쪽. SST 체크 행은 굵은 글씨, 날짜가 바뀌면 하루 건너 진한 회색. */
+/* 분석 일정표 정렬: #·SST·시작·종료만 가운데(run-center: 열 개수가 앱·노트마다 달라 순번 대신 class), 나머지는 왼쪽. SST 체크 행은 굵은 글씨, 날짜가 바뀌면 하루 건너 진한 회색. */
 
 .run-table th,
 .run-grad th {
   text-align:left;
 }
 
-.run-table th:nth-child(2),
-.run-table th:nth-child(3),
-.run-table th:nth-child(10),
-.run-table th:nth-child(11),
+.run-table th.run-center,
 .run-calc {
   text-align:center;
 }
@@ -17662,7 +17659,7 @@ body{margin:0;background:var(--c-page);color:var(--c-text)}
 .solo-main .run-table{table-layout:fixed;width:max-content;min-width:100%}
 .solo-main .run-table col.c-name{width:150px}.solo-main .run-table col.c-method{width:110px}.solo-main .run-table col.c-memo{width:var(--sp-64)}
 /* 세로로 든 좁은 휴대폰: 가로 스크롤 없이 한 화면에(Sample name 칸이 남는 폭을 씀) */
-@media (max-width:560px){.solo-main .run-table{width:100%;min-width:0}.solo-main .run-table col.c-name{width:auto}.solo-main .run-table col.c-del{width:24px}.solo-main .run-table col.c-n{width:28px}.solo-main .run-table col.c-check{width:30px}.solo-main .run-table col.c-method{width:68px}.solo-main .run-table col.c-memo{width:40px}.solo-main .run-table col.c-time{width:40px}.solo-main .run-table :is(th,td){padding-left:var(--sp-4);padding-right:var(--sp-4);font-size:var(--fs-small)}.solo-main .run-table td input{font-size:var(--fs-small);padding-left:var(--sp-4)!important;padding-right:var(--sp-4)!important}.solo-main .run-table td.run-calc{padding-left:var(--sp-2)!important;padding-right:var(--sp-2)!important;text-align:center}.solo-main .run-table td.run-cell{padding-left:var(--sp-2);padding-right:var(--sp-2)}.solo-main .run-memo-head input{padding-left:var(--sp-2);padding-right:var(--sp-2)}}
+@media (max-width:560px){.solo-main .run-table{width:100%;min-width:0}.solo-main .run-table col.c-name{width:auto}.solo-main .run-table col.c-del{width:24px}.solo-main .run-table col.c-n{width:28px}.solo-main .run-table col.c-check{width:30px}.solo-main .run-table col.c-method{width:68px}.solo-main .run-table col.c-memo{width:40px}.solo-main .run-table col.c-time{width:40px}.solo-main .run-table :is(th,td){padding-left:var(--sp-4);padding-right:var(--sp-4);font-size:var(--fs-small)}.solo-main .run-table th:not(.run-center){padding-left:var(--sp-6)}.solo-main .run-table td input{font-size:var(--fs-small);padding-left:var(--sp-4)!important;padding-right:var(--sp-4)!important}.solo-main .run-table td.run-calc{padding-left:var(--sp-2)!important;padding-right:var(--sp-2)!important;text-align:center}.solo-main .run-table td.run-cell{padding-left:var(--sp-2);padding-right:var(--sp-2)}.solo-main .run-memo-head input{padding-left:var(--sp-6);padding-right:var(--sp-2)}}
 /* 세로 휴대폰: Sample name은 SST 칸에서 조금 띄운다(제목·글자 시작 맞춤, 칸 너비는 그대로라 오른쪽 여백도 유지) */
 @media (max-width:560px){.solo-main .run-table th:nth-child(4){padding-left:var(--sp-8)}.solo-main .run-table td input[data-field=name]{padding-left:var(--sp-6)!important}}
 /* 세로 화면(서피스 듀오 한 화면 540px 기준): 날짜·시간·[현재 시각]·[주입 시간 보정]을 한 줄에. 글자 크기는 그대로, 칸·버튼 좌우 여백만 줄임(기기 글꼴 크기를 키워도 들어가게). 500px보다 좁으면 버튼만 다음 줄 */
@@ -18149,7 +18146,7 @@ function renderRunPlan(host){if(!renderRunPlan.methodMotion&&window.AiLabMotion)
 Sample A_2
 Sample A_3</pre></div>
   </dialog>`}
-  <div class="run-sheet"><div class="run-past" aria-hidden="true"></div><div class="run-now-line" aria-hidden="true" hidden><span class="run-now-grip" title="위아래로 끌면 그 위치의 예상 시각"></span><span class="run-now-time">NOW</span></div><table class="run-table"><colgroup><col class="c-del"><col class="c-n"><col class="c-check"><col class="c-name"><col class="c-method">${runCompact()?'<col class="c-memo">':'<col class="c-vol"><col class="c-memo"><col class="c-memo"><col class="c-memo">'}<col class="c-time"><col class="c-time"></colgroup><thead><tr><th></th><th>#</th><th>SST</th><th>Sample name${!runCompact()?'<button type="button" class="run-help-icon run-repeat-help" data-repeat-help aria-label="Sample name 반복 입력 예시">?</button>':''}</th><th>Method</th>${runCompact()?'':'<th>주입량 (µL)</th>'}${(runCompact()?plan.memoTitles.slice(0,1):plan.memoTitles).map((t,i)=>`<th class="run-memo-head"><input data-memo-title="${i}" value="${esc(runCompact()&&t==='비고 1'?'비고':t)}" aria-label="비고 ${i+1} 제목" title="제목을 바꿀 수 있습니다"></th>`).join('')}<th>시작</th><th>종료</th></tr></thead><tbody>${plan.rows.map(rowHtml).join('')}</tbody></table></div></div>
+  <div class="run-sheet"><div class="run-past" aria-hidden="true"></div><div class="run-now-line" aria-hidden="true" hidden><span class="run-now-grip" title="위아래로 끌면 그 위치의 예상 시각"></span><span class="run-now-time">NOW</span></div><table class="run-table"><colgroup><col class="c-del"><col class="c-n"><col class="c-check"><col class="c-name"><col class="c-method">${runCompact()?'<col class="c-memo">':'<col class="c-vol"><col class="c-memo"><col class="c-memo"><col class="c-memo">'}<col class="c-time"><col class="c-time"></colgroup><thead><tr><th></th><th class="run-center">#</th><th class="run-center run-sst-head" title="SST" aria-label="SST"><span aria-hidden="true">✓</span></th><th>Sample name${!runCompact()?'<button type="button" class="run-help-icon run-repeat-help" data-repeat-help aria-label="Sample name 반복 입력 예시">?</button>':''}</th><th>Method</th>${runCompact()?'':'<th>주입량 (µL)</th>'}${(runCompact()?plan.memoTitles.slice(0,1):plan.memoTitles).map((t,i)=>`<th class="run-memo-head"><input data-memo-title="${i}" value="${esc(runCompact()&&t==='비고 1'?'비고':t)}" aria-label="비고 ${i+1} 제목" title="제목을 바꿀 수 있습니다"></th>`).join('')}<th class="run-center">시작</th><th class="run-center">종료</th></tr></thead><tbody>${plan.rows.map(rowHtml).join('')}</tbody></table></div></div>
   <div class="run-side"><div class="run-card"><h3>Method</h3><div class="run-method-tabs" role="tablist" aria-label="Method">${plan.methods.map(methodTab).join('')}<button type="button" class="run-method-add" data-method-add>+ 추가</button></div><div data-method-body>${methodHtml(plan.methods.find(m=>m.id===activeMethod)||plan.methods[0])}</div>${curveHelpHtml()}</div></div></div></section>`;bind();update.reveal=true;update();/* 칸이 접히거나 화면 폭이 바뀌어 표 크기가 달라지면 빨간 선·지난 시간 회색 영역 길이와 위치를 다시 맞춘다 */runAlignSide(host);sheetWatch?.disconnect();const table=host.querySelector('.run-table');if(table&&window.ResizeObserver){let last=table.offsetWidth+'x'+table.offsetHeight;sheetWatch=new ResizeObserver(()=>{const size=table.offsetWidth+'x'+table.offsetHeight;if(size===last||!host.isConnected)return;last=size;markNow()});sheetWatch.observe(table)}}
  /* 지금 시각: 표 위에 떠 있는 주황색 줄 하나. 처음 열 때는 표 맨 위에서 현재 위치로 스르륵 내려오고, 이후에는 직전 위치에서 이어서 움직인다. */
  let nowY=null,sheetWatch=null;
