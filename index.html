@@ -980,17 +980,17 @@ body .tabs>.tab[hidden] {
   display:none!important;
 }
 
-/* 컬럼 현황: 요청 완료 표시(LIMS 업데이트 전까지) */
+/* 컬럼 현황: 요청 완료 표시(LIMS 업데이트 전까지). 두 줄(날짜·등록 / -> 새 관리번호)이 테두리에 붙지 않게 위아래 4px·좌우 14px */
 
 body .request-mark {
   display:block;
   width:max-content;
   max-width:100%;
-  margin:6px auto 0;
-  padding:1px 7px;
+  margin:var(--sp-6) auto 0;
+  padding:var(--sp-4) var(--sp-14);
   border:1px solid var(--c-line);
   border-radius:999px;
-  font-size:12px;
+  font-size:var(--fs-caption);
   font-weight:var(--fw-medium);
   line-height:18px;
   white-space:normal;
