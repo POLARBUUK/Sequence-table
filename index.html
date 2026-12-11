@@ -1978,6 +1978,16 @@ html body .app-select-trigger {
   font-weight:var(--fw-regular)!important;
 }
 
+/* 표 제목 안의 입력칸(시퀀스 표 '비고' 제목)은 다른 표 제목과 같은 글자 크기·굵기·바탕(위 입력칸 규칙·좁은 화면 16px 규칙에서 뺌, 고칠 때만 칸 표시) */
+html body :is(main,dialog,#extra,.page) th>input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]) {
+  font-size:inherit!important;
+  font-weight:inherit!important;
+}
+
+html body :is(main,dialog,#extra,.page) th>input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not(:focus) {
+  background-color:transparent!important;
+}
+
 /* 여러 줄 입력칸 안쪽 여백 12px 한 가지 */
 html body :is(main,dialog,#extra,.page) textarea {
   padding:var(--sp-12)!important;
@@ -17545,11 +17555,10 @@ body .app>.left #tree .tree-product-line>.tree-row.child {
   border:0;
   background:transparent;
   box-shadow:none;
-  color:var(--c-text-sub);
+  color:inherit;
   font:inherit;
-  font-size:var(--fs-caption);
-  font-weight:var(--fw-medium);
 }
+
 
 :where([data-app=note]) .run-memo-head input:focus {
   background:var(--c-card);
