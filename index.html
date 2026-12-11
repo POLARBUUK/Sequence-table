@@ -17648,8 +17648,10 @@ body{margin:0;background:var(--c-page);color:var(--c-text)}
 .solo-main .run-table col.c-name{width:150px}.solo-main .run-table col.c-method{width:110px}.solo-main .run-table col.c-memo{width:var(--sp-64)}
 /* 세로로 든 좁은 휴대폰: 가로 스크롤 없이 한 화면에(Sample name 칸이 남는 폭을 씀) */
 @media (max-width:560px){.solo-main .run-table{width:100%;min-width:0}.solo-main .run-table col.c-name{width:auto}.solo-main .run-table col.c-del{width:24px}.solo-main .run-table col.c-n{width:28px}.solo-main .run-table col.c-check{width:30px}.solo-main .run-table col.c-method{width:68px}.solo-main .run-table col.c-memo{width:40px}.solo-main .run-table col.c-time{width:40px}.solo-main .run-table :is(th,td){padding-left:var(--sp-4);padding-right:var(--sp-4);font-size:var(--fs-small)}.solo-main .run-table td input{font-size:var(--fs-small);padding-left:var(--sp-4)!important;padding-right:var(--sp-4)!important}.solo-main .run-table td.run-calc{padding-left:var(--sp-2)!important;padding-right:var(--sp-2)!important;text-align:center}.solo-main .run-table td.run-cell{padding-left:var(--sp-2);padding-right:var(--sp-2)}.solo-main .run-memo-head input{padding-left:var(--sp-2);padding-right:var(--sp-2)}}
-/* 세로 휴대폰: Sample name은 SST 칸에서 한 칸쯤 띄운다(제목·글자 시작 맞춤) */
-@media (max-width:560px){.solo-main .run-table th:nth-child(4){padding-left:var(--sp-10)}.solo-main .run-table td input[data-field=name]{padding-left:var(--sp-8)!important}}
+/* 서피스 듀오 세로(540px): Sample name 오른쪽 칸(Method·시작·종료)이 글자가 잘리거나 붙지 않게 조금 넓힌다(Sample name은 남는 폭) */
+@media (min-width:500px) and (max-width:560px){.solo-main .run-table col.c-method{width:calc(var(--sp-48)*2)}.solo-main .run-table col.c-time{width:calc(var(--sp-48) + var(--sp-8))}}
+/* 세로 휴대폰: Sample name은 양옆 칸에서 한 칸쯤 띄운다(제목·글자 시작 맞춤) */
+@media (max-width:560px){.solo-main .run-table th:nth-child(4){padding-left:var(--sp-10);padding-right:var(--sp-10)}.solo-main .run-table td input[data-field=name]{padding-left:var(--sp-8)!important;padding-right:var(--sp-8)!important}}
 /* 세로 화면(서피스 듀오 한 화면 540px 기준): 날짜·시간·[현재 시각]·[주입 시간 보정]을 한 줄에. 글자 크기는 그대로, 칸·버튼 좌우 여백만 줄임(기기 글꼴 크기를 키워도 들어가게). 500px보다 좁으면 버튼만 다음 줄 */
 @media (max-width:560px){.solo-main .run-toolbar>.run-start.run-start{gap:var(--sp-4)}.solo-main .run-start>.btn{padding-left:var(--sp-6);padding-right:var(--sp-6)}html body:not(#ailab-a):not(#ailab-b) .solo-main .run-start>input:is([data-plan-field=date],[data-plan-field=time]){padding:0 var(--sp-4)!important;min-width:0}html body:not(#ailab-a):not(#ailab-b) .solo-main .run-start>input[data-plan-field=date]{width:calc(8.2em + var(--sp-8))!important;flex:0 0 auto}html body:not(#ailab-a):not(#ailab-b) .solo-main .run-start>input[data-plan-field=time]{width:calc(3.6em + var(--sp-8))!important;flex:0 0 auto}}
 @media (min-width:500px) and (max-width:560px){.solo-main .run-toolbar>.run-start.run-start{flex-wrap:nowrap}}
@@ -18031,7 +18033,7 @@ function runOverheadFrom(plan,rowId,elapsed,now=Date.now()){const base=runComput
  if(!Number.isFinite(e)||e<0)return {error:'진행 시간을 0 이상의 분으로 넣어 주십시오.'};const each=x.firstEnd-x.begin;if(e*60000>each)return {error:`진행 시간이 이 Method의 분석 시간(${+(each/60000).toFixed(1)}분)보다 깁니다.`};
  /* 한 줄에 여러 번 주입(×N)이면 지금 몇 번째인지는 보정 없는 계산으로 잡는다 */const k=x.count>1&&each>0?Math.max(0,Math.min(x.count-1,Math.floor((now-e*60000-x.begin)/each))):0,prior=x.index-1+k;
  if(prior<1)return {error:'첫 번째 주입은 앞 주입이 없어 계산할 수 없습니다.\n두 번째 이후 줄을 골라 주십시오.'};
- const minutes=(now-e*60000-(x.begin+k*each))/60000/prior;if(minutes<0||minutes>10)return {error:`주입당 ${minutes.toFixed(1)}분으로 계산됩니다.\n분석 시작 시각을 확인해 주십시오.`};
+ const minutes=(now-e*60000-(x.begin+k*each))/60000/prior;if(minutes<0)return {error:`주입당 ${minutes.toFixed(1)}분으로 계산됩니다.\n분석 시작 시각을 확인해 주십시오.`};
  return {minutes:Math.round(minutes*100)/100,prior}}
 function runOverheadText(min){return `주입당 +${(Math.round(min*10)/10).toFixed(1)}분`}
 const RUN_WEEK=['일','월','화','수','목','금','토'];
