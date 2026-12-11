@@ -18291,9 +18291,14 @@ Sample A_3</pre></div>
   const picking=on=>{section.classList.toggle('is-picking',on);button.setAttribute('aria-pressed',String(on))};
   button.onclick=()=>{const on=!section.classList.contains('is-picking');picking(on);if(on){document.activeElement?.blur?.();runPopClose();toast('현재 분석 중인 주입을 선택해 주세요.')}};
   /* 고르는 동안에는 칸 입력·끌기가 시작되지 않게 표 안 누름을 먼저 받는다 */
-  for(const type of ['pointerdown','mousedown','touchstart','touchend','focusin'])sheet.addEventListener(type,e=>{if(!section.classList.contains('is-picking')||!e.target.closest('[data-row]'))return;e.stopPropagation();if(type==='mousedown')e.preventDefault();if(type==='focusin')e.target.blur?.()},{capture:true,passive:type!=='mousedown'});
-  sheet.addEventListener('click',e=>{if(!section.classList.contains('is-picking'))return;const tr=e.target.closest('[data-row]');if(!tr)return;e.preventDefault();e.stopPropagation();const row=plan.rows.find(x=>x.id===tr.dataset.row),x=runCompute(plan).rows.find(y=>y.id===tr.dataset.row);if(!row||row.kind==='eq'){toast('EQ 줄은 고를 수 없습니다.');return}picking(false);picked=row.id;
-   q('[data-fix-target]').textContent=`#${x.count>1?`${x.index}–${x.index+x.count-1}`:x.index} ${row.name||'(이름 없음)'} · ${row.method||'Method 없음'}`;form.elements.elapsed.value='';q('[data-fix-error]').hidden=true;dialog.showModal();if(!matchMedia('(pointer:coarse)').matches)form.elements.elapsed.focus()},true);
+  for(const type of ['pointerdown','mousedown','touchstart','focusin'])sheet.addEventListener(type,e=>{if(!section.classList.contains('is-picking')||!e.target.closest('[data-row]'))return;e.stopPropagation();if(type==='mousedown')e.preventDefault();if(type==='focusin')e.target.blur?.()},{capture:true,passive:type!=='mousedown'});
+  /* 휴대폰: 손가락을 뗄 때 바로 고른다(칸 포커스·키보드 때문에 click이 사라져 두 번 눌러야 하던 문제). 끌어서 넘긴 경우는 고르지 않음 */
+  let touch=null;
+  sheet.addEventListener('touchstart',e=>{const t=e.touches[0];touch=e.touches.length===1&&t?{x:t.clientX,y:t.clientY}:null},{capture:true,passive:true});
+  sheet.addEventListener('touchend',e=>{if(!section.classList.contains('is-picking'))return;const tr=e.target.closest('[data-row]');if(!tr)return;e.stopPropagation();const t=e.changedTouches[0],start=touch;touch=null;if(!start||!t||Math.hypot(t.clientX-start.x,t.clientY-start.y)>10)return;if(e.cancelable)e.preventDefault();pick(tr)},{capture:true,passive:false});
+  sheet.addEventListener('click',e=>{if(!section.classList.contains('is-picking'))return;const tr=e.target.closest('[data-row]');if(!tr)return;e.preventDefault();e.stopPropagation();pick(tr)},true);
+  function pick(tr){const row=plan.rows.find(x=>x.id===tr.dataset.row),x=runCompute(plan).rows.find(y=>y.id===tr.dataset.row);if(!row||row.kind==='eq'){toast('EQ 줄은 고를 수 없습니다.');return}picking(false);picked=row.id;
+   q('[data-fix-target]').textContent=`#${x.count>1?`${x.index}–${x.index+x.count-1}`:x.index} ${row.name||'(이름 없음)'} · ${row.method||'Method 없음'}`;form.elements.elapsed.value='';q('[data-fix-error]').hidden=true;dialog.showModal();if(!matchMedia('(pointer:coarse)').matches)form.elements.elapsed.focus()}
   q('[data-fix-cancel]').onclick=()=>dialog.close();
   form.onsubmit=e=>{e.preventDefault();const text=form.elements.elapsed.value.trim(),err=q('[data-fix-error]'),r=text===''?{error:'진행 시간을 분으로 넣어 주십시오.'}:runOverheadFrom(plan,picked,Number(text));if(r.error){err.textContent=r.error;err.hidden=false;return}plan.overhead=r.minutes;dialog.close();update();toast(`${runOverheadText(r.minutes)} 보정했습니다.`)}}
  function bind(){const q=s=>host.querySelector(s);
