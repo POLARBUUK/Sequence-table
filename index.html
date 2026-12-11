@@ -14923,6 +14923,20 @@ body :is(#toggleLeftPanel,#toggleRightPanel,#toggleJournalPane):is(:hover,:focus
   cursor:pointer;
 }
 
+/* 줄을 고르는 동안만 표 위에 빨간 안내 문구(잘 보이게, 고르거나 취소하면 사라짐) */
+
+.run-fix-hint {
+  display:none;
+  margin:0 0 var(--sp-8);
+  color:var(--c-danger);
+  font-size:var(--fs-body);
+  font-weight:var(--fw-strong);
+}
+
+.run-plan.is-picking .run-fix-hint {
+  display:block;
+}
+
 /* 지금 분석 중인 줄을 고를 수 있게 NOW 선은 누름을 받지 않는다 */
 
 .run-plan.is-picking .run-now-line,
@@ -18143,6 +18157,7 @@ function renderRunPlan(host){if(!renderRunPlan.methodMotion&&window.AiLabMotion)
 Sample A_2
 Sample A_3</pre></div>
   </dialog>`}
+  <p class="run-fix-hint" role="status">현재 분석 중인 주입을 선택해 주세요.</p>
   <div class="run-sheet"><div class="run-past" aria-hidden="true"></div><div class="run-now-line" aria-hidden="true" hidden><span class="run-now-grip" title="위아래로 끌면 그 위치의 예상 시각"></span><span class="run-now-time">NOW</span></div><table class="run-table"><colgroup><col class="c-del"><col class="c-n"><col class="c-check"><col class="c-name"><col class="c-method">${runCompact()?'<col class="c-memo">':'<col class="c-vol"><col class="c-memo"><col class="c-memo"><col class="c-memo">'}<col class="c-time"><col class="c-time"></colgroup><thead><tr><th></th><th>#</th><th>SST</th><th>Sample name${!runCompact()?'<button type="button" class="run-help-icon run-repeat-help" data-repeat-help aria-label="Sample name 반복 입력 예시">?</button>':''}</th><th>Method</th>${runCompact()?'':'<th>주입량 (µL)</th>'}${(runCompact()?plan.memoTitles.slice(0,1):plan.memoTitles).map((t,i)=>`<th class="run-memo-head"><input data-memo-title="${i}" value="${esc(runCompact()&&t==='비고 1'?'비고':t)}" aria-label="비고 ${i+1} 제목" title="제목을 바꿀 수 있습니다"></th>`).join('')}<th>시작</th><th>종료</th></tr></thead><tbody>${plan.rows.map(rowHtml).join('')}</tbody></table></div></div>
   <div class="run-side"><div class="run-card"><h3>Method</h3><div class="run-method-tabs" role="tablist" aria-label="Method">${plan.methods.map(methodTab).join('')}<button type="button" class="run-method-add" data-method-add>+ 추가</button></div><div data-method-body>${methodHtml(plan.methods.find(m=>m.id===activeMethod)||plan.methods[0])}</div>${curveHelpHtml()}</div></div></div></section>`;bind();update.reveal=true;update();/* 칸이 접히거나 화면 폭이 바뀌어 표 크기가 달라지면 빨간 선·지난 시간 회색 영역 길이와 위치를 다시 맞춘다 */runAlignSide(host);sheetWatch?.disconnect();const table=host.querySelector('.run-table');if(table&&window.ResizeObserver){let last=table.offsetWidth+'x'+table.offsetHeight;sheetWatch=new ResizeObserver(()=>{const size=table.offsetWidth+'x'+table.offsetHeight;if(size===last||!host.isConnected)return;last=size;markNow()});sheetWatch.observe(table)}}
  /* 지금 시각: 표 위에 떠 있는 주황색 줄 하나. 처음 열 때는 표 맨 위에서 현재 위치로 스르륵 내려오고, 이후에는 직전 위치에서 이어서 움직인다. */
@@ -18283,7 +18298,7 @@ Sample A_3</pre></div>
  /* 주입 시간 보정: 버튼 → 표에서 줄 고르기(Esc·버튼 다시 누르면 취소) → 진행 시간 입력 → 주입당 시간 저장 */
  function bindFix(q){const button=q('[data-run-fix]'),sheet=q('.run-sheet'),dialog=q('[data-fix-dialog]'),form=q('[data-fix-form]'),section=q('.run-plan');let picked=null;
   const picking=on=>{section.classList.toggle('is-picking',on);button.setAttribute('aria-pressed',String(on))};
-  button.onclick=()=>{const on=!section.classList.contains('is-picking');picking(on);if(on){document.activeElement?.blur?.();runPopClose();toast('현재 분석 중인 주입을 선택해 주세요.')}};
+  button.onclick=()=>{const on=!section.classList.contains('is-picking');picking(on);if(on){document.activeElement?.blur?.();runPopClose()}};
   /* 고르는 동안에는 칸 입력·끌기가 시작되지 않게 표 안 누름을 먼저 받는다 */
   for(const type of ['pointerdown','mousedown','touchstart','touchend','focusin'])sheet.addEventListener(type,e=>{if(!section.classList.contains('is-picking')||!e.target.closest('[data-row]'))return;e.stopPropagation();if(type==='mousedown')e.preventDefault();if(type==='focusin')e.target.blur?.()},{capture:true,passive:type!=='mousedown'});
   sheet.addEventListener('click',e=>{if(!section.classList.contains('is-picking'))return;const tr=e.target.closest('[data-row]');if(!tr)return;e.preventDefault();e.stopPropagation();const row=plan.rows.find(x=>x.id===tr.dataset.row),x=runCompute(plan).rows.find(y=>y.id===tr.dataset.row);if(!row||row.kind==='eq'){toast('EQ 줄은 고를 수 없습니다.');return}picking(false);picked=row.id;
